@@ -240,7 +240,7 @@ html, body {
   position: relative;
   z-index: 1;
   inline-size: 100%;
-  max-inline-size: 1220px;
+  max-inline-size: 1240px;
   margin-inline: auto;
   padding-inline: clamp(1.25rem, 4vw, 2rem);
 }
@@ -409,13 +409,12 @@ html, body {
   position: relative;
   inline-size: 100%;
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-areas:
-    "video"
-    "left"
-    "right";
-  gap: 1.5rem;
-  align-items: center;
+    "video video"
+    "left  right";
+  gap: 1.5rem 1rem;
+  align-items: start;
 }
 
 .hero-stage__video {
@@ -429,8 +428,19 @@ html, body {
   scroll-margin-top: 96px;
 }
 
-.hero-stage__left  { grid-area: left;  min-inline-size: 0; }
-.hero-stage__right { grid-area: right; min-inline-size: 0; }
+.hero-stage__left {
+  grid-area: left;
+  min-inline-size: 0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.hero-stage__right {
+  grid-area: right;
+  min-inline-size: 0;
+  display: flex;
+  justify-content: flex-start;
+}
 
 /* Frameless 16:9 YouTube Demo Container (Zero macOS chrome) */
 .hero-video-frame {
@@ -455,118 +465,178 @@ html, body {
   display: block;
 }
 
-/* Sleek Floating UI Preview Cards (Natural compact proportions) */
-.hero-android-card {
-  inline-size: 100%;
+/* Realistic Android Smartphone Mockup Frame (Punch-hole, thin dark bezel) */
+.android-phone {
+  width: 100%;
+  max-width: 204px;
+  aspect-ratio: 9 / 19;
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 1.25rem;
+  border: 6px solid var(--text-head);
+  border-radius: 28px;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
   box-shadow:
-    0 16px 36px -12px rgba(15, 69, 96, 0.12),
-    0 4px 12px -4px rgba(15, 69, 96, 0.06);
-  transition: transform 220ms var(--ease),
-              border-color 220ms var(--ease),
-              box-shadow 220ms var(--ease);
+    0 0 0 1px rgba(15, 23, 42, 0.14),
+    0 22px 44px -14px rgba(15, 69, 96, 0.20),
+    0 8px 18px -6px rgba(15, 69, 96, 0.10);
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms ease;
 }
 
-.hero-android-card__head {
+.android-phone:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.18),
+    0 28px 54px -14px rgba(15, 69, 96, 0.25),
+    0 10px 22px -6px rgba(15, 69, 96, 0.12);
+}
+
+/* Android Status Bar with Centered Punch-Hole Camera */
+.android-status {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0.45rem 0.7rem 0.3rem;
+  background: var(--surface);
+  color: var(--text-head);
+  flex-shrink: 0;
+}
+
+.android-status__time {
+  font-size: 0.59375rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.android-status__cam {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--text-head);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.12);
+}
+
+.android-status__icons {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.25rem;
+}
+
+/* Inside Screen Canvas */
+.android-screen {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0.4rem 0.65rem 0.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  background: var(--canvas);
+  overflow: hidden;
+}
+
+.android-screen--result {
+  justify-content: space-between;
+}
+
+.android-appbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
-  padding-block-end: 0.5rem;
+  gap: 0.25rem;
+  padding-block-end: 0.35rem;
   border-block-end: 1px solid var(--border);
 }
 
-.hero-android-card__title {
-  font-size: 0.78125rem;
+.android-appbar__brand,
+.android-appbar__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  color: var(--brand-dark);
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+.android-appbar__back {
+  color: var(--text-head);
+  font-weight: 700;
+}
+
+.android-section-label {
+  font-size: 0.65625rem;
   font-weight: 700;
   color: var(--text-head);
   letter-spacing: -0.01em;
 }
 
 .hero-android-card__tag {
-  font-size: 0.65625rem;
+  font-size: 0.5625rem;
   font-weight: 600;
   color: var(--text-muted);
-  background: var(--canvas);
+  background: var(--surface);
   border: 1px solid var(--border);
-  padding: 0.125rem 0.45rem;
+  padding: 0.1rem 0.35rem;
   border-radius: 999px;
 }
 
-/* ── Crisp Native CeKerja Android Card Contents ── */
+/* ── Crisp Scaled Android Screen Contents ── */
 .hero-ui-live {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  font-size: 0.65625rem;
+  gap: 3px;
+  font-size: 0.5625rem;
   font-weight: 600;
   color: var(--safe);
   background: var(--safe-bg);
   border: 1px solid var(--safe-border);
-  padding: 0.125rem 0.45rem;
+  padding: 0.1rem 0.35rem;
   border-radius: 999px;
   flex-shrink: 0;
+  white-space: nowrap;
 }
 .hero-ui-live__dot {
-  inline-size: 5px;
-  block-size: 5px;
+  inline-size: 4.5px;
+  block-size: 4.5px;
   border-radius: 50%;
   background: var(--safe);
-}
-
-.hero-ui-banner {
-  background: var(--brand-light);
-  border: 1px solid var(--brand-border);
-  border-radius: 10px;
-  padding: 0.55rem 0.65rem;
-}
-.hero-ui-banner__title {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--text-head);
-  line-height: 1.25;
-}
-.hero-ui-banner__sub {
-  font-size: 0.6875rem;
-  color: var(--text-body);
-  line-height: 1.38;
-  margin-block-start: 0.15rem;
 }
 
 .hero-ui-feed {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.4rem;
+  flex: 1 1 auto;
 }
 
 .hero-ui-item {
-  background: var(--canvas);
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 0.55rem 0.65rem;
+  border-radius: 9px;
+  padding: 0.45rem 0.5rem;
 }
 .hero-ui-item__top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.4rem;
-  margin-block-end: 0.25rem;
+  gap: 0.25rem;
+  margin-block-end: 0.2rem;
 }
 .hero-ui-item__date {
-  font-size: 0.6875rem;
+  font-size: 0.59375rem;
   font-weight: 700;
   color: var(--text-head);
 }
 .hero-ui-badge {
-  font-size: 0.625rem;
+  font-size: 0.53125rem;
   font-weight: 700;
-  padding: 0.1rem 0.45rem;
+  padding: 0.08rem 0.35rem;
   border-radius: 999px;
   white-space: nowrap;
 }
@@ -580,77 +650,67 @@ html, body {
   color: var(--amber);
   border: 1px solid var(--amber-border);
 }
+.hero-ui-badge--safe {
+  background: var(--brand-light);
+  color: var(--brand);
+  border: 1px solid var(--brand-border);
+}
 .hero-ui-item__text {
-  font-size: 0.6875rem;
-  line-height: 1.4;
+  font-size: 0.59375rem;
+  line-height: 1.35;
   color: var(--text-muted);
   margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
-.hero-ui-quick {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin-block-start: auto;
-}
-.hero-ui-chip {
-  flex: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.3rem;
-  padding: 0.375rem 0.5rem;
-  border-radius: 8px;
-  background: var(--brand-light);
-  border: 1px solid var(--brand-border);
-  color: var(--brand-dark);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-/* Right UI Snippet Card: Hasil Analisis · Risiko Tinggi */
+/* Right Android Screen: Hasil Analisis · Risiko Tinggi */
 .hero-ui-result__hero {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.7rem;
-  text-align: left;
-  padding-block-end: 0.65rem;
-  border-block-end: 1px solid var(--border);
+  text-align: center;
+  padding-block: 0.2rem 0.1rem;
 }
 .hero-ui-result__shield {
-  inline-size: 34px;
-  block-size: 34px;
+  inline-size: 30px;
+  block-size: 30px;
   border-radius: 50%;
   background: var(--danger);
   color: var(--surface);
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  margin-block-end: 0.3rem;
   flex-shrink: 0;
 }
-.hero-ui-result__title-group {
-  min-inline-size: 0;
-}
 .hero-ui-result__level {
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 800;
   color: var(--text-head);
   letter-spacing: -0.02em;
-  line-height: 1.2;
+  line-height: 1.15;
 }
 .hero-ui-result__caption {
-  font-size: 0.6875rem;
+  font-size: 0.59375rem;
   color: var(--text-muted);
-  line-height: 1.35;
-  margin-block-start: 0.12rem;
+  line-height: 1.3;
+  margin-block-start: 0.1rem;
 }
 
 .hero-ui-signals {
-  background: var(--canvas);
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 0.65rem 0.7rem;
+  border-radius: 9px;
+  padding: 0.48rem 0.52rem;
+}
+.hero-ui-signals__head {
+  font-size: 0.59375rem;
+  font-weight: 700;
+  color: var(--brand-dark);
+  margin-block-end: 0.35rem;
 }
 .hero-ui-signals__list {
   list-style: none;
@@ -658,38 +718,39 @@ html, body {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.38rem;
 }
 .hero-ui-signals__list li {
   display: flex;
   flex-direction: column;
-  gap: 0.06rem;
-  padding-inline-start: 0.5rem;
+  gap: 0.05rem;
+  padding-inline-start: 0.4rem;
   border-inline-start: 2px solid var(--danger-border);
 }
 .hero-ui-signals__list strong {
-  font-size: 0.6875rem;
+  font-size: 0.60625rem;
   font-weight: 700;
   color: var(--text-head);
-  line-height: 1.28;
+  line-height: 1.25;
 }
 .hero-ui-signals__list span {
-  font-size: 0.65625rem;
+  font-size: 0.5625rem;
   color: var(--text-muted);
-  line-height: 1.35;
+  line-height: 1.3;
 }
 
 .hero-ui-result__actions {
   display: flex;
   flex-direction: column;
+  padding-block-start: 0.15rem;
 }
 .hero-ui-pill-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.5rem 0.75rem;
+  padding: 0.42rem 0.5rem;
   border-radius: 999px;
-  font-size: 0.71875rem;
+  font-size: 0.625rem;
   font-weight: 600;
   line-height: 1.2;
   text-align: center;
@@ -700,33 +761,60 @@ html, body {
   border: 1px solid var(--brand);
 }
 
-/* ── Tablet (640px–1023px): Full-width Video on top + 2 Android cards side-by-side ── */
-@media (min-width: 640px) {
-  .hero-stage {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-areas:
-      "video video"
-      "left  right";
-    gap: 1.5rem;
-    align-items: start;
-  }
+/* Android Bottom Gesture Pill Bar */
+.android-gesture {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.35rem 0 0.4rem;
+  background: var(--canvas);
+  flex-shrink: 0;
 }
 
-/* ── Desktop (>= 1024px): Clean 3-Column Unobstructed Showcase (3 / 6 / 3) ── */
+.android-gesture__bar {
+  width: 60px;
+  height: 3.5px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.22);
+}
+
+/* ── Desktop (>= 1024px): Left Android Phone | Large 16:9 Video | Right Android Phone ── */
 @media (min-width: 1024px) {
   .hero-stage {
-    grid-template-columns: minmax(0, 24fr) minmax(0, 52fr) minmax(0, 24fr);
+    grid-template-columns: auto minmax(0, 1fr) auto;
     grid-template-areas: "left video right";
-    gap: 1.5rem;
+    gap: clamp(1.5rem, 2.5vw, 2.25rem);
     align-items: center;
   }
 
-  .hero-android-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--brand-border);
-    box-shadow:
-      0 22px 44px -14px rgba(15, 69, 96, 0.16),
-      0 6px 16px -4px rgba(15, 69, 96, 0.08);
+  .hero-stage__left,
+  .hero-stage__right {
+    justify-content: center;
+  }
+
+  .android-phone {
+    width: 218px;
+    max-width: 222px;
+    height: 424px;
+    aspect-ratio: auto;
+    border-width: 7px;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero-stage {
+    gap: 1.25rem 0.65rem;
+  }
+  .android-phone {
+    border-width: 5px;
+    border-radius: 22px;
+  }
+  .android-screen {
+    padding: 0.3rem 0.45rem 0.25rem;
+    gap: 0.3rem;
+  }
+  .hero-ui-item__text {
+    -webkit-line-clamp: 1;
   }
 }
 
@@ -787,10 +875,10 @@ html, body {
   }
   .hero-btn,
   .hero-pill,
-  .hero-android-card {
+  .android-phone {
     transition: none;
   }
-  .hero-android-card:hover {
+  .android-phone:hover {
     transform: none;
   }
 }
