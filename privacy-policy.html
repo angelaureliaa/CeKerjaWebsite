@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kebijakan Privasi | CeKerja</title>
-  <meta name="description" content="Kebijakan Privasi CeKerja: Transparansi pengolahan data, arsitektur Guest Mode, perlindungan PII, dan hak-hak pengguna sesuai UU PDP No. 27/2022." />
+  <title>Kebijakan Privasi CeKerja | CeKerja</title>
+  <meta name="description" content="Kebijakan Privasi CeKerja Versi 3.0 (Berlaku efektif: 27 Desember 2026): data yang diakses aplikasi, cara pemrosesan, dan hak pengguna sesuai UU PDP." />
   <link rel="canonical" href="https://cekerja.app/privacy-policy.html" />
   
   <!-- Google Fonts -->
@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/hero.css" />
+  <link rel="stylesheet" href="css/style.css?v=2" />
+  <link rel="stylesheet" href="css/hero.css?v=28" />
   
   <style>
     /* ── Legal Page Styles (Editorial & High-Fidelity) ── */
@@ -187,8 +187,14 @@
     }
     
     .legal-card ul, .legal-card ol {
-      padding-left: 1.25rem;
+      padding-left: 1.35rem;
       margin-bottom: var(--sp-4);
+    }
+    .legal-card ul {
+      list-style: disc;
+    }
+    .legal-card ul:last-child, .legal-card ol:last-child {
+      margin-bottom: 0;
     }
     
     .legal-card li {
@@ -306,8 +312,8 @@
 
       <!-- Center links -->
       <div class="nav-lux__links" role="menubar" aria-label="Menu utama">
-        <a href="index.html#cara-kerja" class="nav-lux__link" role="menuitem">Cara Kerja</a>
         <a href="index.html#fitur"      class="nav-lux__link" role="menuitem">Fitur</a>
+        <a href="index.html#cara-kerja" class="nav-lux__link" role="menuitem">Cara Kerja</a>
         <a href="index.html#tim"        class="nav-lux__link" role="menuitem">Tim</a>
       </div>
 
@@ -330,8 +336,8 @@
 
     <!-- Mobile drawer -->
     <div class="nav-lux__mobile" id="mobile-nav-lux" role="menu" aria-label="Menu navigasi mobile">
-      <a href="index.html#cara-kerja" class="nav-lux__link" role="menuitem">Cara Kerja</a>
       <a href="index.html#fitur"      class="nav-lux__link" role="menuitem">Fitur</a>
+      <a href="index.html#cara-kerja" class="nav-lux__link" role="menuitem">Cara Kerja</a>
       <a href="index.html#tim"        class="nav-lux__link" role="menuitem">Tim</a>
       <a href="privacy-policy.html"   class="nav-lux__link" role="menuitem">Kebijakan Privasi</a>
     </div>
@@ -345,15 +351,15 @@
     <section class="legal-hero">
       <div class="container container--sm">
         <div class="legal-hero__badge">Dokumen Legal Resmi</div>
-        <h1 class="legal-hero__title">Kebijakan Privasi</h1>
+        <h1 class="legal-hero__title">Kebijakan Privasi CeKerja</h1>
         <div class="legal-hero__meta">
           <div class="legal-hero__meta-item">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            Berlaku Efektif: <strong>25 September 2026</strong>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <strong>Versi 3.0</strong>
           </div>
           <div class="legal-hero__meta-item">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-            Versi: <strong>2.0 Final</strong>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Berlaku efektif: <strong>27 Desember 2026</strong>
           </div>
         </div>
       </div>
@@ -369,17 +375,19 @@
         <aside class="legal-toc-card" aria-label="Daftar Isi">
           <h3>Daftar Isi</h3>
           <ul class="legal-toc-list">
-            <li><a href="#sec-1">1. Pendahuluan & Kepatuhan</a></li>
-            <li><a href="#sec-2">2. Guest Mode & Local-First</a></li>
-            <li><a href="#sec-3">3. NotificationListenerService</a></li>
-            <li><a href="#sec-4">4. Analisis Deteksi 2 Tier</a></li>
-            <li><a href="#sec-5">5. Retensi & Penghapusan Data</a></li>
-            <li><a href="#sec-6">6. Hotline BP2MI</a></li>
-            <li><a href="#sec-7">7. Keamanan & Data Breach</a></li>
-            <li><a href="#sec-8">8. Batasan Tanggung Jawab</a></li>
-            <li><a href="#sec-9">9. Hak & Kontrol Pengguna</a></li>
-            <li><a href="#sec-10">10. Pembaruan Kebijakan</a></li>
-            <li><a href="#sec-11">11. Kontak Kami</a></li>
+            <li><a href="#sec-1">1. Pendahuluan</a></li>
+            <li><a href="#sec-2">2. Tanpa Akun, Data Tinggal di Perangkatmu</a></li>
+            <li><a href="#sec-3">3. Izin Akses Notifikasi: Apa yang Dibaca</a></li>
+            <li><a href="#sec-4">4. Pemeriksaan Gambar (OCR) dan Google ML Kit</a></li>
+            <li><a href="#sec-5">5. Cara Kerja Deteksi</a></li>
+            <li><a href="#sec-6">6. Berbagi Data Telemetri Penggunaan (Opsional)</a></li>
+            <li><a href="#sec-7">7. Penyimpanan dan Penghapusan Data</a></li>
+            <li><a href="#sec-8">8. Hotline Pengaduan Resmi</a></li>
+            <li><a href="#sec-9">9. Keamanan dan Pemberitahuan Pelanggaran Data</a></li>
+            <li><a href="#sec-10">10. Batasan Tanggung Jawab</a></li>
+            <li><a href="#sec-11">11. Hak dan Kontrol Kamu</a></li>
+            <li><a href="#sec-12">12. Pembaruan Kebijakan</a></li>
+            <li><a href="#sec-13">13. Kontak</a></li>
           </ul>
         </aside>
 
@@ -388,229 +396,205 @@
 
           <!-- Section 1 -->
           <article class="legal-card" id="sec-1">
-            <h2><span class="sec-badge">1</span> Pendahuluan &amp; Dasar Kepatuhan</h2>
+            <h2><span class="sec-badge">1</span> Pendahuluan</h2>
             <p>
-              Selamat datang di <strong>CeKerja</strong>. Kami berkomitmen penuh untuk melindungi hak privasi kamu dan mengelola data secara transparan, akuntabel, dan terbatas pada tujuan pelindungan pengguna dari potensi penipuan lowongan kerja.
+              CeKerja adalah aplikasi yang membantu pencari kerja mengenali tanda-tanda penipuan atau manipulasi pada tawaran kerja, termasuk yang berisiko perdagangan orang. Kebijakan ini menjelaskan data apa yang diakses aplikasi, bagaimana data diproses, dan pilihan yang kamu miliki.
             </p>
             <p>
-              Kebijakan Privasi ini disusun berdasarkan kepatuhan terhadap <strong>Undang-Undang Republik Indonesia Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP)</strong> serta <strong>Google Play User Data Policy</strong> (khususnya mengenai keterbukaan penggunaan izin sensitif dan pemrosesan data di latar belakang).
+              Kebijakan ini disusun dengan mengacu pada Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP) dan kebijakan data pengguna Google Play. Setiap pemrosesan data yang memerlukan izin khusus (seperti akses notifikasi) atau pengiriman data opsional ke server kami dilakukan berdasarkan persetujuan yang sah dan eksplisit dari pengguna sesuai ketentuan Pasal 20 dan Pasal 21 UU PDP.
             </p>
             <p>
-              Dokumen ini menjelaskan jenis informasi yang diakses, bagaimana informasi tersebut diproses dan disanitasi, serta hak penuh yang kamu miliki atas data pribadi kamu.
+              CeKerja dikembangkan oleh tim CeKerja sebagai bagian dari Personal Leadership Project (PLP), Young Leaders for Indonesia (YLI) National 2026.
             </p>
           </article>
 
           <!-- Section 2 -->
           <article class="legal-card" id="sec-2">
-            <h2><span class="sec-badge">2</span> Arsitektur Data: Guest Mode &amp; Local-First (Tanpa Akun)</h2>
+            <h2><span class="sec-badge">2</span> Tanpa Akun, Data Tinggal di Perangkatmu</h2>
             <p>
-              CeKerja dirancang dari dasar dengan prinsip <em>Privacy-by-Design</em> dan <em>Data Minimization</em>:
+              Kamu tidak perlu membuat akun, memberikan nomor telepon, atau alamat email untuk memakai CeKerja.
             </p>
-            <ul>
-              <li><strong>Zero-Account Architecture (Tanpa Login):</strong> Kamu tidak perlu membuat akun, mendaftarkan nomor telepon, memberikan alamat email, atau melakukan verifikasi identitas apa pun untuk menggunakan CeKerja.</li>
-              <li><strong>Local-First Storage (Data di HP Kamu):</strong> Seluruh riwayat pemindaian, skor risiko lowongan, catatan indikator kecurigaan, serta preferensi aplikasi disimpan secara lokal di perangkat kamu menggunakan basis data terisolasi SQLite (Drift ORM) dan SharedPreferences.</li>
-              <li><strong>Tidak Ada Profiling:</strong> CeKerja tidak pernah membuat profil pengguna, tidak melacak aktivitas jelajah web, dan tidak memperjualbelikan data apa pun kepada pihak ketiga atau pengiklan.</li>
-            </ul>
+            <p>
+              Riwayat pemeriksaan (termasuk hasil analisis, tingkat risiko, indikator yang ditemukan, serta teks pesan terkait jika disimpan untuk fitur riwayat) disimpan di perangkatmu menggunakan basis data lokal. Aplikasi lain tidak dapat membacanya.
+            </p>
+            <p>
+              CeKerja tidak membuat profil pengguna, tidak melacak aktivitas jelajah web, tidak menampilkan iklan, dan tidak menjual data kepada siapa pun.
+            </p>
+            <p>
+              Menghapus aplikasi dari perangkatmu menghapus seluruh data lokal tersebut.
+            </p>
           </article>
 
           <!-- Section 3 -->
           <article class="legal-card" id="sec-3">
-            <h2><span class="sec-badge">3</span> Pengumpulan Data, Izin Sensitif &amp; Transparansi Akses</h2>
+            <h2><span class="sec-badge">3</span> Izin Akses Notifikasi: Apa yang Dibaca</h2>
             <p>
-              Untuk memberikan perlindungan deteksi dini secara otomatis saat pesan tawaran kerja masuk, CeKerja memerlukan izin akses khusus Android: <code>BIND_NOTIFICATION_LISTENER_SERVICE</code>.
+              Agar bisa memeriksa pesan tawaran kerja secara otomatis saat masuk, CeKerja meminta izin akses notifikasi (Android: <code>BIND_NOTIFICATION_LISTENER_SERVICE</code>).
             </p>
-            
-            <h3>Prominent Disclosure: Cakupan Notifikasi (Tabel 1)</h3>
             <p>
-              CeKerja secara ketat menyaring notifikasi yang masuk di tingkat sistem bawaan HP sebelum teks diurai. Hanya notifikasi dari aplikasi komunikasi publik yang diproses, sementara notifikasi sensitif dikecualikan sepenuhnya:
+              Penting: dengan izin ini, CeKerja membaca teks notifikasi dari aplikasi pesan yang disebut di bawah, termasuk percakapan pribadi, hanya untuk diperiksa di perangkatmu. Teks tersebut tidak dikirim ke server kami.
             </p>
 
             <div class="legal-table-wrapper">
-              <table class="legal-table" aria-label="Tabel Pemrosesan dan Pengecualian Notifikasi">
+              <table class="legal-table" aria-label="Tabel Kategori, Sumber, dan Perlakuan Notifikasi">
                 <thead>
                   <tr>
-                    <th>Kategori Notifikasi</th>
-                    <th>Aplikasi / Sumber</th>
-                    <th>Status Pemrosesan</th>
+                    <th>Kategori</th>
+                    <th>Sumber</th>
+                    <th>Perlakuan</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>Pesan Instan &amp; Komunikasi</strong></td>
-                    <td>WhatsApp, Telegram, SMS, Gmail</td>
-                    <td><span class="badge-status badge-status--safe">DIPROSES</span> (Hanya teks tawaran kerja)</td>
+                    <td>Pesan yang diperiksa</td>
+                    <td>WhatsApp (termasuk WhatsApp Business), Telegram, dan aplikasi SMS bawaan (misalnya Google Messages, Samsung Messages, Xiaomi, dan Transsion)</td>
+                    <td>Diperiksa di perangkat. Teks tidak dikirim ke server kami.</td>
                   </tr>
                   <tr>
-                    <td><strong>Keuangan &amp; Perbankan</strong></td>
-                    <td>BCA, Mandiri, BRI, BNI, GoPay, OVO, Dana, ShopeePay, dll.</td>
-                    <td><span class="badge-status badge-status--danger">DIKECUALIKAN</span> (Tidak pernah dibaca/disimpan)</td>
+                    <td>Aplikasi lain (perbankan, dompet digital, email, dan lainnya)</td>
+                    <td>Di luar daftar di atas</td>
+                    <td>Tidak dibaca. Notifikasinya diabaikan.</td>
                   </tr>
                   <tr>
-                    <td><strong>Kode Keamanan &amp; OTP</strong></td>
-                    <td>SMS / WA Kode OTP &amp; Verifikasi 2FA</td>
-                    <td><span class="badge-status badge-status--danger">DIKECUALIKAN</span> (Filter otomatis membuang OTP)</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Pesan Pribadi / Non-Lowongan</strong></td>
-                    <td>Percakapan pribadi harian</td>
-                    <td><span class="badge-status badge-status--danger">DIKECUALIKAN</span> (Langsung dibuang di memori RAM)</td>
+                    <td>Pesan berisi kode OTP atau transaksi perbankan</td>
+                    <td>SMS atau WhatsApp</td>
+                    <td>Dibuang otomatis oleh penyaring pola dan tidak disimpan. Penyaringan otomatis tidak selalu sempurna.</td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
-            <h3>Pengolahan Gambar / Tangkapan Layar (OCR On-Device)</h3>
             <p>
-              Jika kamu memilih fitur pemindaian manual dengan mengunggah gambar screenshot lowongan kerja, ekstraksi teks diproses 100% secara <em>on-device</em> menggunakan <strong>Google ML Kit Text Recognition</strong>. Gambar asli tidak pernah diunggah ke internet dan langsung dihapus dari memori sementara perangkat kamu setelah teks selesai dibaca.
+              Kamu dapat mencabut izin ini kapan saja lewat Pengaturan HP, Akses Notifikasi, lalu matikan CeKerja. Fitur periksa manual (tempel pesan atau unggah gambar) tetap bisa dipakai.
             </p>
           </article>
 
           <!-- Section 4 -->
           <article class="legal-card" id="sec-4">
-            <h2><span class="sec-badge">4</span> Mekanisme Deteksi 2 Tier &amp; Perlindungan Privasi Cloud AI</h2>
+            <h2><span class="sec-badge">4</span> Pemeriksaan Gambar (OCR) dan Google ML Kit</h2>
             <p>
-              CeKerja mengombinasikan dua tingkat pemrosesan untuk memastikan deteksi presisi sekaligus menjaga privasi:
+              Jika kamu mengunggah gambar tangkapan layar lowongan, teks dibaca di perangkatmu menggunakan Google ML Kit (pengenalan teks). Gambar dan teks hasilnya tidak diunggah ke server kami.
             </p>
-            
-            <h3>Tier 1: On-Device Heuristic Engine (100% Offline)</h3>
             <p>
-              Teks notifikasi terlebih dahulu dianalisis oleh mesin pola lokal di perangkat. Mesin ini mengevaluasi indikator kecurigaan seperti regex nomor HP luar negeri, kata kunci "deposit", "uang pendaftaran", "tugas like &amp; subscribe", dan tautan tak resmi.
+              CeKerja tidak memakai SDK iklan, analitik, atau laporan crash dari pihak ketiga. Satu-satunya SDK Google yang dipakai adalah ML Kit, yang berjalan di perangkat dan dapat mengirim data diagnostik (misalnya informasi perangkat, versi aplikasi, dan metrik kinerja) ke Google.
             </p>
-
-            <h3>Tier 2: Cloud AI Engine (Google Gemini API)</h3>
-            <p>
-              Jika teks membutuhkan analisis konteks bahasa yang lebih kompleks, CeKerja menggunakan Google Gemini API untuk mendapatkan skor risiko mendalam.
-            </p>
-
-            <h3>Redaksi Otomatis Data Pribadi / PII (Tabel 2)</h3>
-            <p>
-              Sebelum teks dikirimkan ke Tier 2 (Gemini API), sistem CeKerja di HP kamu secara otomatis melakukan sanitasi dan redaksi pada data pribadi (PII):
-            </p>
-
-            <div class="legal-table-wrapper">
-              <table class="legal-table" aria-label="Tabel Sanitasi Data PII">
-                <thead>
-                  <tr>
-                    <th>Elemen Data</th>
-                    <th>Sebelum Redaksi</th>
-                    <th>Setelah Redaksi (Payload API)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>Nama Pengirim</strong></td>
-                    <td>"Budi Santoso (HRD Fake)"</td>
-                    <td><code>N/A (Disanitasi)</code></td>
-                  </tr>
-                  <tr>
-                    <td><strong>Nomor Telepon</strong></td>
-                    <td>"+62 812-3456-7890"</td>
-                    <td><code>[REDACTED_PHONE]</code></td>
-                  </tr>
-                  <tr>
-                    <td><strong>Data Finansial / Rekening</strong></td>
-                    <td>"Transfer ke BCA 12345678"</td>
-                    <td><code>[REDACTED_FINANCIAL]</code></td>
-                  </tr>
-                  <tr>
-                    <td><strong>Teks Utama Lowongan</strong></td>
-                    <td>Detail tawaran kerja &amp; syarat</td>
-                    <td>Dikirim untuk analisis indikator penipuan</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div class="callout-box callout-box--warning">
-              <div class="callout-box__title">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                Pengungkapan Khusus: Penggunaan Google Gemini API (Free Tier)
-              </div>
-              <p>
-                CeKerja memanfaatkan Google Gemini API (Free Tier / Pay-as-you-go). Dengan menggunakan analisis Tier 2, pengguna memahami bahwa teks lowongan yang telah disanitasi dapat diproses oleh Google sesuai dengan syarat dan ketentuan Google AI Studio Service.<br />
-                <strong>Mitigasi Privasi CeKerja:</strong> (1) Seluruh PII (nama, HP, rekening) diredaksi di HP sebelum dikirim, (2) Tidak ada identifier perangkat atau identitas pengguna yang disertakan dalam permintaan API, (3) Pengguna dapat menonaktifkan Tier 2 kapan saja melalui Pengaturan Aplikasi (Opt-Out).
-              </p>
-            </div>
           </article>
 
           <!-- Section 5 -->
           <article class="legal-card" id="sec-5">
-            <h2><span class="sec-badge">5</span> Retensi &amp; Penghapusan Data (Data Retention &amp; Deletion)</h2>
-            <ul>
-              <li><strong>Efemeritas Pemrosesan Cloud (Ephemeral Processing):</strong> Teks lowongan yang dikirim ke Tier 2 Gemini API hanya diproses secara sementara di memori server selama durasi inferensi API dan langsung dibuang setelah skor risiko selesai dihitung.</li>
-              <li><strong>Penghapusan Riwayat Lokal:</strong> Kamu dapat menghapus seluruh riwayat pemindaian kapan saja melalui tombol <em>"Hapus Data Riwayat"</em> di menu Pengaturan CeKerja.</li>
-              <li><strong>Uninstalasi Aplikasi:</strong> Menghapus aplikasi CeKerja dari perangkat kamu akan menghapus seluruh basis data lokal (SQLite) secara permanen dari penyimpanan perangkat.</li>
-            </ul>
+            <h2><span class="sec-badge">5</span> Cara Kerja Deteksi</h2>
+            <p>
+              CeKerja menganalisis pesan sepenuhnya di perangkatmu memakai mesin aturan. Mesin ini mencari pola yang umum pada tawaran kerja yang menyesatkan, seperti permintaan biaya di muka, ajakan pindah ke saluran lain, atau isolasi. Analisis berjalan tanpa internet.
+            </p>
+            <p>
+              Analisis berbasis AI di cloud (Google Gemini API) belum diaktifkan pada versi ini. Jika suatu saat diaktifkan, kami akan memperbarui Kebijakan Privasi ini lebih dulu dan meminta persetujuan terpisah sebelum teks apa pun dikirim.
+            </p>
           </article>
 
           <!-- Section 6 -->
           <article class="legal-card" id="sec-6">
-            <h2><span class="sec-badge">6</span> Integrasi Hotline Pengaduan Resmi (BP2MI)</h2>
+            <h2><span class="sec-badge">6</span> Berbagi Data Telemetri Penggunaan (Opsional)</h2>
             <p>
-              CeKerja menyediakan fitur tombol akses cepat ke Hotline Resmi <strong>Badan Pelindungan Pekerja Migran Indonesia (BP2MI)</strong> pada nomor <code>+62 800 1000</code> / <code>+62 21 29247777</code> untuk membantu penanganan potensi Tindak Pidana Perdagangan Orang (TPPO) atau penipuan kerja luar negeri.
+              Fitur ini mati secara default. Kamu bisa menyalakannya secara sukarela di Pengaturan Privasi dan mematikannya kapan saja.
             </p>
             <p>
-              Fitur ini bekerja menggunakan perintah standar Android <code>Intent.ACTION_DIAL</code> yang hanya membuka aplikasi Dial/Telepon bawaan HP kamu dengan nomor yang sudah terisi. CeKerja tidak pernah melakukan panggilan telepon otomatis tanpa persetujuan dan konfirmasi langsung dari kamu.
+              Jika dinyalakan, CeKerja mengirim data telemetri berikut ke server kami:
+            </p>
+            <ul>
+              <li>Jenis kejadian;</li>
+              <li>Tingkat risiko (Rendah, Sedang, atau Tinggi);</li>
+              <li>Tanda-tanda risiko yang terdeteksi;</li>
+              <li>Jenis sumber pesan (WhatsApp, Telegram, SMS, tempel manual, atau unggah gambar);</li>
+              <li>Versi aplikasi;</li>
+              <li>Kode acak yang dibuat saat aplikasi dipasang (di server, kode ini di-hash sehingga bersifat pseudonim).</li>
+            </ul>
+            <p>
+              Server juga mencatat waktu data diterima.
+            </p>
+            <p>
+              Tidak dikirim dan tidak disimpan: teks pesan, isi notifikasi, nama kontak, nomor telepon, atau gambar.
+            </p>
+            <p>
+              Data telemetri ini telah dipseudonimisasi dan hanya dipakai untuk memperbaiki akurasi deteksi CeKerja. Data tersebut tidak terhubung dengan nama, nomor telepon, email, atau akun pribadimu.
+            </p>
+            <p>
+              Lokasi, transfer data lintas batas, dan lama penyimpanan: Server aplikasi berada di Singapura (Render) dan basis data di Jerman (Nuremberg, filess.io). Data disimpan paling lama 90 hari, lalu dihapus otomatis. Dengan menyalakan fitur ini secara aktif, kamu memberikan persetujuan eksplisit agar data telemetri tersebut dikirim dan disimpan di server di luar wilayah Indonesia sesuai ketentuan UU PDP.
+            </p>
+            <p>
+              Setelah fitur dimatikan, tidak ada data baru yang dikirim.
             </p>
           </article>
 
           <!-- Section 7 -->
           <article class="legal-card" id="sec-7">
-            <h2><span class="sec-badge">7</span> Keamanan Data &amp; Pelaporan Pelanggaran (Breach Notification)</h2>
-            <p>
-              Kami menerapkan standar keamanan teknis untuk melindungi data saat dalam perjalanan maupun saat tersimpan:
-            </p>
+            <h2><span class="sec-badge">7</span> Penyimpanan dan Penghapusan Data</h2>
             <ul>
-              <li><strong>Enkripsi Transmisi:</strong> Seluruh komunikasi data dengan API menggunakan enkripsi standar industri HTTPS / TLS 1.3.</li>
-              <li><strong>Isolasi Sandbox:</strong> Basis data lokal aplikasi diisolasi oleh keamanan kernel OS Android sehingga aplikasi lain tidak dapat mengintip data CeKerja.</li>
-              <li><strong>Pemberitahuan Pelanggaran Data (Data Breach Notification):</strong> Sesuai dengan <strong>UU PDP No. 27/2022 Pasal 46</strong>, apabila terjadi kegagalan perlindungan data pribadi pada infrastruktur transmisi kami yang berdampak pada pengguna, CeKerja berkomitmen memberikan pemberitahuan tertulis resmi kepada pengguna dan Lembaga Perlindungan Data Pribadi dalam waktu maksimal <strong>3 x 24 jam (72 jam)</strong> sejak insiden diketahui.</li>
+              <li><strong>Di perangkatmu:</strong> kamu dapat menghapus riwayat pemeriksaan lewat menu Pengaturan CeKerja, atau menghapus aplikasi dari perangkatmu.</li>
+              <li><strong>Di server:</strong> data telemetri dihapus otomatis setelah 90 hari. Karena data ini tidak terhubung dengan identitas pribadimu, kami tidak dapat mengaitkannya kembali kepadamu secara individual. Mematikan fitur berbagi data langsung menghentikan pengiriman data baru.</li>
             </ul>
           </article>
 
           <!-- Section 8 -->
           <article class="legal-card" id="sec-8">
-            <h2><span class="sec-badge">8</span> Batasan Tanggung Jawab (Disclaimer)</h2>
+            <h2><span class="sec-badge">8</span> Hotline Pengaduan Resmi</h2>
             <p>
-              Hasil analisis CeKerja (Skor Risiko dan label status: "Rendah", "Sedang", "Tinggi") merupakan indikasi berbasis model heuristik dan analisis bahasa statistik, bukan sebuah kepastian atau vonis hukum yang mengikat.
+              CeKerja menyediakan tombol akses cepat ke layanan pengaduan Kementerian Pelindungan Pekerja Migran Indonesia (KP2MI/BP2MI): call center 0800 1000, WhatsApp Pengaduan 0811-8080-141, dan email <a href="mailto:halopelindungan@bp2mi.go.id">halopelindungan@bp2mi.go.id</a>. Nomor dan alamat yang tampil di aplikasi mengikuti data resmi lembaga tersebut dan dapat diperbarui.
             </p>
             <p>
-              Pengguna disarankan untuk tetap melakukan verifikasi independen ke instansi pemerintah terkait (seperti SISKOP2MI / Kementerian Ketenagakerjaan) atau situs resmi perusahaan sebelum menyetujui tawaran kerja atau melakukan transaksi finansial apa pun.
+              Tombol hanya membuka aplikasi telepon, WhatsApp, atau email dengan tujuan yang sudah terisi. CeKerja tidak pernah menelepon atau mengirim pesan secara otomatis tanpa konfirmasimu.
             </p>
           </article>
 
           <!-- Section 9 -->
           <article class="legal-card" id="sec-9">
-            <h2><span class="sec-badge">9</span> Hak Pengguna &amp; Pengendalian Privasi (User Rights &amp; Opt-Out)</h2>
+            <h2><span class="sec-badge">9</span> Keamanan dan Pemberitahuan Pelanggaran Data</h2>
             <p>
-              Sesuai UU PDP No. 27/2022, kamu memiliki kendali penuh atas privasi data kamu:
+              Komunikasi data antara aplikasi dan server kami menggunakan HTTPS (TLS).
             </p>
-            <ul>
-              <li><strong>Pencabutan Izin Notifikasi:</strong> Kamu dapat mematikan izin Notifikasi kapan saja via <em>Pengaturan HP &gt; Akses Notifikasi &gt; Matikan CeKerja</em>. Kamu tetap bisa menggunakan fitur pemindaian manual.</li>
-              <li><strong>Hak Opt-Out Cloud AI:</strong> Kamu dapat menonaktifkan analisis Tier 2 (Gemini API) di menu Pengaturan Aplikasi dan memilih hanya menggunakan deteksi offline Tier 1.</li>
-              <li><strong>Hak Penghapusan Data:</strong> Kamu dapat menghapus riwayat analisis lokal kapan saja.</li>
-            </ul>
+            <p>
+              Basis data lokal dilindungi isolasi sistem Android, sehingga aplikasi lain tidak dapat membacanya.
+            </p>
+            <p>
+              Jika terjadi kegagalan pelindungan data pribadi, kami akan menyampaikan pemberitahuan tertulis kepada pengguna terdampak dan lembaga yang berwenang paling lambat 3 &times; 24 jam sejak insiden diketahui (Pasal 46 UU PDP). Karena CeKerja tidak menyimpan kontakmu, pemberitahuan kepada pengguna akan disampaikan lewat aplikasi dan halaman ini.
+            </p>
           </article>
 
           <!-- Section 10 -->
           <article class="legal-card" id="sec-10">
-            <h2><span class="sec-badge">10</span> Pembaruan Kebijakan Privasi</h2>
+            <h2><span class="sec-badge">10</span> Batasan Tanggung Jawab</h2>
             <p>
-              Kebijakan Privasi ini dapat diperbarui dari waktu ke waktu untuk menyesuaikan pengembangan fitur aplikasi atau pembaruan regulasi hukum yang berlaku.
+              Hasil analisis CeKerja (Rendah, Sedang, Tinggi) adalah indikator berbasis aturan deteksi, bukan kepastian atau vonis hukum. Hasil &ldquo;Rendah&rdquo; bukan jaminan lowongan itu asli, dan keaslian perusahaan tidak diverifikasi oleh aplikasi.
             </p>
             <p>
-              Perubahan bermakna akan diinformasikan melalui aplikasi atau melalui pembaruan di halaman web ini. Tanggal pembaruan terakhir akan selalu dicantumkan di bagian atas dokumen ini.
+              Sebelum menyetujui tawaran kerja atau mengirim uang, lakukan verifikasi mandiri lewat sumber resmi, misalnya SISKOP2MI atau kanal pengaduan KP2MI/BP2MI.
             </p>
           </article>
 
           <!-- Section 11 -->
           <article class="legal-card" id="sec-11">
-            <h2><span class="sec-badge">11</span> Kontak Kami</h2>
+            <h2><span class="sec-badge">11</span> Hak dan Kontrol Kamu</h2>
+            <ul>
+              <li><strong>Izin notifikasi:</strong> dapat dicabut kapan saja lewat Pengaturan HP tanpa memengaruhi fitur pemeriksaan manual.</li>
+              <li><strong>Berbagi data telemetri:</strong> dapat dimatikan kapan saja di Pengaturan Privasi untuk mencabut persetujuan pengiriman data baru.</li>
+              <li><strong>Riwayat di perangkat:</strong> dapat dihapus kapan saja.</li>
+              <li><strong>Pertanyaan atau permintaan terkait privasi:</strong> hubungi kami lewat kontak di bawah.</li>
+            </ul>
+          </article>
+
+          <!-- Section 12 -->
+          <article class="legal-card" id="sec-12">
+            <h2><span class="sec-badge">12</span> Pembaruan Kebijakan</h2>
             <p>
-              Jika kamu memiliki pertanyaan, saran, atau ingin melaksanakan hak-hak privasi kamu terkait Kebijakan Privasi ini, silakan hubungi kami melalui:
+              Kebijakan ini dapat diperbarui. Perubahan yang bermakna akan diinformasikan lewat aplikasi atau halaman ini, dan tanggal berlaku terbaru dicantumkan di bagian atas.
             </p>
+          </article>
+
+          <!-- Section 13 -->
+          <article class="legal-card" id="sec-13">
+            <h2><span class="sec-badge">13</span> Kontak</h2>
             <ul>
               <li><strong>Email:</strong> <a href="mailto:cekerja2026@gmail.com">cekerja2026@gmail.com</a></li>
-              <li><strong>Proyek:</strong> CeKerja — Personal Leadership Project (PLP), Young Leaders for Indonesia (YLI) National 2026</li>
+              <li><strong>Proyek:</strong> CeKerja, Personal Leadership Project (PLP), Young Leaders for Indonesia (YLI) National 2026.</li>
             </ul>
           </article>
 
@@ -651,8 +635,8 @@
         <div class="footer-light__col">
           <h4>Navigasi</h4>
           <ul>
-            <li><a href="index.html#cara-kerja">Cara Kerja</a></li>
             <li><a href="index.html#fitur">Fitur</a></li>
+            <li><a href="index.html#cara-kerja">Cara Kerja</a></li>
             <li><a href="index.html#tim">Tim</a></li>
           </ul>
         </div>
