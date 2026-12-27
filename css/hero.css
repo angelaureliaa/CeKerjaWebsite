@@ -1682,55 +1682,201 @@ html, body {
 }
 
 /* ============================================================
-   CTA BOX | light version
+   CLOSING CTA | Stripe-Inspired 2-Column Split Above Footer
+   Strictly reuses existing CeKerja palette tokens
    ============================================================ */
-.cta-box-light {
-  max-width: 580px;
-  margin: 0 auto;
-  text-align: center;
-  background: linear-gradient(145deg, var(--brand-light), #D6EDF7);
-  border: 1.5px solid var(--brand-border);
-  border-radius: 28px;
-  padding: clamp(3rem, 6vw, 4.5rem) clamp(2rem, 5vw, 4rem);
-  box-shadow: var(--shadow-md);
+.closing-cta {
+  background: var(--surface);
+  border-block-start: 1px solid var(--border);
+  padding-block: clamp(4.5rem, 8vw, 6.25rem);
 }
-.cta-box-light h2 {
-  font-size: clamp(1.75rem, 4vw, 2.25rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  color: var(--text-head);
-  margin-bottom: 0.875rem;
+
+.lx-container--cta {
+  max-inline-size: 1180px;
 }
-.cta-box-light p {
-  font-size: 1rem;
-  color: var(--text-body);
-  line-height: 1.75;
-  margin-bottom: 2.25rem;
+
+.closing-cta__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.25rem, 5vw, 3.5rem);
+  align-items: center;
 }
-.cta-coming-light {
+
+/* Left Column: Headline, Subheadline & Action Row */
+.closing-cta__copy {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  background: white;
-  border: 1.5px dashed var(--brand-border);
-  border-radius: 16px;
-  padding: 1.5rem 2rem;
+  text-align: center;
+  min-inline-size: 0;
 }
-.cta-coming-light .badge-row {
-  display: flex; align-items: center; gap: 10px;
+
+.closing-cta__title {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: clamp(1.875rem, 1.35rem + 1.8vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--text-head);
+  text-wrap: balance;
+  margin: 0 0 1rem;
 }
-.cta-coming-light .badge-dot {
-  width: 8px; height: 8px; border-radius: 50%;
+
+.closing-cta__sub {
+  font-size: 1rem;
+  line-height: 1.68;
+  color: var(--text-muted);
+  max-inline-size: 460px;
+  margin: 0 0 1.875rem;
+}
+
+.closing-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.closing-cta__socials {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+}
+
+.closing-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  block-size: 44px;
+  padding-inline: 1.25rem;
+  border-radius: 10px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.90625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 180ms var(--ease),
+              border-color 180ms var(--ease),
+              color 180ms var(--ease),
+              transform 180ms var(--ease),
+              box-shadow 180ms var(--ease);
+}
+
+.closing-btn:active {
+  transform: translateY(0);
+}
+
+.closing-btn:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+
+.closing-btn--primary {
   background: var(--brand);
-  box-shadow: 0 0 8px rgba(23,89,124,0.35);
-  animation: breathe-light 2s ease-in-out infinite;
+  color: var(--surface);
+  border: 1px solid var(--brand);
+  padding-inline: 1.4rem;
+  box-shadow: var(--shadow-sm);
 }
-.cta-coming-light .badge-label {
-  font-size: 1rem; font-weight: 800; color: var(--brand);
+.closing-btn--primary:hover {
+  background: var(--brand-dark);
+  border-color: var(--brand-dark);
+  color: var(--surface);
+  text-decoration: none;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
 }
-.cta-coming-light .badge-sub {
-  font-size: 0.875rem; color: var(--text-muted);
+
+.closing-btn--outline {
+  background: var(--surface);
+  color: var(--text-body);
+  border: 1px solid var(--border-mid);
+  box-shadow: var(--shadow-xs);
+}
+.closing-btn--outline:hover {
+  background: var(--brand-light);
+  border-color: var(--brand-border);
+  color: var(--brand);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+/* Right Column: Sleek Framed QR Code Card */
+.closing-cta__qr-col {
+  display: flex;
+  justify-content: center;
+}
+
+.closing-qr-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.875rem;
+  box-shadow:
+    0 18px 40px -14px rgba(15, 69, 96, 0.13),
+    0 4px 12px -4px rgba(15, 69, 96, 0.06);
+}
+
+.closing-qr-card__frame {
+  padding: 0.625rem;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.closing-qr-card__frame img {
+  inline-size: 168px;
+  block-size: 168px;
+  display: block;
+  border-radius: 6px;
+}
+
+.closing-qr-card__caption {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-align: center;
+  margin: 0;
+  line-height: 1.4;
+}
+
+@media (min-width: 900px) {
+  .closing-cta__grid {
+    grid-template-columns: minmax(0, 60fr) minmax(0, 40fr);
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+  }
+  .closing-cta__copy {
+    align-items: flex-start;
+    text-align: start;
+  }
+  .closing-cta__actions {
+    justify-content: flex-start;
+  }
+  .closing-cta__qr-col {
+    justify-content: flex-end;
+  }
+  .closing-qr-card__frame img {
+    inline-size: 176px;
+    block-size: 176px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .closing-btn {
+    transition: none;
+  }
+  .closing-btn:hover {
+    transform: none;
+  }
 }
 
 /* ============================================================
