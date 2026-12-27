@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css?v=2" />
-  <link rel="stylesheet" href="css/hero.css?v=6" />
+  <link rel="stylesheet" href="css/hero.css?v=7" />
 </head>
 <body>
 
@@ -70,71 +70,216 @@
   <main id="main-content">
 
     <!-- ============================================================
-         HERO | Asymmetric Two-Column Editorial & App Screenshot
+         HERO | Centered Copy + Layered Floating UI Showcase
          ============================================================ -->
     <section class="hero-lux" id="beranda" aria-labelledby="hero-heading">
       <div class="hero-lux__scaffold">
-        <div class="hero-lux__grid">
 
-          <!-- Left column (lg:col-span-7): Copy & CTA -->
-          <div class="hero-lux__copy">
-            <h1 class="hero-lux__headline" id="hero-heading">
-              Cek tawaran kerja sebelum kamu membalas.
-            </h1>
+        <!-- 1. TOP AREA: Centered Editorial Copy -->
+        <div class="hero-lux__header">
+          <a href="#cara-kerja" class="hero-pill hero-anim hero-anim--1">
+            <span class="hero-pill__dot" aria-hidden="true"></span>
+            <span>Perlindungan Kerja Berbasis AI di Perangkatmu</span>
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3.5 8H12.5M9 4.5L12.5 8L9 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
 
-            <p class="hero-lux__subcopy">
-              Tahu lebih awal kalau chat WhatsApp, Telegram, atau SMS mengarah ke penipuan kerja—tanpa perlu bikin akun.
-            </p>
+          <h1 class="hero-lux__headline hero-anim hero-anim--2" id="hero-heading">
+            Deteksi chat lowongan penipuan sebelum kamu terjebak.
+          </h1>
 
-            <div class="hero-lux__cta-wrap">
-              <a
-                href="#download"
-                class="cta-primary-navy"
-                aria-label="Daftar akses awal CeKerja"
-              >
-                Daftar Akses Awal
-              </a>
+          <p class="hero-lux__subcopy hero-anim hero-anim--3">
+            CeKerja membantu mengenali indikasi penipuan kerja (TPPO) di WhatsApp, Telegram, dan SMS secara otomatis—langsung dari ponselmu.
+          </p>
 
-              <ul class="hero-lux__trust-list" aria-label="Keunggulan CeKerja">
-                <li class="hero-lux__trust-item">
-                  <svg class="hero-lux__check" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M3.25 8.5L6.5 11.75L12.75 4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                  <span>Khusus Android</span>
-                </li>
-                <li class="hero-lux__trust-sep" aria-hidden="true">·</li>
-                <li class="hero-lux__trust-item">
-                  <svg class="hero-lux__check" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M3.25 8.5L6.5 11.75L12.75 4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                  <span>Gratis</span>
-                </li>
-                <li class="hero-lux__trust-sep" aria-hidden="true">·</li>
-                <li class="hero-lux__trust-item">
-                  <svg class="hero-lux__check" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M3.25 8.5L6.5 11.75L12.75 4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                  <span>Tanpa simpan data chat</span>
-                </li>
-              </ul>
+          <div class="hero-lux__actions hero-anim hero-anim--4">
+            <a
+              href="#download"
+              class="hero-btn hero-btn--primary"
+              aria-label="Daftar akses awal CeKerja"
+            >
+              Daftar Akses Awal
+            </a>
+            <a
+              href="#demo-video"
+              class="hero-btn hero-btn--secondary"
+              id="hero-watch-demo"
+              aria-label="Tonton demo aplikasi CeKerja"
+            >
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M4.5 3.45C4.5 2.86 5.14 2.49 5.65 2.79L12.78 7.34C13.24 7.64 13.24 8.36 12.78 8.66L5.65 13.21C5.14 13.51 4.5 13.14 4.5 12.55V3.45Z"/>
+              </svg>
+              <span>Tonton Demo</span>
+            </a>
+          </div>
+
+          <p class="hero-lux__trust-line hero-anim hero-anim--4" aria-label="Keunggulan CeKerja">
+            Khusus Android &nbsp;·&nbsp; Gratis &nbsp;·&nbsp; Data tetap di ponsel
+          </p>
+        </div><!-- /.hero-lux__header -->
+
+        <!-- 2. BOTTOM AREA: Layered Floating UI Collage -->
+        <div class="hero-stage hero-anim hero-anim--5" aria-label="Pratinjau interaktif dan demo aplikasi CeKerja">
+          <div class="hero-stage__backdrop" aria-hidden="true"></div>
+
+          <!-- Center Main Window: Immediately playable YouTube Demo -->
+          <div class="hero-window hero-window--main" id="demo-video">
+            <div class="hero-window__chrome">
+              <div class="hero-window__dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="hero-window__title">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2.5L4.5 5.5V11.5C4.5 16.5 7.7 20.6 12 22C16.3 20.6 19.5 16.5 19.5 11.5V5.5L12 2.5Z"/>
+                  <path d="M8.8 12.2L11 14.4L15.4 9.8"/>
+                </svg>
+                <span>Demo Aplikasi · CeKerja</span>
+              </div>
+              <span class="hero-window__tag">Android</span>
             </div>
-          </div><!-- /.hero-lux__copy -->
 
-          <!-- Right column (lg:col-span-5): Real CeKerja App Screenshot in Slim Android Frame -->
-          <div class="hero-lux__visual">
-            <div class="android-device">
-              <img
-                src="assets/images/cekerja-hasil-analisis.png"
-                alt="Tampilan layar Hasil Analisis Risiko Tinggi pada aplikasi Android CeKerja"
-                width="489"
-                height="1024"
-                fetchpriority="high"
-                class="android-device__img"
-              />
+            <div class="hero-window__video">
+              <iframe
+                src="https://www.youtube.com/embed/Mnlkoy6Xqtw?rel=0"
+                title="Video Demo Aplikasi CeKerja"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
             </div>
-          </div><!-- /.hero-lux__visual -->
+          </div><!-- /.hero-window--main -->
 
-        </div><!-- /.hero-lux__grid -->
+          <!-- Side UI Cards Wrapper (overlapping on desktop, clean grid/stack on tablet & mobile) -->
+          <div class="hero-stage__sides">
+
+            <!-- Floating Left Card: Redesigned crisp CeKerja "Aktivitas Terbaru" & Quick Check -->
+            <div class="hero-parallax hero-parallax--left" data-parallax="-26">
+              <div class="hero-window hero-window--card">
+                <div class="hero-window__chrome hero-window__chrome--compact">
+                  <div class="hero-window__dots" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <div class="hero-window__title">Aktivitas Terbaru</div>
+                  <span class="hero-ui-live">
+                    <span class="hero-ui-live__dot" aria-hidden="true"></span>
+                    Aktif
+                  </span>
+                </div>
+
+                <div class="hero-ui-body">
+                  <!-- Protection Banner from CeKerja UI -->
+                  <div class="hero-ui-banner">
+                    <div class="hero-ui-banner__title">Proteksi latar aktif</div>
+                    <div class="hero-ui-banner__sub">Memantau chat masuk dari pola rekrutmen berisiko.</div>
+                  </div>
+
+                  <!-- Recent Activity List -->
+                  <div class="hero-ui-feed">
+                    <div class="hero-ui-item">
+                      <div class="hero-ui-item__top">
+                        <span class="hero-ui-item__date">25 Agu 2026</span>
+                        <span class="hero-ui-badge hero-ui-badge--danger">Risiko Tinggi</span>
+                      </div>
+                      <p class="hero-ui-item__text">+62 812-XXXX menawarkan kerja admin di Kamboja gaji 200 jt/bln…</p>
+                    </div>
+
+                    <div class="hero-ui-item">
+                      <div class="hero-ui-item__top">
+                        <span class="hero-ui-item__date">12 Agu 2026</span>
+                        <span class="hero-ui-badge hero-ui-badge--amber">Risiko Sedang</span>
+                      </div>
+                      <p class="hero-ui-item__text">+62 857-XXXX tawaran marketing Surabaya janji gaji 12 jt/bln…</p>
+                    </div>
+
+                    <div class="hero-ui-item">
+                      <div class="hero-ui-item__top">
+                        <span class="hero-ui-item__date">30 Jul 2026</span>
+                        <span class="hero-ui-badge hero-ui-badge--brand">Risiko Rendah</span>
+                      </div>
+                      <p class="hero-ui-item__text">+62 813-XXXX lowongan staf produksi via agensi terdaftar…</p>
+                    </div>
+                  </div>
+
+                  <!-- Quick Actions Pill from CeKerja FAB -->
+                  <div class="hero-ui-quick" aria-hidden="true">
+                    <span class="hero-ui-chip">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="4" width="20" height="16" rx="2"/>
+                        <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/>
+                      </svg>
+                      Cek Manual
+                    </span>
+                    <span class="hero-ui-chip">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                        <circle cx="9" cy="9" r="2"/>
+                        <path d="M21 15l-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+                      </svg>
+                      Scan OCR
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div><!-- /.hero-parallax--left -->
+
+            <!-- Floating Right Card: Redesigned crisp CeKerja "Hasil Analisis — Risiko Tinggi" -->
+            <div class="hero-parallax hero-parallax--right" data-parallax="24">
+              <div class="hero-window hero-window--card">
+                <div class="hero-window__chrome hero-window__chrome--compact">
+                  <div class="hero-window__dots" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <div class="hero-window__title">Hasil Analisis</div>
+                  <span class="hero-window__tag">Lokal</span>
+                </div>
+
+                <div class="hero-ui-body hero-ui-result">
+                  <div class="hero-ui-result__hero">
+                    <span class="hero-ui-result__shield" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2.5L4.5 5.5V11.5C4.5 16.5 7.7 20.6 12 22C16.3 20.6 19.5 16.5 19.5 11.5V5.5L12 2.5Z"/>
+                        <path d="M9.5 9.5L14.5 14.5M14.5 9.5L9.5 14.5"/>
+                      </svg>
+                    </span>
+                    <div class="hero-ui-result__level">Risiko Tinggi</div>
+                    <div class="hero-ui-result__caption">Pesan ini menunjukkan tanda kuat penipuan kerja</div>
+                  </div>
+
+                  <div class="hero-ui-signals">
+                    <div class="hero-ui-signals__head">
+                      <span class="hero-ui-signals__flag" aria-hidden="true">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+                          <line x1="4" y1="22" x2="4" y2="15"/>
+                        </svg>
+                      </span>
+                      <span>Sinyal Risiko Terdeteksi</span>
+                    </div>
+
+                    <ul class="hero-ui-signals__list">
+                      <li>
+                        <strong>Jaminan Tawaran Kerja Instan</strong>
+                        <span>Penempatan luar negeri tanpa dokumen wajib.</span>
+                      </li>
+                      <li>
+                        <strong>Detail Pekerjaan Tidak Jelas</strong>
+                        <span>Tidak menyebutkan nama perusahaan resmi.</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div class="hero-ui-result__actions" aria-hidden="true">
+                    <span class="hero-ui-pill-btn hero-ui-pill-btn--outline">Hubungi Hotline BP2MI</span>
+                    <span class="hero-ui-pill-btn hero-ui-pill-btn--solid">Tutup</span>
+                  </div>
+                </div>
+              </div>
+            </div><!-- /.hero-parallax--right -->
+
+          </div><!-- /.hero-stage__sides -->
+        </div><!-- /.hero-stage -->
+
       </div><!-- /.hero-lux__scaffold -->
     </section>
 
@@ -377,42 +522,6 @@
           </article>
 
         </div><!-- /.bento-grid -->
-
-      </div><!-- /.lx-container -->
-    </section>
-
-
-    <!-- ============================================================
-         VIDEO DEMO | YouTube Embed
-         ============================================================ -->
-    <section class="section-light" id="demo-video" aria-labelledby="video-heading" style="border-bottom:1px solid var(--border);">
-      <div class="lx-container">
-
-        <header class="lx-header">
-          <div class="lx-eyebrow" role="note">
-            <span class="lx-eyebrow__dot" aria-hidden="true"></span>
-            Demo Aplikasi
-          </div>
-          <h2 class="lx-section-title" id="video-heading">
-            Lihat bagaimana CeKerja melindungi Anda secara langsung
-          </h2>
-          <p class="lx-section-sub">
-            Tonton alur kerja CeKerja saat memindai pesan mencurigakan dan memberikan peringatan sebelum Anda sempat membalas.
-          </p>
-        </header>
-
-        <div class="video-showcase">
-          <div class="video-showcase__frame">
-            <iframe
-              src="https://www.youtube.com/embed/Mnlkoy6Xqtw?rel=0"
-              title="Video Demo Aplikasi CeKerja"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen
-            ></iframe>
-          </div>
-        </div>
 
       </div><!-- /.lx-container -->
     </section>
@@ -945,6 +1054,64 @@
       }, { rootMargin: '-50% 0px -50% 0px' });
 
       sections.forEach(function (section) { observer.observe(section); });
+    }
+
+    /* ── Highlight demo window when clicking "Tonton Demo" ── */
+    const watchDemoBtn = document.getElementById('hero-watch-demo');
+    const demoWindow   = document.getElementById('demo-video');
+    if (watchDemoBtn && demoWindow) {
+      watchDemoBtn.addEventListener('click', function () {
+        demoWindow.classList.remove('is-highlighted');
+        void demoWindow.offsetWidth;
+        demoWindow.classList.add('is-highlighted');
+        setTimeout(function () {
+          demoWindow.classList.remove('is-highlighted');
+        }, 1600);
+      });
+    }
+
+    /* ── Gentle parallax fallback when CSS scroll-driven animations are unsupported ── */
+    if (
+      !CSS.supports('(animation-timeline: view()) and (animation-range: entry)') &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      const stage  = document.querySelector('.hero-stage');
+      const layers = document.querySelectorAll('.hero-parallax[data-parallax]');
+      if (stage && layers.length && 'IntersectionObserver' in window) {
+        let ticking = false;
+        function updateParallax() {
+          ticking = false;
+          if (window.innerWidth < 1024) {
+            layers.forEach(function (el) { el.style.transform = ''; });
+            return;
+          }
+          const rect = stage.getBoundingClientRect();
+          const vh   = window.innerHeight || 800;
+          const progress = Math.min(1, Math.max(0, (vh - rect.top) / (vh + rect.height)));
+          const centered = (progress - 0.5) * 2;
+          layers.forEach(function (el) {
+            const delta = Number(el.getAttribute('data-parallax')) || 0;
+            el.style.transform = 'translateY(' + (centered * delta).toFixed(1) + 'px)';
+          });
+        }
+        function onScrollParallax() {
+          if (!ticking) {
+            ticking = true;
+            window.requestAnimationFrame(updateParallax);
+          }
+        }
+        const stageObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              window.addEventListener('scroll', onScrollParallax, { passive: true });
+              updateParallax();
+            } else {
+              window.removeEventListener('scroll', onScrollParallax);
+            }
+          });
+        }, { threshold: 0 });
+        stageObserver.observe(stage);
+      }
     }
   </script>
 
