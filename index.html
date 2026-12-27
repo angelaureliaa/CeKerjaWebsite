@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css?v=2" />
-  <link rel="stylesheet" href="css/hero.css?v=9" />
+  <link rel="stylesheet" href="css/hero.css?v=10" />
 </head>
 <body>
 
@@ -75,22 +75,19 @@
     <section class="hero-lux" id="beranda" aria-labelledby="hero-heading">
       <div class="hero-lux__scaffold">
 
-        <!-- 1. TOP AREA: Centered Editorial Copy -->
+        <!-- 1. TOP AREA: Centered Single-Column Stack -->
         <div class="hero-lux__header">
-          <a href="#cara-kerja" class="hero-pill hero-anim hero-anim--1">
+          <div class="hero-pill hero-anim hero-anim--1" role="note">
             <span class="hero-pill__dot" aria-hidden="true"></span>
-            <span>Perlindungan Kerja Berbasis AI di Perangkatmu</span>
-            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M3.5 8H12.5M9 4.5L12.5 8L9 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
+            <span>Didukung Young Leaders for Indonesia (YLI) 2026</span>
+          </div>
 
           <h1 class="hero-lux__headline hero-anim hero-anim--2" id="hero-heading">
             Deteksi chat lowongan penipuan sebelum kamu terjebak.
           </h1>
 
           <p class="hero-lux__subcopy hero-anim hero-anim--3">
-            CeKerja membantu mengenali indikasi penipuan kerja (TPPO) di WhatsApp, Telegram, dan SMS secara otomatis—langsung dari ponselmu.
+            Tahu lebih awal kalau chat WhatsApp, Telegram, atau SMS mengarah ke penipuan kerja—tanpa perlu bikin akun.
           </p>
 
           <div class="hero-lux__actions hero-anim hero-anim--4">
@@ -105,18 +102,37 @@
               href="#demo-video"
               class="hero-btn hero-btn--secondary"
               id="hero-watch-demo"
-              aria-label="Tonton demo aplikasi CeKerja"
+              aria-label="Lihat demo aplikasi CeKerja"
             >
               <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                 <path d="M4.5 3.45C4.5 2.86 5.14 2.49 5.65 2.79L12.78 7.34C13.24 7.64 13.24 8.36 12.78 8.66L5.65 13.21C5.14 13.51 4.5 13.14 4.5 12.55V3.45Z"/>
               </svg>
-              <span>Tonton Demo</span>
+              <span>Lihat Demo</span>
             </a>
           </div>
 
-          <p class="hero-lux__trust-line hero-anim hero-anim--4" aria-label="Keunggulan CeKerja">
-            Khusus Android &nbsp;·&nbsp; Gratis &nbsp;·&nbsp; Data tetap di ponsel
-          </p>
+          <ul class="hero-lux__trust-line hero-anim hero-anim--4" aria-label="Keunggulan CeKerja">
+            <li class="hero-lux__trust-item">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3.25 8.5L6.5 11.75L12.75 4.75"/>
+              </svg>
+              <span>Khusus Android</span>
+            </li>
+            <li class="hero-lux__trust-sep" aria-hidden="true">·</li>
+            <li class="hero-lux__trust-item">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3.25 8.5L6.5 11.75L12.75 4.75"/>
+              </svg>
+              <span>Gratis</span>
+            </li>
+            <li class="hero-lux__trust-sep" aria-hidden="true">·</li>
+            <li class="hero-lux__trust-item">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3.25 8.5L6.5 11.75L12.75 4.75"/>
+              </svg>
+              <span>Tanpa simpan data chat</span>
+            </li>
+          </ul>
         </div><!-- /.hero-lux__header -->
 
         <!-- 2. BOTTOM AREA: Layered Floating UI Collage -->
@@ -1055,22 +1071,6 @@
             </article>
 
           </div>
-        </div>
-
-        <!-- YLI acknowledgement -->
-        <div style="
-          margin-top:3rem;
-          text-align:center;
-          padding:1.5rem 2rem;
-          background:var(--surface);
-          border:1px solid var(--border);
-          border-radius:16px;
-          font-size:0.875rem;
-          color:var(--text-muted);
-          line-height:1.7;
-        " role="note">
-          CeKerja adalah bagian dari <strong style="color:var(--text-head);">Personal Leadership Project (PLP)</strong>,
-          didukung oleh program <strong style="color:var(--text-head);">Young Leaders for Indonesia (YLI) National 2026</strong>.
         </div>
 
       </div><!-- /.lx-container -->
