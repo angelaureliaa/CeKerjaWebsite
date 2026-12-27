@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css?v=2" />
-  <link rel="stylesheet" href="css/hero.css?v=23" />
+  <link rel="stylesheet" href="css/hero.css?v=24" />
 </head>
 <body>
 
@@ -1984,18 +1984,50 @@
       });
     }
 
-    /* ── Scroll-Triggered Reveal & Interactive Vertical Flow Highlighting ── */
+    /* ── Unified Scroll Reveals & Dark-Mode Typewriter Headlines ── */
+    const prefersReducedMotionAll = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const archSection = document.getElementById('cara-kerja');
     const archDiagram = document.getElementById('arch-diagram');
 
+    function runTypewriter(el) {
+      if (!el || el.dataset.twDone) return;
+      const fullText = el.getAttribute('data-typewriter') || '';
+      if (!fullText) return;
+      el.dataset.twDone = '1';
+      el.textContent = '';
+      el.classList.add('is-typing');
+
+      let idx = 0;
+      const stepMs = 30;
+      let lastTs = performance.now();
+
+      function tick(now) {
+        if (now - lastTs >= stepMs) {
+          idx += 1;
+          el.textContent = fullText.slice(0, idx);
+          lastTs = now;
+        }
+        if (idx < fullText.length) {
+          requestAnimationFrame(tick);
+        } else {
+          window.setTimeout(function () {
+            el.classList.remove('is-typing');
+          }, 420);
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
     if (archSection) {
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!reducedMotion && 'IntersectionObserver' in window) {
+      const ckTw = archSection.querySelector('#ck-title [data-typewriter]');
+      if (!prefersReducedMotionAll && 'IntersectionObserver' in window) {
         archSection.classList.add('arch-will-reveal');
+        if (ckTw) ckTw.textContent = '';
         const revealTarget = archSection.querySelector('.arch-top') || archSection;
         const revealObserver = new IntersectionObserver(function (entries, obs) {
           if (entries[0] && entries[0].isIntersecting) {
             archSection.classList.add('is-inview');
+            if (ckTw) runTypewriter(ckTw);
             obs.disconnect();
           }
         }, { threshold: 0.25 });
@@ -2195,71 +2227,29 @@
       startLoop();
     }
 
-    /* ── Unified Calm Scroll Reveals & Dark-Mode Typewriter Headlines ── */
-    const prefersReducedGlobal = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    /* ── Calm 0.5s Ease-Out Scroll Reveals Across All Remaining Sections ── */
     const revealEls = Array.from(document.querySelectorAll('.reveal-on-scroll'));
-    const twEls     = Array.from(document.querySelectorAll('[data-typewriter]'));
-
-    if (!prefersReducedGlobal && 'IntersectionObserver' in window) {
+    if (!prefersReducedMotionAll && 'IntersectionObserver' in window && revealEls.length) {
       document.documentElement.classList.add('js-reveal');
       const revealThreshold = window.innerWidth < 768 ? 0.12 : 0.25;
+
+      revealEls.forEach(function (el) {
+        const innerTw = el.querySelector('[data-typewriter]');
+        if (innerTw) innerTw.textContent = '';
+      });
 
       const sectionObserver = new IntersectionObserver(function (entries, obs) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-revealed');
+            const innerTw = entry.target.querySelector('[data-typewriter]');
+            if (innerTw) runTypewriter(innerTw);
             obs.unobserve(entry.target);
           }
         });
       }, { threshold: revealThreshold });
 
       revealEls.forEach(function (el) { sectionObserver.observe(el); });
-
-      function runTypewriter(el) {
-        const fullText = el.getAttribute('data-typewriter') || '';
-        if (!fullText || el.dataset.twDone) return;
-        el.dataset.twDone = '1';
-        el.textContent = '';
-        el.classList.add('is-typing');
-
-        let idx = 0;
-        const stepMs = 30;
-        let lastTs = performance.now();
-
-        function tick(now) {
-          if (now - lastTs >= stepMs) {
-            idx += 1;
-            el.textContent = fullText.slice(0, idx);
-            lastTs = now;
-          }
-          if (idx < fullText.length) {
-            requestAnimationFrame(tick);
-          } else {
-            window.setTimeout(function () {
-              el.classList.remove('is-typing');
-            }, 420);
-          }
-        }
-        requestAnimationFrame(tick);
-      }
-
-      const twMap = new WeakMap();
-      const twObserver = new IntersectionObserver(function (entries, obs) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            const targetSpan = twMap.get(entry.target);
-            if (targetSpan) runTypewriter(targetSpan);
-            obs.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.25 });
-
-      twEls.forEach(function (el) {
-        const anchor = el.closest('h2') || el.parentElement || el;
-        twMap.set(anchor, el);
-        el.textContent = '';
-        twObserver.observe(anchor);
-      });
     }
   </script>
 
