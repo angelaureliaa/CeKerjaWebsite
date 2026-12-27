@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css?v=2" />
-  <link rel="stylesheet" href="css/hero.css?v=22" />
+  <link rel="stylesheet" href="css/hero.css?v=23" />
 </head>
 <body>
 
@@ -223,7 +223,7 @@
     <section class="section-light-alt" id="fitur" aria-labelledby="fitur-heading">
       <div class="lx-container lx-container--bento">
 
-        <header class="lx-header">
+        <header class="lx-header reveal-on-scroll">
           <div class="lx-eyebrow" role="note">
             <span class="lx-eyebrow__dot" aria-hidden="true"></span>
             Fitur
@@ -237,7 +237,7 @@
         </header>
 
         <!-- Asymmetric Bento Grid (Row 1: 7/5 | Row 2: 4/4/4) -->
-        <div class="sbento-grid" role="list" aria-label="Fitur utama CeKerja">
+        <div class="sbento-grid reveal-on-scroll reveal-on-scroll--d1" role="list" aria-label="Fitur utama CeKerja">
 
           <!-- Card 1 (Wide Anchor): Deteksi Pasif & Alert Seketika -->
           <article class="sbento-card sbento-card--wide" data-feature="deteksi" role="listitem">
@@ -537,7 +537,7 @@
               Cara Kerja
             </div>
             <h2 class="arch-title" id="ck-title">
-              <span class="arch-title__lead">Bekerja otomatis di perangkatmu.</span>
+              <span class="arch-title__lead tw-target" data-typewriter="Bekerja otomatis di perangkatmu." aria-label="Bekerja otomatis di perangkatmu.">Bekerja otomatis di perangkatmu.</span>
               <span class="arch-title__muted">Memindai notifikasi WhatsApp, Telegram, dan SMS secara lokal tanpa menyimpan teks pesan.</span>
             </h2>
           </header>
@@ -800,14 +800,14 @@
         <canvas class="arch-wave-canvas" id="arch-wave-canvas" aria-hidden="true"></canvas>
 
         <div class="lx-container lx-container--arch arch-results__inner">
-          <div class="arch-results__head">
+          <div class="arch-results__head reveal-on-scroll">
             <h2 class="arch-results__title" id="hasil-heading">
-              <strong class="arch-results__lead">Diuji di lapangan.</strong>
+              <strong class="arch-results__lead tw-target" data-typewriter="Diuji di lapangan." aria-label="Diuji di lapangan.">Diuji di lapangan.</strong>
               <span class="arch-results__muted">Dirancang untuk melindungi pencari kerja Indonesia, kini hadir di Google Play.</span>
             </h2>
           </div>
 
-          <div class="arch-metrics" role="list" aria-label="Hasil pengembangan dan validasi CeKerja">
+          <div class="arch-metrics reveal-on-scroll reveal-on-scroll--d1" role="list" aria-label="Hasil pengembangan dan validasi CeKerja">
             <div class="arch-metric" role="listitem">
               <div class="arch-metric__value">4,80 / 5</div>
               <p class="arch-metric__label">Skor kemudahan pakai pertama kali (closed testing, n=5)</p>
@@ -833,7 +833,7 @@
             href="https://play.google.com/store/apps/details?id=net.angelaurelia.cekerja"
             target="_blank"
             rel="noopener noreferrer"
-            class="arch-results__cta"
+            class="arch-results__cta reveal-on-scroll reveal-on-scroll--d2"
             aria-label="Coba CeKerja di Google Play"
           >
             <span>Coba CeKerja di Google Play</span>
@@ -852,7 +852,7 @@
          ============================================================ -->
     <section class="editorial-quote" id="testimoni" aria-label="Testimoni dan Tanggapan">
       <div class="lx-container editorial-quote__inner">
-        <div class="editorial-quote__wrap">
+        <div class="editorial-quote__wrap reveal-on-scroll">
 
           <div class="editorial-quote__stage" id="quote-stage">
             <!-- Item 1: BP3MI Bali (Default active) -->
@@ -894,104 +894,12 @@
 
 
     <!-- ============================================================
-         TRUST / PRIVACY | Accordion Dropdowns
-         ============================================================ -->
-    <section class="section-light" id="privasi" aria-labelledby="privasi-heading">
-      <div class="lx-container">
-        <div class="trust-grid">
-
-          <!-- Copy column -->
-          <div class="trust-copy">
-            <div class="lx-eyebrow" role="note">
-              <span class="lx-eyebrow__dot" aria-hidden="true"></span>
-              Privasi &amp; Keamanan
-            </div>
-            <h2 class="lx-section-title" id="privasi-heading">
-              Anda mempercayai kami dengan notifikasi Anda. Kami jaga kepercayaan itu.
-            </h2>
-            <p class="lx-section-sub" style="margin-left:0;">
-              Dari filter lapisan pertama yang tidak pernah menyentuh OTP atau notifikasi bank, sampai penyamaran data pribadi di ponsel Anda sendiri, semuanya dirancang dengan asumsi bahwa privasi bukan pilihan opsional.
-            </p>
-            <a href="privacy-policy.html" class="trust-link" aria-label="Baca Kebijakan Privasi lengkap CeKerja">
-              Baca Kebijakan Privasi Lengkap
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-                   stroke="currentColor" stroke-width="2.2"
-                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="5" y1="12" x2="19" y2="12"/>
-                <polyline points="12 5 19 12 12 19"/>
-              </svg>
-            </a>
-          </div>
-
-          <!-- Trust Item Accordions Dropdowns -->
-          <div class="trust-accordions" role="list">
-
-            <details class="trust-accordion" open role="listitem">
-              <summary class="trust-accordion__summary">
-                <div class="trust-accordion__icon" aria-hidden="true">🚫</div>
-                <span class="trust-accordion__title">OTP dan notifikasi bank tidak pernah kami sentuh</span>
-                <span class="trust-accordion__chevron" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-                </span>
-              </summary>
-              <div class="trust-accordion__content">
-                <p>Difilter di lapisan paling awal sistem Android, sebelum masuk ke bagian aplikasi kami. Langsung dibuang, tidak dicatat.</p>
-              </div>
-            </details>
-
-            <details class="trust-accordion" role="listitem">
-              <summary class="trust-accordion__summary">
-                <div class="trust-accordion__icon" aria-hidden="true">🔒</div>
-                <span class="trust-accordion__title">Nama dan nomor Anda disamarkan di ponsel Anda sendiri</span>
-                <span class="trust-accordion__chevron" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-                </span>
-              </summary>
-              <div class="trust-accordion__content">
-                <p>Sebelum teks diproses lebih lanjut, data pribadi sudah dianonimkan di perangkat, bukan di server kami.</p>
-              </div>
-            </details>
-
-            <details class="trust-accordion" role="listitem">
-              <summary class="trust-accordion__summary">
-                <div class="trust-accordion__icon" aria-hidden="true">📱</div>
-                <span class="trust-accordion__title">Riwayat tersimpan lokal, bukan di cloud</span>
-                <span class="trust-accordion__chevron" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-                </span>
-              </summary>
-              <div class="trust-accordion__content">
-                <p>Data riwayat tinggal di ponsel Anda, terlindungi sandbox Android. Tidak ada sinkronisasi otomatis ke server kami.</p>
-              </div>
-            </details>
-
-            <details class="trust-accordion" role="listitem">
-              <summary class="trust-accordion__summary">
-                <div class="trust-accordion__icon" aria-hidden="true">⚖️</div>
-                <span class="trust-accordion__title">Dasar hukum yang jelas: UU PDP</span>
-                <span class="trust-accordion__chevron" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-                </span>
-              </summary>
-              <div class="trust-accordion__content">
-                <p>Kebijakan privasi kami disusun mengikuti UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi, termasuk ketentuan persetujuan eksplisit.</p>
-              </div>
-            </details>
-
-          </div><!-- /.trust-accordions -->
-
-        </div><!-- /.trust-grid -->
-      </div><!-- /.lx-container -->
-    </section>
-
-
-    <!-- ============================================================
          TIM | Attio-Style Interactive Editorial Team Showcase
          ============================================================ -->
     <section class="team-section" id="tim" aria-labelledby="tim-heading">
       <div class="lx-container lx-container--team">
 
-        <header class="lx-header">
+        <header class="lx-header reveal-on-scroll">
           <div class="lx-eyebrow" role="note">
             <span class="lx-eyebrow__dot" aria-hidden="true"></span>
             Tim CeKerja
@@ -1001,7 +909,7 @@
           </h2>
         </header>
 
-        <div class="team-editorial">
+        <div class="team-editorial reveal-on-scroll reveal-on-scroll--d1">
 
           <!-- LEFT COLUMN (~25%): Vertical Division Menu (Horizontal scroll tabs on mobile) -->
           <div class="team-nav" role="tablist" aria-label="Divisi tim CeKerja">
@@ -1533,7 +1441,7 @@
          ============================================================ -->
     <section class="closing-cta" id="download" aria-labelledby="cta-heading">
       <div class="lx-container lx-container--cta">
-        <div class="closing-cta__grid">
+        <div class="closing-cta__grid reveal-on-scroll">
 
           <!-- Left Column (~60%): Headline, Copy & Actions -->
           <div class="closing-cta__copy">
@@ -2285,6 +2193,73 @@
       }
 
       startLoop();
+    }
+
+    /* ── Unified Calm Scroll Reveals & Dark-Mode Typewriter Headlines ── */
+    const prefersReducedGlobal = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const revealEls = Array.from(document.querySelectorAll('.reveal-on-scroll'));
+    const twEls     = Array.from(document.querySelectorAll('[data-typewriter]'));
+
+    if (!prefersReducedGlobal && 'IntersectionObserver' in window) {
+      document.documentElement.classList.add('js-reveal');
+      const revealThreshold = window.innerWidth < 768 ? 0.12 : 0.25;
+
+      const sectionObserver = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: revealThreshold });
+
+      revealEls.forEach(function (el) { sectionObserver.observe(el); });
+
+      function runTypewriter(el) {
+        const fullText = el.getAttribute('data-typewriter') || '';
+        if (!fullText || el.dataset.twDone) return;
+        el.dataset.twDone = '1';
+        el.textContent = '';
+        el.classList.add('is-typing');
+
+        let idx = 0;
+        const stepMs = 30;
+        let lastTs = performance.now();
+
+        function tick(now) {
+          if (now - lastTs >= stepMs) {
+            idx += 1;
+            el.textContent = fullText.slice(0, idx);
+            lastTs = now;
+          }
+          if (idx < fullText.length) {
+            requestAnimationFrame(tick);
+          } else {
+            window.setTimeout(function () {
+              el.classList.remove('is-typing');
+            }, 420);
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+
+      const twMap = new WeakMap();
+      const twObserver = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            const targetSpan = twMap.get(entry.target);
+            if (targetSpan) runTypewriter(targetSpan);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.25 });
+
+      twEls.forEach(function (el) {
+        const anchor = el.closest('h2') || el.parentElement || el;
+        twMap.set(anchor, el);
+        el.textContent = '';
+        twObserver.observe(anchor);
+      });
     }
   </script>
 

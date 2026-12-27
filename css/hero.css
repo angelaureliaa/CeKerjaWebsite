@@ -4225,3 +4225,63 @@ dialog.sbento-modal[open]:not([data-closing])::backdrop {
     transform: none;
   }
 }
+
+/* ============================================================
+   GLOBAL SCROLL REVEALS & DARK-MODE TYPEWRITER HEADLINES
+   Calm 0.5s ease-out (opacity: 0 -> 1, y: 16 -> 0), 60fps
+   ============================================================ */
+html.js-reveal .reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+html.js-reveal .reveal-on-scroll--d1 {
+  transition-delay: 100ms;
+}
+
+html.js-reveal .reveal-on-scroll--d2 {
+  transition-delay: 180ms;
+}
+
+html.js-reveal .reveal-on-scroll.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+  will-change: auto;
+}
+
+/* Subtle crisp typewriter caret for Dark Mode headlines (#cara-kerja & #hasil) */
+.tw-target {
+  display: inline;
+  padding-inline-end: 0.15em;
+}
+
+.tw-target.is-typing::after {
+  content: '';
+  display: inline-block;
+  width: 2px;
+  height: 0.88em;
+  margin-inline-start: 2px;
+  vertical-align: -0.08em;
+  background-color: #4BA3CC;
+  animation: twCaretBlink 0.7s steps(2, start) infinite;
+}
+
+@keyframes twCaretBlink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js-reveal .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .tw-target.is-typing::after {
+    display: none;
+  }
+}
