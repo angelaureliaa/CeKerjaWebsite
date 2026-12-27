@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css?v=2" />
-  <link rel="stylesheet" href="css/hero.css?v=10" />
+  <link rel="stylesheet" href="css/hero.css?v=11" />
 </head>
 <body>
 
@@ -827,10 +827,10 @@
 
 
     <!-- ============================================================
-         TIM | Integrated on homepage
+         TIM | Attio-Style Interactive Editorial Team Showcase
          ============================================================ -->
     <section class="team-section" id="tim" aria-labelledby="tim-heading">
-      <div class="lx-container">
+      <div class="lx-container lx-container--team">
 
         <header class="lx-header">
           <div class="lx-eyebrow" role="note">
@@ -842,236 +842,468 @@
           </h2>
         </header>
 
-        <!-- Product Lead -->
-        <div class="team-group" aria-labelledby="group-lead-heading">
-          <div class="team-group__label">
-            <h3 id="group-lead-heading" style="font-size:1rem;font-weight:800;color:var(--text-head);white-space:nowrap;">Product Lead</h3>
-            <div class="team-group__divider"></div>
-            <span class="team-role-badge">1 orang</span>
-          </div>
-          <div class="team-grid team-grid--two">
-            <article class="member-card member-card--lead" aria-label="Profil Angel Aurelia">
-              <div class="member-card__avatar" aria-hidden="true">
-                <img src="assets/team/angel.png" alt="Angel Aurelia" loading="lazy" />
+        <div class="team-editorial">
+
+          <!-- LEFT COLUMN (~25%): Vertical Division Menu (Horizontal scroll tabs on mobile) -->
+          <div class="team-nav" role="tablist" aria-label="Divisi tim CeKerja">
+            <button type="button" class="team-tab is-active" role="tab" id="tab-lead" aria-selected="true" aria-controls="panel-lead" data-division="lead">
+              <span class="team-tab__label">Product Lead</span>
+            </button>
+            <button type="button" class="team-tab" role="tab" id="tab-backend" aria-selected="false" aria-controls="panel-backend" data-division="backend">
+              <span class="team-tab__label">Backend Engineers</span>
+              <span class="team-tab__count" aria-label="2 orang">2</span>
+            </button>
+            <button type="button" class="team-tab" role="tab" id="tab-frontend" aria-selected="false" aria-controls="panel-frontend" data-division="frontend">
+              <span class="team-tab__label">Frontend Engineers</span>
+              <span class="team-tab__count" aria-label="2 orang">2</span>
+            </button>
+            <button type="button" class="team-tab" role="tab" id="tab-design" aria-selected="false" aria-controls="panel-design" data-division="design">
+              <span class="team-tab__label">UI/UX Designers</span>
+              <span class="team-tab__count" aria-label="2 orang">2</span>
+            </button>
+            <button type="button" class="team-tab" role="tab" id="tab-socmed" aria-selected="false" aria-controls="panel-socmed" data-division="socmed">
+              <span class="team-tab__label">Social Media Team</span>
+              <span class="team-tab__count" aria-label="2 orang">2</span>
+            </button>
+            <button type="button" class="team-tab" role="tab" id="tab-event" aria-selected="false" aria-controls="panel-event" data-division="event">
+              <span class="team-tab__label">Event Team</span>
+            </button>
+          </div><!-- /.team-nav -->
+
+          <!-- RIGHT COLUMN (~75%): Split Profile + Work Area & Editorial Statement -->
+          <div class="team-stage">
+
+            <!-- Panel 1: Product Lead (Default Active) -->
+            <div class="team-panel is-active" role="tabpanel" id="panel-lead" aria-labelledby="tab-lead">
+              <div class="team-panel__top">
+                <!-- Left Sub-panel: Profile Card (1 member, 80px circle) -->
+                <div class="team-panel__profiles">
+                  <article class="team-person team-person--single" aria-label="Profil Angel Aurelia">
+                    <div class="team-person__avatar team-person__avatar--lg">
+                      <img src="assets/team/angel.png" alt="Angel Aurelia" loading="lazy" />
+                    </div>
+                    <div class="team-person__info">
+                      <h3 class="team-person__name">Angel Aurelia</h3>
+                      <div class="team-person__role">Founder &amp; Product Lead</div>
+                      <div class="team-person__links">
+                        <a href="https://www.linkedin.com/in/angel-aurelia/" target="_blank" rel="noopener noreferrer" class="team-social">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                            <rect x="2" y="9" width="4" height="12"/>
+                            <circle cx="4" cy="4" r="2"/>
+                          </svg>
+                          <span>LinkedIn</span>
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+
+                <!-- Right Sub-panel: Kerjaan di CeKerja -->
+                <div class="team-panel__work">
+                  <div class="team-work__head">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="2" y="7" width="20" height="14" rx="2"/>
+                      <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+                    </svg>
+                    <span>Kerjaan di CeKerja</span>
+                  </div>
+                  <ul class="team-work__list">
+                    <li>Merancang arsitektur informasi dan strategi UX yang berpusat pada pengguna (<em>human-centered design</em>).</li>
+                    <li>Menyusun alur interaksi dan intervensi keamanan agar peringatan penipuan mudah dipahami pencari kerja.</li>
+                    <li>Menyelaraskan arah pengembangan produk bersama tim engineering, desain, media sosial, dan acara.</li>
+                  </ul>
+                </div>
               </div>
-              <div>
-                <div class="member-card__role">Founder &amp; Product Lead</div>
-                <h4 class="member-card__name">Angel Aurelia</h4>
-                <p class="member-card__bio" style="margin-bottom:0.5rem;">
-                  Digital product designer specializing in human-centered systems and interaction design. Leading the product architecture and UX strategy for CeKerja to build intuitive, user-first safety interventions.
+
+              <div class="team-panel__statement">
+                <p>
+                  <strong>Untuk pencari kerja yang ingin merasa aman.</strong>
+                  Memastikan setiap fitur CeKerja hadir sebagai perlindungan digital yang intuitif, relevan, dan mudah dipahami sejak langkah pertama.
                 </p>
-                <p class="member-card__bio" style="color:var(--text-muted);font-style:italic;font-size:0.8125rem;margin-bottom:0.75rem;">
-                  Desainer produk digital dengan fokus pada perancangan sistem yang berpusat pada pengguna (<em>human-centered design</em>). Mengembangkan arsitektur informasi, pengalaman antarmuka, dan alur interaksi CeKerja untuk menghadirkan pengalaman perlindungan digital yang intuitif.
+              </div>
+            </div><!-- /#panel-lead -->
+
+            <!-- Panel 2: Backend Engineers -->
+            <div class="team-panel" role="tabpanel" id="panel-backend" aria-labelledby="tab-backend" hidden>
+              <div class="team-panel__top">
+                <div class="team-panel__profiles team-panel__profiles--dual">
+                  <article class="team-person" aria-label="Profil Ihsan Wardhana R.">
+                    <div class="team-person__avatar">
+                      <img src="assets/team/ihsan.jpg" alt="Ihsan Wardhana R." loading="lazy" />
+                    </div>
+                    <div class="team-person__info">
+                      <h3 class="team-person__name">Ihsan Wardhana R.</h3>
+                      <div class="team-person__role">Back End Engineer</div>
+                      <div class="team-person__links">
+                        <a href="https://www.linkedin.com/in/ihsan-wardhana-r/" target="_blank" rel="noopener noreferrer" class="team-social">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                            <rect x="2" y="9" width="4" height="12"/>
+                            <circle cx="4" cy="4" r="2"/>
+                          </svg>
+                          <span>LinkedIn</span>
+                        </a>
+                        <a href="https://ihsanwd10.my.id" target="_blank" rel="noopener noreferrer" class="team-social">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="2" y1="12" x2="22" y2="12"/>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                          </svg>
+                          <span>Portofolio</span>
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="team-person" aria-label="Profil Teresa Kaena">
+                    <div class="team-person__avatar">
+                      <img src="assets/team/teresa.jpg" alt="Teresa Kaena" loading="lazy" />
+                    </div>
+                    <div class="team-person__info">
+                      <h3 class="team-person__name">Teresa Kaena</h3>
+                      <div class="team-person__role">Back End Engineer</div>
+                      <div class="team-person__links">
+                        <a href="https://www.linkedin.com/in/teresakae/" target="_blank" rel="noopener noreferrer" class="team-social">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                            <rect x="2" y="9" width="4" height="12"/>
+                            <circle cx="4" cy="4" r="2"/>
+                          </svg>
+                          <span>LinkedIn</span>
+                        </a>
+                        <a href="https://github.com/teresakae" target="_blank" rel="noopener noreferrer" class="team-social">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                          </svg>
+                          <span>GitHub</span>
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+
+                <div class="team-panel__work">
+                  <div class="team-work__head">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="2" y="7" width="20" height="14" rx="2"/>
+                      <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+                    </svg>
+                    <span>Kerjaan di CeKerja</span>
+                  </div>
+                  <ul class="team-work__list">
+                    <li>Membangun arsitektur backend dan alur analisis untuk mendeteksi pola rekrutmen kerja palsu secara akurat.</li>
+                    <li>Menjaga mekanisme anonimisasi agar identitas personal selalu terlindungi sebelum teks diproses.</li>
+                    <li>Mengembangkan layanan yang tangguh dan responsif untuk menyelesaikan persoalan nyata pencari kerja.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="team-panel__statement">
+                <p>
+                  <strong>Untuk deteksi cepat tanpa mengorbankan privasi.</strong>
+                  Merancang sistem pemrosesan andal di balik layar agar sinyal bahaya muncul sebelum pesan sempat dibalas.
                 </p>
-                <div class="member-card__links">
-                  <a href="https://www.linkedin.com/in/angel-aurelia/" target="_blank" rel="noopener noreferrer" class="member-card__link">LinkedIn</a>
+              </div>
+            </div><!-- /#panel-backend -->
+
+            <!-- Panel 3: Frontend Engineers -->
+            <div class="team-panel" role="tabpanel" id="panel-frontend" aria-labelledby="tab-frontend" hidden>
+              <div class="team-panel__top">
+                <div class="team-panel__profiles team-panel__profiles--dual">
+                  <article class="team-person" aria-label="Profil Waladi Lintang Novianto">
+                    <div class="team-person__avatar">
+                      <img src="assets/team/waladi.jpg" alt="Waladi Lintang Novianto" loading="lazy" />
+                    </div>
+                    <div class="team-person__info">
+                      <h3 class="team-person__name">Waladi Lintang Novianto</h3>
+                      <div class="team-person__role">Front End Engineer</div>
+                      <div class="team-person__links">
+                        <a href="https://www.linkedin.com/in/waladi-lintang-novianto" target="_blank" rel="noopener noreferrer" class="team-social">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                            <rect x="2" y="9" width="4" height="12"/>
+                            <circle cx="4" cy="4" r="2"/>
+                          </svg>
+                          <span>LinkedIn</span>
+                        </a>
+                        <a href="https://github.com/LintangNov" target="_blank" rel="noopener noreferrer" class="team-social">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                          </svg>
+                          <span>GitHub</span>
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="team-person" aria-label="Profil Airin Ristiana">
+                    <div class="team-person__avatar">
+                      <img src="assets/team/airin.jpg" alt="Airin Ristiana" loading="lazy" />
+                    </div>
+                    <div class="team-person__info">
+                      <h3 class="team-person__name">Airin Ristiana</h3>
+                      <div class="team-person__role">Front End Engineer</div>
+                      <div class="team-person__links">
+                        <a href="https://www.linkedin.com/in/airinristiana" target="_blank" rel="noopener noreferrer" class="team-social">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                            <rect x="2" y="9" width="4" height="12"/>
+                            <circle cx="4" cy="4" r="2"/>
+                          </svg>
+                          <span>LinkedIn</span>
+                        </a>
+                        <a href="https://porto-airin.vercel.app/" target="_blank" rel="noopener noreferrer" class="team-social">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="2" y1="12" x2="22" y2="12"/>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                          </svg>
+                          <span>Portofolio</span>
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+
+                <div class="team-panel__work">
+                  <div class="team-work__head">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="2" y="7" width="20" height="14" rx="2"/>
+                      <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+                    </svg>
+                    <span>Kerjaan di CeKerja</span>
+                  </div>
+                  <ul class="team-work__list">
+                    <li>Menerjemahkan rancangan desain menjadi kode antarmuka yang rapi, presisi, dan responsif di berbagai layar.</li>
+                    <li>Mewujudkan alur aplikasi dari konsep hingga ke layar pengguna menggunakan teknologi modern.</li>
+                    <li>Menjaga performa tampilan agar peringatan risiko selalu terbuka cepat dan mudah dibaca.</li>
+                  </ul>
                 </div>
               </div>
-            </article>
-          </div>
-        </div>
 
-        <!-- Backend Engineers -->
-        <div class="team-group" aria-labelledby="group-backend-heading">
-          <div class="team-group__label">
-            <h3 id="group-backend-heading" style="font-size:1rem;font-weight:800;color:var(--text-head);white-space:nowrap;">Backend Engineers</h3>
-            <div class="team-group__divider"></div>
-            <span class="team-role-badge">2 orang</span>
-          </div>
-          <div class="team-grid team-grid--two">
-
-            <article class="member-card" aria-label="Profil Ihsan Wardhana R.">
-              <div class="member-card__avatar" aria-hidden="true">
-                <img src="assets/team/ihsan.jpg" alt="Ihsan Wardhana R." loading="lazy" />
+              <div class="team-panel__statement">
+                <p>
+                  <strong>Untuk pengalaman yang ringan di setiap perangkat.</strong>
+                  Mengubah konsep desain menjadi antarmuka nyata yang stabil, cepat, dan nyaman diakses kapan saja.
+                </p>
               </div>
-              <div>
-                <div class="member-card__role">Back End Engineer</div>
-                <h4 class="member-card__name">Ihsan Wardhana R.</h4>
-                <p class="member-card__bio" style="margin-bottom:0.35rem;">Junior Software Engineer</p>
-                <p class="member-card__bio" style="color:var(--text-muted);font-style:italic;font-size:0.8125rem;margin-bottom:0.75rem;">Insinyur Perangkat Lunak Junior.</p>
-                <div class="member-card__links">
-                  <a href="https://www.linkedin.com/in/ihsan-wardhana-r/" target="_blank" rel="noopener noreferrer" class="member-card__link">LinkedIn</a>
-                  <a href="https://ihsanwd10.my.id" target="_blank" rel="noopener noreferrer" class="member-card__link">Portofolio</a>
+            </div><!-- /#panel-frontend -->
+
+            <!-- Panel 4: UI/UX Designers -->
+            <div class="team-panel" role="tabpanel" id="panel-design" aria-labelledby="tab-design" hidden>
+              <div class="team-panel__top">
+                <div class="team-panel__profiles team-panel__profiles--dual">
+                  <article class="team-person" aria-label="Profil Netrania Dewati Habibah">
+                    <div class="team-person__avatar">
+                      <img src="assets/team/netrania.jpg" alt="Netrania Dewati Habibah" loading="lazy" />
+                    </div>
+                    <div class="team-person__info">
+                      <h3 class="team-person__name">Netrania Dewati Habibah</h3>
+                      <div class="team-person__role">UI/UX Designer</div>
+                      <div class="team-person__links">
+                        <a href="https://www.linkedin.com/in/netraniadh" target="_blank" rel="noopener noreferrer" class="team-social">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                            <rect x="2" y="9" width="4" height="12"/>
+                            <circle cx="4" cy="4" r="2"/>
+                          </svg>
+                          <span>LinkedIn</span>
+                        </a>
+                        <a href="https://byntrania.framer.website/" target="_blank" rel="noopener noreferrer" class="team-social">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="2" y1="12" x2="22" y2="12"/>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                          </svg>
+                          <span>Portofolio</span>
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="team-person" aria-label="Profil Riley Liu">
+                    <div class="team-person__avatar">
+                      <img src="assets/team/riley.jpg" alt="Riley Liu" loading="lazy" />
+                    </div>
+                    <div class="team-person__info">
+                      <h3 class="team-person__name">Riley Liu</h3>
+                      <div class="team-person__role">UI/UX Designer</div>
+                      <div class="team-person__links">
+                        <a href="https://www.linkedin.com/in/rileyliu25" target="_blank" rel="noopener noreferrer" class="team-social">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                            <rect x="2" y="9" width="4" height="12"/>
+                            <circle cx="4" cy="4" r="2"/>
+                          </svg>
+                          <span>LinkedIn</span>
+                        </a>
+                        <a href="https://rileyliudesign.com/" target="_blank" rel="noopener noreferrer" class="team-social">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="2" y1="12" x2="22" y2="12"/>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                          </svg>
+                          <span>Portofolio</span>
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+
+                <div class="team-panel__work">
+                  <div class="team-work__head">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="2" y="7" width="20" height="14" rx="2"/>
+                      <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+                    </svg>
+                    <span>Kerjaan di CeKerja</span>
+                  </div>
+                  <ul class="team-work__list">
+                    <li>Menerapkan pendekatan psikologi pengguna untuk merancang peringatan risiko yang jelas dan menenangkan.</li>
+                    <li>Menyederhanakan alur pemeriksaan lowongan, hasil analisis, dan akses hotline menjadi pengalaman yang bermakna.</li>
+                    <li>Menjaga konsistensi sistem desain dan komponen antarmuka di seluruh layar CeKerja.</li>
+                  </ul>
                 </div>
               </div>
-            </article>
 
-            <article class="member-card" aria-label="Profil Teresa Kaena">
-              <div class="member-card__avatar" aria-hidden="true">
-                <img src="assets/team/teresa.jpg" alt="Teresa Kaena" loading="lazy" />
+              <div class="team-panel__statement">
+                <p>
+                  <strong>Untuk kejelasan di momen yang paling krusial.</strong>
+                  Merancang antarmuka yang sederhana dan empatik agar pengguna selalu tahu langkah aman berikutnya.
+                </p>
               </div>
-              <div>
-                <div class="member-card__role">Back End Engineer</div>
-                <h4 class="member-card__name">Teresa Kaena</h4>
-                <p class="member-card__bio" style="margin-bottom:0.35rem;">Apple Developer Academy '26. Builds apps that solve real problems.</p>
-                <p class="member-card__bio" style="color:var(--text-muted);font-style:italic;font-size:0.8125rem;margin-bottom:0.75rem;">Apple Developer Academy '26. Membangun aplikasi yang menyelesaikan masalah nyata.</p>
-                <div class="member-card__links">
-                  <a href="https://www.linkedin.com/in/teresakae/" target="_blank" rel="noopener noreferrer" class="member-card__link">LinkedIn</a>
-                  <a href="https://github.com/teresakae" target="_blank" rel="noopener noreferrer" class="member-card__link">GitHub</a>
+            </div><!-- /#panel-design -->
+
+            <!-- Panel 5: Social Media Team -->
+            <div class="team-panel" role="tabpanel" id="panel-socmed" aria-labelledby="tab-socmed" hidden>
+              <div class="team-panel__top">
+                <div class="team-panel__profiles team-panel__profiles--dual">
+                  <article class="team-person" aria-label="Profil I Made Jabin Arya Dedanda">
+                    <div class="team-person__avatar">
+                      <img src="assets/team/jabin.jpg" alt="I Made Jabin Arya Dedanda" loading="lazy" />
+                    </div>
+                    <div class="team-person__info">
+                      <h3 class="team-person__name">I Made Jabin Arya Dedanda</h3>
+                      <div class="team-person__role">Content Creator</div>
+                      <div class="team-person__links">
+                        <a href="https://www.linkedin.com/in/i-made-jabin-arya-dedanda-939195354" target="_blank" rel="noopener noreferrer" class="team-social">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                            <rect x="2" y="9" width="4" height="12"/>
+                            <circle cx="4" cy="4" r="2"/>
+                          </svg>
+                          <span>LinkedIn</span>
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="team-person" aria-label="Profil Kadek Vania Calista">
+                    <div class="team-person__avatar">
+                      <img src="assets/team/vania.jpg" alt="Kadek Vania Calista" loading="lazy" />
+                    </div>
+                    <div class="team-person__info">
+                      <h3 class="team-person__name">Kadek Vania Calista</h3>
+                      <div class="team-person__role">Graphic Designer</div>
+                      <div class="team-person__links">
+                        <a href="https://www.linkedin.com/in/kadek-vania-calista" target="_blank" rel="noopener noreferrer" class="team-social">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                            <rect x="2" y="9" width="4" height="12"/>
+                            <circle cx="4" cy="4" r="2"/>
+                          </svg>
+                          <span>LinkedIn</span>
+                        </a>
+                        <a href="https://canva.link/wezwnxhqto1xbj5" target="_blank" rel="noopener noreferrer" class="team-social">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="2" y1="12" x2="22" y2="12"/>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                          </svg>
+                          <span>Portofolio</span>
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+
+                <div class="team-panel__work">
+                  <div class="team-work__head">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="2" y="7" width="20" height="14" rx="2"/>
+                      <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+                    </svg>
+                    <span>Kerjaan di CeKerja</span>
+                  </div>
+                  <ul class="team-work__list">
+                    <li>Mengolah isu kompleks modus rekrutmen kerja palsu dan risiko TPPO menjadi konten edukasi publik yang mudah dipahami.</li>
+                    <li>Merancang visual storytelling, branding, dan aset desain media sosial yang komunikatif.</li>
+                    <li>Meningkatkan kesadaran pencari kerja terhadap tanda bahaya tawaran kerja ilegal.</li>
+                  </ul>
                 </div>
               </div>
-            </article>
 
-          </div>
-        </div>
-
-        <!-- Frontend Engineers -->
-        <div class="team-group" aria-labelledby="group-frontend-heading">
-          <div class="team-group__label">
-            <h3 id="group-frontend-heading" style="font-size:1rem;font-weight:800;color:var(--text-head);white-space:nowrap;">Frontend Engineers</h3>
-            <div class="team-group__divider"></div>
-            <span class="team-role-badge">2 orang</span>
-          </div>
-          <div class="team-grid team-grid--two">
-
-            <article class="member-card" aria-label="Profil Waladi Lintang Novianto">
-              <div class="member-card__avatar" aria-hidden="true">
-                <img src="assets/team/waladi.jpg" alt="Waladi Lintang Novianto" loading="lazy" />
+              <div class="team-panel__statement">
+                <p>
+                  <strong>Untuk edukasi publik yang lebih mudah dijangkau.</strong>
+                  Menghadirkan cerita dan desain visual yang membantu pencari kerja mengenali modus penipuan sejak dini.
+                </p>
               </div>
-              <div>
-                <div class="member-card__role">Front End Engineer</div>
-                <h4 class="member-card__name">Waladi Lintang Novianto</h4>
-                <p class="member-card__bio" style="margin-bottom:0.35rem;">Break designs into code, fix broken layouts, and try not to break my ThinkPad</p>
-                <p class="member-card__bio" style="color:var(--text-muted);font-style:italic;font-size:0.8125rem;margin-bottom:0.75rem;">Menerjemahkan desain menjadi kode, memperbaiki tampilan yang berantakan, dan berusaha tidak merusak ThinkPad-ku.</p>
-                <div class="member-card__links">
-                  <a href="https://www.linkedin.com/in/waladi-lintang-novianto" target="_blank" rel="noopener noreferrer" class="member-card__link">LinkedIn</a>
-                  <a href="https://github.com/LintangNov" target="_blank" rel="noopener noreferrer" class="member-card__link">GitHub</a>
+            </div><!-- /#panel-socmed -->
+
+            <!-- Panel 6: Event Team -->
+            <div class="team-panel" role="tabpanel" id="panel-event" aria-labelledby="tab-event" hidden>
+              <div class="team-panel__top">
+                <div class="team-panel__profiles">
+                  <article class="team-person team-person--single" aria-label="Profil Gede Oka Arya Duartha">
+                    <div class="team-person__avatar team-person__avatar--lg">
+                      <img src="assets/team/oka.jpg" alt="Gede Oka Arya Duartha" loading="lazy" />
+                    </div>
+                    <div class="team-person__info">
+                      <h3 class="team-person__name">Gede Oka Arya Duartha</h3>
+                      <div class="team-person__role">Event</div>
+                      <div class="team-person__links">
+                        <a href="https://www.linkedin.com/in/oka-arya-38a160286" target="_blank" rel="noopener noreferrer" class="team-social">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                            <rect x="2" y="9" width="4" height="12"/>
+                            <circle cx="4" cy="4" r="2"/>
+                          </svg>
+                          <span>LinkedIn</span>
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+
+                <div class="team-panel__work">
+                  <div class="team-work__head">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="2" y="7" width="20" height="14" rx="2"/>
+                      <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+                    </svg>
+                    <span>Kerjaan di CeKerja</span>
+                  </div>
+                  <ul class="team-work__list">
+                    <li>Menyelenggarakan acara, sosialisasi, dan program strategis untuk menyebarkan kesadaran kerja aman.</li>
+                    <li>Membawa perspektif kajian <em>Human Security</em> dan SDGs dalam kolaborasi komunitas serta mitra kampus.</li>
+                    <li>Mengarahkan koordinasi kegiatan lapangan agar pesan pencegahan TPPO tersampaikan secara langsung.</li>
+                  </ul>
                 </div>
               </div>
-            </article>
 
-            <article class="member-card" aria-label="Profil Airin Ristiana">
-              <div class="member-card__avatar" aria-hidden="true">
-                <img src="assets/team/airin.jpg" alt="Airin Ristiana" loading="lazy" />
+              <div class="team-panel__statement">
+                <p>
+                  <strong>Untuk dampak nyata yang melampaui layar ponsel.</strong>
+                  Menghubungkan misi perlindungan CeKerja langsung dengan masyarakat melalui program dan kegiatan edukasi.
+                </p>
               </div>
-              <div>
-                <div class="member-card__role">Front End Engineer</div>
-                <h4 class="member-card__name">Airin Ristiana</h4>
-                <p class="member-card__bio" style="margin-bottom:0.35rem;">From concept to screen, powered by modern tech.</p>
-                <p class="member-card__bio" style="color:var(--text-muted);font-style:italic;font-size:0.8125rem;margin-bottom:0.75rem;">Dari konsep ke layar, didukung teknologi modern.</p>
-                <div class="member-card__links">
-                  <a href="https://www.linkedin.com/in/airinristiana" target="_blank" rel="noopener noreferrer" class="member-card__link">LinkedIn</a>
-                  <a href="https://porto-airin.vercel.app/" target="_blank" rel="noopener noreferrer" class="member-card__link">Portofolio</a>
-                </div>
-              </div>
-            </article>
+            </div><!-- /#panel-event -->
 
-          </div>
-        </div>
+          </div><!-- /.team-stage -->
 
-        <!-- UI/UX Designers -->
-        <div class="team-group" aria-labelledby="group-design-heading">
-          <div class="team-group__label">
-            <h3 id="group-design-heading" style="font-size:1rem;font-weight:800;color:var(--text-head);white-space:nowrap;">UI/UX Designers</h3>
-            <div class="team-group__divider"></div>
-            <span class="team-role-badge">2 orang</span>
-          </div>
-          <div class="team-grid team-grid--two">
-
-            <article class="member-card" aria-label="Profil Netrania Dewati Habibah">
-              <div class="member-card__avatar" aria-hidden="true">
-                <img src="assets/team/netrania.jpg" alt="Netrania Dewati Habibah" loading="lazy" />
-              </div>
-              <div>
-                <div class="member-card__role">UI/UX Designer</div>
-                <h4 class="member-card__name">Netrania Dewati Habibah</h4>
-                <p class="member-card__bio" style="margin-bottom:0.35rem;">Psychology graduate turned designer</p>
-                <p class="member-card__bio" style="color:var(--text-muted);font-style:italic;font-size:0.8125rem;margin-bottom:0.75rem;">Lulusan Psikologi yang beralih menjadi desainer.</p>
-                <div class="member-card__links">
-                  <a href="https://www.linkedin.com/in/netraniadh" target="_blank" rel="noopener noreferrer" class="member-card__link">LinkedIn</a>
-                  <a href="https://byntrania.framer.website/" target="_blank" rel="noopener noreferrer" class="member-card__link">Portofolio</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="member-card" aria-label="Profil Riley Liu">
-              <div class="member-card__avatar" aria-hidden="true">
-                <img src="assets/team/riley.jpg" alt="Riley Liu" loading="lazy" />
-              </div>
-              <div>
-                <div class="member-card__role">UI/UX Designer</div>
-                <h4 class="member-card__name">Riley Liu</h4>
-                <p class="member-card__bio" style="margin-bottom:0.35rem;">I’m a UI/UX designer who enjoys turning ideas into simple, meaningful digital experiences. I love exploring creative solutions, solving design challenges, and learning new things along the way. Always excited to connect with people, share ideas, and grow together!</p>
-                <p class="member-card__bio" style="color:var(--text-muted);font-style:italic;font-size:0.8125rem;margin-bottom:0.75rem;">Desainer UI/UX yang senang mengubah ide menjadi pengalaman digital yang sederhana dan bermakna. Senang mengeksplorasi solusi kreatif, menyelesaikan tantangan desain, serta terus belajar dan bertumbuh bersama.</p>
-                <div class="member-card__links">
-                  <a href="https://www.linkedin.com/in/rileyliu25" target="_blank" rel="noopener noreferrer" class="member-card__link">LinkedIn</a>
-                  <a href="https://rileyliudesign.com/" target="_blank" rel="noopener noreferrer" class="member-card__link">Portofolio</a>
-                </div>
-              </div>
-            </article>
-
-          </div>
-        </div>
-
-        <!-- Social Media Team -->
-        <div class="team-group" aria-labelledby="group-socmed-heading">
-          <div class="team-group__label">
-            <h3 id="group-socmed-heading" style="font-size:1rem;font-weight:800;color:var(--text-head);white-space:nowrap;">Social Media Team</h3>
-            <div class="team-group__divider"></div>
-            <span class="team-role-badge">2 orang</span>
-          </div>
-          <div class="team-grid team-grid--two">
-
-            <article class="member-card" aria-label="Profil I Made Jabin Arya Dedanda">
-              <div class="member-card__avatar" aria-hidden="true">
-                <img src="assets/team/jabin.jpg" alt="I Made Jabin Arya Dedanda" loading="lazy" />
-              </div>
-              <div>
-                <div class="member-card__role">Content Creator</div>
-                <h4 class="member-card__name">I Made Jabin Arya Dedanda</h4>
-                <p class="member-card__bio" style="margin-bottom:0.35rem;">An International Relations student at Udayana University. With passion for communication and public education, he enjoys transforming complex issues into clear and engaging content. At CeKerja, he serves as a member of the Social Media Team, creating educational content that promotes awareness of fraudulent recruitment schemes and human trafficking risks.</p>
-                <p class="member-card__bio" style="color:var(--text-muted);font-style:italic;font-size:0.8125rem;margin-bottom:0.75rem;">Mahasiswa Hubungan Internasional di Universitas Udayana. Memiliki ketertarikan pada komunikasi dan edukasi publik, ia senang mengubah isu kompleks menjadi konten yang jelas dan menarik. Di CeKerja, ia berperan sebagai anggota Tim Media Sosial yang membuat konten edukasi untuk meningkatkan kesadaran terhadap modus rekrutmen kerja palsu dan risiko perdagangan orang.</p>
-                <div class="member-card__links">
-                  <a href="https://www.linkedin.com/in/i-made-jabin-arya-dedanda-939195354" target="_blank" rel="noopener noreferrer" class="member-card__link">LinkedIn</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="member-card" aria-label="Profil Kadek Vania Calista">
-              <div class="member-card__avatar" aria-hidden="true">
-                <img src="assets/team/vania.jpg" alt="Kadek Vania Calista" loading="lazy" />
-              </div>
-              <div>
-                <div class="member-card__role">Graphic Designer</div>
-                <h4 class="member-card__name">Kadek Vania Calista</h4>
-                <p class="member-card__bio" style="margin-bottom:0.35rem;">I am a Graphic Designer with a passion for visual storytelling, social media content, and branding. I enjoy transforming ideas into visually engaging designs that communicate meaningful messages and connect with audiences. With an eye for detail and a love for creativity, I strive to create designs that are both aesthetically pleasing and impactful.</p>
-                <p class="member-card__bio" style="color:var(--text-muted);font-style:italic;font-size:0.8125rem;margin-bottom:0.75rem;">Desainer Grafis dengan ketertarikan pada penceritaan visual (<em>visual storytelling</em>), konten media sosial, dan <em>branding</em>. Senang mengubah ide menjadi desain yang menarik secara visual untuk menyampaikan pesan bermakna dan terhubung dengan audiens.</p>
-                <div class="member-card__links">
-                  <a href="https://www.linkedin.com/in/kadek-vania-calista" target="_blank" rel="noopener noreferrer" class="member-card__link">LinkedIn</a>
-                  <a href="https://canva.link/wezwnxhqto1xbj5" target="_blank" rel="noopener noreferrer" class="member-card__link">Portofolio</a>
-                </div>
-              </div>
-            </article>
-
-          </div>
-        </div>
-
-        <!-- Event Team -->
-        <div class="team-group" aria-labelledby="group-event-heading">
-          <div class="team-group__label">
-            <h3 id="group-event-heading" style="font-size:1rem;font-weight:800;color:var(--text-head);white-space:nowrap;">Event Team</h3>
-            <div class="team-group__divider"></div>
-            <span class="team-role-badge">1 orang</span>
-          </div>
-          <div class="team-grid team-grid--two">
-
-            <article class="member-card" aria-label="Profil Gede Oka Arya Duartha">
-              <div class="member-card__avatar" aria-hidden="true">
-                <img src="assets/team/oka.jpg" alt="Gede Oka Arya Duartha" loading="lazy" />
-              </div>
-              <div>
-                <div class="member-card__role">Event</div>
-                <h4 class="member-card__name">Gede Oka Arya Duartha</h4>
-                <p class="member-card__bio" style="margin-bottom:0.35rem;">An International Relations student at Udayana University with a deep focus on Human Security and SDGs studies. Has a strong track record in leading teams, organizing events, and directing strategic programs.</p>
-                <p class="member-card__bio" style="color:var(--text-muted);font-style:italic;font-size:0.8125rem;margin-bottom:0.75rem;">Mahasiswa Hubungan Internasional Universitas Udayana dengan fokus mendalam pada kajian <em>Human Security</em> dan SDGs. Memiliki rekam jejak yang kuat dalam memimpin tim, menyelenggarakan acara, serta mengarahkan berbagai program strategis.</p>
-                <div class="member-card__links">
-                  <a href="https://www.linkedin.com/in/oka-arya-38a160286" target="_blank" rel="noopener noreferrer" class="member-card__link">LinkedIn</a>
-                </div>
-              </div>
-            </article>
-
-          </div>
-        </div>
+        </div><!-- /.team-editorial -->
 
       </div><!-- /.lx-container -->
     </section>
@@ -1494,6 +1726,60 @@
           if (pressedOutside && isOutside(e)) closeFeatureModal();
         });
       }
+    }
+
+    /* ── Interactive Editorial Team Division Switcher ── */
+    const teamTabs   = Array.from(document.querySelectorAll('.team-tab[data-division]'));
+    const teamPanels = Array.from(document.querySelectorAll('.team-panel'));
+
+    if (teamTabs.length && teamPanels.length) {
+      function activateTeamTab(tab, moveFocus) {
+        const targetId = tab.getAttribute('aria-controls');
+        teamTabs.forEach(function (t) {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+          t.tabIndex = active ? 0 : -1;
+        });
+
+        teamPanels.forEach(function (panel) {
+          const isMatch = panel.id === targetId;
+          if (isMatch) {
+            panel.hidden = false;
+            panel.classList.remove('is-active');
+            void panel.offsetWidth;
+            panel.classList.add('is-active');
+          } else {
+            panel.hidden = true;
+            panel.classList.remove('is-active');
+          }
+        });
+
+        if (moveFocus) tab.focus();
+      }
+
+      teamTabs.forEach(function (tab, index) {
+        tab.tabIndex = tab.classList.contains('is-active') ? 0 : -1;
+        tab.addEventListener('click', function () {
+          activateTeamTab(tab, false);
+        });
+        tab.addEventListener('keydown', function (e) {
+          let nextIdx = null;
+          if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+            nextIdx = (index + 1) % teamTabs.length;
+          } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+            nextIdx = (index - 1 + teamTabs.length) % teamTabs.length;
+          } else if (e.key === 'Home') {
+            nextIdx = 0;
+          } else if (e.key === 'End') {
+            nextIdx = teamTabs.length - 1;
+          }
+          if (nextIdx !== null) {
+            e.preventDefault();
+            activateTeamTab(teamTabs[nextIdx], true);
+          }
+        });
+      });
     }
   </script>
 
