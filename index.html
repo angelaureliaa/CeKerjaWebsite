@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css?v=2" />
-  <link rel="stylesheet" href="css/hero.css?v=5" />
+  <link rel="stylesheet" href="css/hero.css?v=6" />
 </head>
 <body>
 
@@ -198,105 +198,73 @@
           </div><!-- /.vertical-timeline__items -->
         </div><!-- /.vertical-timeline -->
 
-        <!-- Tier cards (Tag labels removed per user directive) -->
+        <!-- Tier cards | Minimal editorial style -->
         <div class="ck-tiers" aria-label="Dua tingkat arsitektur deteksi">
 
-          <!-- Card A: Mesin Deteksi Lokal -->
-          <div class="ck-tier ck-tier--a">
-            <div class="ck-tier__corner" aria-hidden="true"></div>
-            <div class="ck-tier__icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none"
-                   stroke="#17597C" stroke-width="1.6"
-                   stroke-linecap="round" stroke-linejoin="round">
-                <rect x="5" y="5" width="14" height="14" rx="2"/>
-                <rect x="9" y="9" width="6" height="6" rx="1" stroke="#2487B5" stroke-width="1.2"/>
-                <line x1="9"  y1="1"  x2="9"  y2="5"/>
-                <line x1="15" y1="1"  x2="15" y2="5"/>
-                <line x1="9"  y1="19" x2="9"  y2="23"/>
-                <line x1="15" y1="19" x2="15" y2="23"/>
-                <line x1="19" y1="9"  x2="23" y2="9"/>
-                <line x1="19" y1="15" x2="23" y2="15"/>
-                <line x1="1"  y1="9"  x2="5"  y2="9"/>
-                <line x1="1"  y1="15" x2="5"  y2="15"/>
-              </svg>
+          <!-- Card A: Deteksi Langsung di Perangkat -->
+          <article class="ck-tier">
+            <div class="ck-tier__head">
+              <h3 class="ck-tier__title">Deteksi Langsung di Perangkat</h3>
+              <span class="ck-tier__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.7"
+                     stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5" y="5" width="14" height="14" rx="2"/>
+                  <rect x="9" y="9" width="6" height="6" rx="1"/>
+                  <line x1="9"  y1="1.5" x2="9"  y2="5"/>
+                  <line x1="15" y1="1.5" x2="15" y2="5"/>
+                  <line x1="9"  y1="19"  x2="9"  y2="22.5"/>
+                  <line x1="15" y1="19"  x2="15" y2="22.5"/>
+                  <line x1="19" y1="9"   x2="22.5" y2="9"/>
+                  <line x1="19" y1="15"  x2="22.5" y2="15"/>
+                  <line x1="1.5" y1="9"  x2="5"  y2="9"/>
+                  <line x1="1.5" y1="15" x2="5"  y2="15"/>
+                </svg>
+              </span>
             </div>
-            <h3 class="ck-tier__title">Deteksi Langsung di Perangkat</h3>
-            <p class="ck-tier__desc">Bekerja secepat kilat tanpa jeda kirim. Sistem memindai ribuan pola risiko rekrutmen kerja ilegal langsung di perangkat, tanpa memerlukan jaringan internet untuk mendeteksi sinyal awal.</p>
-            <div class="ck-tier__sep" aria-hidden="true"></div>
-            <ul class="ck-checklist" role="list">
-              <li class="ck-check" role="listitem">
-                <div class="ck-check__icon" aria-hidden="true">
-                  <svg width="11" height="11" viewBox="0 0 12 12" fill="none"
-                       stroke="#059669" stroke-width="2.2" stroke-linecap="round">
-                    <polyline points="2 6.5 4.5 9 10 3"/>
-                  </svg>
-                </div>
-                <span class="ck-check__text">Berjalan penuh di perangkat tanpa kuota internet</span>
-              </li>
-              <li class="ck-check" role="listitem">
-                <div class="ck-check__icon" aria-hidden="true">
-                  <svg width="11" height="11" viewBox="0 0 12 12" fill="none"
-                       stroke="#059669" stroke-width="2.2" stroke-linecap="round">
-                    <polyline points="2 6.5 4.5 9 10 3"/>
-                  </svg>
-                </div>
-                <span class="ck-check__text">Respons instan di detik pesan masuk</span>
-              </li>
-              <li class="ck-check" role="listitem">
-                <div class="ck-check__icon" aria-hidden="true">
-                  <svg width="11" height="11" viewBox="0 0 12 12" fill="none"
-                       stroke="#059669" stroke-width="2.2" stroke-linecap="round">
-                    <polyline points="2 6.5 4.5 9 10 3"/>
-                  </svg>
-                </div>
-                <span class="ck-check__text">Teks tidak pernah meninggalkan penyimpanan ponsel</span>
-              </li>
-            </ul>
-          </div>
 
-          <!-- Card B: Kecerdasan Semantik Gemini AI -->
-          <div class="ck-tier ck-tier--b">
-            <div class="ck-tier__corner" aria-hidden="true"></div>
-            <div class="ck-tier__icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none"
-                   stroke="#7C3AED" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2L14.5 8.5L21 11L14.5 13.5L12 20L9.5 13.5L3 11L9.5 8.5L12 2Z"/>
-                <path d="M19 2L19.8 4.2L22 5L19.8 5.8L18.2 5.8L16 5L18.2 4.2L19 2Z"/>
-              </svg>
+            <div class="ck-tier__body">
+              <p class="ck-tier__desc">
+                Memindai ribuan pola rekrutmen ilegal langsung di ponsel begitu pesan masuk—tanpa koneksi internet, dan teks tidak pernah meninggalkan perangkat.
+              </p>
+              <div class="ck-tier__meta">
+                <span>Tanpa kuota internet</span>
+                <span class="ck-tier__meta-dot" aria-hidden="true">·</span>
+                <span>Respons instan</span>
+                <span class="ck-tier__meta-dot" aria-hidden="true">·</span>
+                <span>Data tetap lokal</span>
+              </div>
             </div>
-            <h3 class="ck-tier__title">Analisis Bahasa &amp; Konteks</h3>
-            <p class="ck-tier__desc">Membedah makna terselubung dan manipulasi bahasa yang sering lolos dari saringan biasa, dengan perlindungan identitas yang telah dianonimkan secara ketat sebelum teks diproses.</p>
-            <div class="ck-tier__sep" aria-hidden="true"></div>
-            <ul class="ck-checklist" role="list">
-              <li class="ck-check" role="listitem">
-                <div class="ck-check__icon" aria-hidden="true">
-                  <svg width="11" height="11" viewBox="0 0 12 12" fill="none"
-                       stroke="#7C3AED" stroke-width="2.2" stroke-linecap="round">
-                    <polyline points="2 6.5 4.5 9 10 3"/>
-                  </svg>
-                </div>
-                <span class="ck-check__text">Memahami kedok tawaran kerja dan manipulasi psikologis</span>
-              </li>
-              <li class="ck-check" role="listitem">
-                <div class="ck-check__icon" aria-hidden="true">
-                  <svg width="11" height="11" viewBox="0 0 12 12" fill="none"
-                       stroke="#7C3AED" stroke-width="2.2" stroke-linecap="round">
-                    <polyline points="2 6.5 4.5 9 10 3"/>
-                  </svg>
-                </div>
-                <span class="ck-check__text">Seluruh identitas personal dianonimkan sebelum diproses</span>
-              </li>
-              <li class="ck-check" role="listitem">
-                <div class="ck-check__icon" aria-hidden="true">
-                  <svg width="11" height="11" viewBox="0 0 12 12" fill="none"
-                       stroke="#7C3AED" stroke-width="2.2" stroke-linecap="round">
-                    <polyline points="2 6.5 4.5 9 10 3"/>
-                  </svg>
-                </div>
-                <span class="ck-check__text">Melindungi keputusan Anda sebelum terjebak lebih jauh</span>
-              </li>
-            </ul>
-          </div>
+          </article>
+
+          <!-- Card B: Analisis Bahasa & Konteks -->
+          <article class="ck-tier">
+            <div class="ck-tier__head">
+              <h3 class="ck-tier__title">Analisis Bahasa &amp; Konteks</h3>
+              <span class="ck-tier__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.7"
+                     stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                  <path d="M9 11h6"/>
+                  <path d="M9 14.5h3.5"/>
+                </svg>
+              </span>
+            </div>
+
+            <div class="ck-tier__body">
+              <p class="ck-tier__desc">
+                Membedah kedok tawaran kerja dan manipulasi psikologis yang lolos dari saringan biasa—seluruh identitas personal dianonimkan sebelum diproses.
+              </p>
+              <div class="ck-tier__meta">
+                <span>Paham manipulasi bahasa</span>
+                <span class="ck-tier__meta-dot" aria-hidden="true">·</span>
+                <span>Identitas dianonimkan</span>
+                <span class="ck-tier__meta-dot" aria-hidden="true">·</span>
+                <span>Cegah sebelum membalas</span>
+              </div>
+            </div>
+          </article>
 
         </div><!-- /.ck-tiers -->
 
