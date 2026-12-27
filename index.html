@@ -13,7 +13,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css?v=2" />
-  <link rel="stylesheet" href="css/hero.css?v=24" />
+  <link rel="stylesheet" href="css/hero.css?v=25" />
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('js-reveal');
+    }
+  </script>
 </head>
 <body>
 
@@ -237,7 +242,7 @@
         </header>
 
         <!-- Asymmetric Bento Grid (Row 1: 7/5 | Row 2: 4/4/4) -->
-        <div class="sbento-grid reveal-on-scroll reveal-on-scroll--d1" role="list" aria-label="Fitur utama CeKerja">
+        <div class="sbento-grid sbento-stagger" id="sbento-grid" role="list" aria-label="Fitur utama CeKerja">
 
           <!-- Card 1 (Wide Anchor): Deteksi Pasif & Alert Seketika -->
           <article class="sbento-card sbento-card--wide" data-feature="deteksi" role="listitem">
@@ -615,16 +620,20 @@
             <!-- CONNECTOR 1 -> 2 (3 Inputs converging DOWN into CeKerja Core Engine) -->
             <div class="vflow__conn arch-reveal arch-reveal--2" aria-hidden="true">
               <svg class="vflow__svg vflow__svg--wide" viewBox="0 0 820 54" preserveAspectRatio="none" fill="none">
-                <path class="vflow-track" data-path="v-wa-hub"  vector-effect="non-scaling-stroke" d="M 130 0 V 18 Q 130 28 142 28 H 386 Q 398 28 398 38 V 54"/>
-                <path class="vflow-track" data-path="v-tg-hub"  vector-effect="non-scaling-stroke" d="M 410 0 V 54"/>
-                <path class="vflow-track" data-path="v-sms-hub" vector-effect="non-scaling-stroke" d="M 690 0 V 18 Q 690 28 678 28 H 434 Q 422 28 422 38 V 54"/>
-                <path class="vflow-beam vflow-beam--a" data-path="v-wa-hub"  vector-effect="non-scaling-stroke" d="M 130 0 V 18 Q 130 28 142 28 H 386 Q 398 28 398 38 V 54"/>
-                <path class="vflow-beam vflow-beam--b" data-path="v-tg-hub"  vector-effect="non-scaling-stroke" d="M 410 0 V 54"/>
-                <path class="vflow-beam vflow-beam--c" data-path="v-sms-hub" vector-effect="non-scaling-stroke" d="M 690 0 V 18 Q 690 28 678 28 H 434 Q 422 28 422 38 V 54"/>
+                <path class="vflow-track" data-path="v-wa-hub"  d="M 130 0 V 18 Q 130 28 142 28 H 386 Q 398 28 398 38 V 54"/>
+                <path class="vflow-track" data-path="v-tg-hub"  d="M 410 0 V 54"/>
+                <path class="vflow-track" data-path="v-sms-hub" d="M 690 0 V 18 Q 690 28 678 28 H 434 Q 422 28 422 38 V 54"/>
+                <path class="vflow-beam vflow-beam--a" pathLength="100" data-path="v-wa-hub"  d="M 130 0 V 18 Q 130 28 142 28 H 386 Q 398 28 398 38 V 54"/>
+                <path class="vflow-beam vflow-beam--b" pathLength="100" data-path="v-tg-hub"  d="M 410 0 V 54"/>
+                <path class="vflow-beam vflow-beam--c" pathLength="100" data-path="v-sms-hub" d="M 690 0 V 18 Q 690 28 678 28 H 434 Q 422 28 422 38 V 54"/>
+                <circle class="vflow-orb" r="3.2" fill="#A8D4E8"><animateMotion dur="2.1s" repeatCount="indefinite" path="M 130 0 V 18 Q 130 28 142 28 H 386 Q 398 28 398 38 V 54"/></circle>
+                <circle class="vflow-orb" r="3.2" fill="#A8D4E8"><animateMotion dur="1.7s" begin="0.3s" repeatCount="indefinite" path="M 410 0 V 54"/></circle>
+                <circle class="vflow-orb" r="3.2" fill="#A8D4E8"><animateMotion dur="2.1s" begin="0.7s" repeatCount="indefinite" path="M 690 0 V 18 Q 690 28 678 28 H 434 Q 422 28 422 38 V 54"/></circle>
               </svg>
-              <svg class="vflow__svg vflow__svg--narrow" viewBox="0 0 4 36" fill="none">
-                <path class="vflow-track" data-path="v-tg-hub" d="M 2 0 V 36"/>
-                <path class="vflow-beam vflow-beam--b" data-path="v-tg-hub" d="M 2 0 V 36"/>
+              <svg class="vflow__svg vflow__svg--narrow" viewBox="0 0 8 36" fill="none">
+                <path class="vflow-track" data-path="v-tg-hub" d="M 4 0 V 36"/>
+                <path class="vflow-beam vflow-beam--b" pathLength="100" data-path="v-tg-hub" d="M 4 0 V 36"/>
+                <circle class="vflow-orb" r="2.6" fill="#A8D4E8"><animateMotion dur="1.5s" repeatCount="indefinite" path="M 4 0 V 36"/></circle>
               </svg>
             </div>
 
@@ -659,16 +668,20 @@
             <!-- CONNECTOR 2 -> 3 (Core Engine branching DOWN into 3 parallel stages) -->
             <div class="vflow__conn arch-reveal arch-reveal--4" aria-hidden="true">
               <svg class="vflow__svg vflow__svg--wide" viewBox="0 0 820 54" preserveAspectRatio="none" fill="none">
-                <path class="vflow-track vflow-track--safe" data-path="v-hub-filter"  vector-effect="non-scaling-stroke" d="M 398 0 V 16 Q 398 26 386 26 H 142 Q 130 26 130 36 V 54"/>
-                <path class="vflow-track"                   data-path="v-hub-local"   vector-effect="non-scaling-stroke" d="M 410 0 V 54"/>
-                <path class="vflow-track"                   data-path="v-hub-context" vector-effect="non-scaling-stroke" d="M 422 0 V 16 Q 422 26 434 26 H 678 Q 690 26 690 36 V 54"/>
-                <path class="vflow-beam vflow-beam--safe"   data-path="v-hub-filter"  vector-effect="non-scaling-stroke" d="M 398 0 V 16 Q 398 26 386 26 H 142 Q 130 26 130 36 V 54"/>
-                <path class="vflow-beam vflow-beam--b"      data-path="v-hub-local"   vector-effect="non-scaling-stroke" d="M 410 0 V 54"/>
-                <path class="vflow-beam vflow-beam--c"      data-path="v-hub-context" vector-effect="non-scaling-stroke" d="M 422 0 V 16 Q 422 26 434 26 H 678 Q 690 26 690 36 V 54"/>
+                <path class="vflow-track vflow-track--safe" data-path="v-hub-filter"  d="M 398 0 V 16 Q 398 26 386 26 H 142 Q 130 26 130 36 V 54"/>
+                <path class="vflow-track"                   data-path="v-hub-local"   d="M 410 0 V 54"/>
+                <path class="vflow-track"                   data-path="v-hub-context" d="M 422 0 V 16 Q 422 26 434 26 H 678 Q 690 26 690 36 V 54"/>
+                <path class="vflow-beam vflow-beam--safe"   pathLength="100" data-path="v-hub-filter"  d="M 398 0 V 16 Q 398 26 386 26 H 142 Q 130 26 130 36 V 54"/>
+                <path class="vflow-beam vflow-beam--b"      pathLength="100" data-path="v-hub-local"   d="M 410 0 V 54"/>
+                <path class="vflow-beam vflow-beam--c"      pathLength="100" data-path="v-hub-context" d="M 422 0 V 16 Q 422 26 434 26 H 678 Q 690 26 690 36 V 54"/>
+                <circle class="vflow-orb" r="3" fill="#6EE7B7"><animateMotion dur="2.3s" begin="0.4s" repeatCount="indefinite" path="M 398 0 V 16 Q 398 26 386 26 H 142 Q 130 26 130 36 V 54"/></circle>
+                <circle class="vflow-orb" r="3.2" fill="#A8D4E8"><animateMotion dur="1.7s" begin="0.15s" repeatCount="indefinite" path="M 410 0 V 54"/></circle>
+                <circle class="vflow-orb" r="3.2" fill="#A8D4E8"><animateMotion dur="2.1s" begin="0.6s" repeatCount="indefinite" path="M 422 0 V 16 Q 422 26 434 26 H 678 Q 690 26 690 36 V 54"/></circle>
               </svg>
-              <svg class="vflow__svg vflow__svg--narrow" viewBox="0 0 4 36" fill="none">
-                <path class="vflow-track" data-path="v-hub-local" d="M 2 0 V 36"/>
-                <path class="vflow-beam vflow-beam--b" data-path="v-hub-local" d="M 2 0 V 36"/>
+              <svg class="vflow__svg vflow__svg--narrow" viewBox="0 0 8 36" fill="none">
+                <path class="vflow-track" data-path="v-hub-local" d="M 4 0 V 36"/>
+                <path class="vflow-beam vflow-beam--b" pathLength="100" data-path="v-hub-local" d="M 4 0 V 36"/>
+                <circle class="vflow-orb" r="2.6" fill="#A8D4E8"><animateMotion dur="1.5s" begin="0.2s" repeatCount="indefinite" path="M 4 0 V 36"/></circle>
               </svg>
             </div>
 
@@ -749,14 +762,17 @@
             <!-- CONNECTOR 3 -> 4 (Deteksi Lokal & Analisis Konteks converging DOWN into Output) -->
             <div class="vflow__conn arch-reveal arch-reveal--6" aria-hidden="true">
               <svg class="vflow__svg vflow__svg--wide" viewBox="0 0 820 54" preserveAspectRatio="none" fill="none">
-                <path class="vflow-track"                   data-path="v-local-output"   vector-effect="non-scaling-stroke" d="M 410 0 V 54"/>
-                <path class="vflow-track vflow-track--risk" data-path="v-context-output" vector-effect="non-scaling-stroke" d="M 690 0 V 18 Q 690 28 678 28 H 434 Q 422 28 422 38 V 54"/>
-                <path class="vflow-beam vflow-beam--b"      data-path="v-local-output"   vector-effect="non-scaling-stroke" d="M 410 0 V 54"/>
-                <path class="vflow-beam vflow-beam--risk"   data-path="v-context-output" vector-effect="non-scaling-stroke" d="M 690 0 V 18 Q 690 28 678 28 H 434 Q 422 28 422 38 V 54"/>
+                <path class="vflow-track"                   data-path="v-local-output"   d="M 410 0 V 54"/>
+                <path class="vflow-track vflow-track--risk" data-path="v-context-output" d="M 690 0 V 18 Q 690 28 678 28 H 434 Q 422 28 422 38 V 54"/>
+                <path class="vflow-beam vflow-beam--b"      pathLength="100" data-path="v-local-output"   d="M 410 0 V 54"/>
+                <path class="vflow-beam vflow-beam--risk"   pathLength="100" data-path="v-context-output" d="M 690 0 V 18 Q 690 28 678 28 H 434 Q 422 28 422 38 V 54"/>
+                <circle class="vflow-orb" r="3.2" fill="#A8D4E8"><animateMotion dur="1.7s" begin="0.25s" repeatCount="indefinite" path="M 410 0 V 54"/></circle>
+                <circle class="vflow-orb" r="3.4" fill="#FCA5A5"><animateMotion dur="2.0s" begin="0.5s" repeatCount="indefinite" path="M 690 0 V 18 Q 690 28 678 28 H 434 Q 422 28 422 38 V 54"/></circle>
               </svg>
-              <svg class="vflow__svg vflow__svg--narrow" viewBox="0 0 4 36" fill="none">
-                <path class="vflow-track vflow-track--risk" data-path="v-context-output" d="M 2 0 V 36"/>
-                <path class="vflow-beam vflow-beam--risk"   data-path="v-context-output" d="M 2 0 V 36"/>
+              <svg class="vflow__svg vflow__svg--narrow" viewBox="0 0 8 36" fill="none">
+                <path class="vflow-track vflow-track--risk" data-path="v-context-output" d="M 4 0 V 36"/>
+                <path class="vflow-beam vflow-beam--risk"   pathLength="100" data-path="v-context-output" d="M 4 0 V 36"/>
+                <circle class="vflow-orb" r="2.8" fill="#FCA5A5"><animateMotion dur="1.5s" begin="0.3s" repeatCount="indefinite" path="M 4 0 V 36"/></circle>
               </svg>
             </div>
 
@@ -807,24 +823,24 @@
             </h2>
           </div>
 
-          <div class="arch-metrics reveal-on-scroll reveal-on-scroll--d1" role="list" aria-label="Hasil pengembangan dan validasi CeKerja">
+          <div class="arch-metrics reveal-on-scroll reveal-on-scroll--d1" id="arch-metrics" role="list" aria-label="Hasil pengembangan dan validasi CeKerja">
             <div class="arch-metric" role="listitem">
-              <div class="arch-metric__value">4,80 / 5</div>
+              <div class="arch-metric__value" data-count-to="4.80" data-count-decimals="2" data-count-comma="true" data-count-suffix=" / 5">4,80 / 5</div>
               <p class="arch-metric__label">Skor kemudahan pakai pertama kali (closed testing, n=5)</p>
             </div>
 
             <div class="arch-metric" role="listitem">
-              <div class="arch-metric__value">4,20 / 5</div>
+              <div class="arch-metric__value" data-count-to="4.20" data-count-decimals="2" data-count-comma="true" data-count-suffix=" / 5">4,20 / 5</div>
               <p class="arch-metric__label">Tingkat kepercayaan &amp; rasa aman pengguna (n=5)</p>
             </div>
 
             <div class="arch-metric" role="listitem">
-              <div class="arch-metric__value">273 / 273</div>
+              <div class="arch-metric__value" data-count-to="273" data-count-decimals="0" data-count-suffix=" / 273">273 / 273</div>
               <p class="arch-metric__label">Pengujian teknis Flutter lolos</p>
             </div>
 
             <div class="arch-metric" role="listitem">
-              <div class="arch-metric__value">&lt; 4 bulan</div>
+              <div class="arch-metric__value" data-count-to="4" data-count-decimals="0" data-count-prefix="< " data-count-suffix=" bulan">&lt; 4 bulan</div>
               <p class="arch-metric__label">Dari riset awal hingga rilis di Google Play</p>
             </div>
           </div>
@@ -1441,10 +1457,10 @@
          ============================================================ -->
     <section class="closing-cta" id="download" aria-labelledby="cta-heading">
       <div class="lx-container lx-container--cta">
-        <div class="closing-cta__grid reveal-on-scroll">
+        <div class="closing-cta__grid">
 
           <!-- Left Column (~60%): Headline, Copy & Actions -->
-          <div class="closing-cta__copy">
+          <div class="closing-cta__copy reveal-on-scroll">
             <h2 class="closing-cta__title" id="cta-heading">
               Siap cek tawaran kerja lebih aman?
             </h2>
@@ -1499,7 +1515,7 @@
           </div><!-- /.closing-cta__copy -->
 
           <!-- Right Column (~40%): Clean Framed QR Code Card -->
-          <div class="closing-cta__qr-col">
+          <div class="closing-cta__qr-col reveal-on-scroll reveal-on-scroll--scale reveal-on-scroll--d2">
             <div class="closing-qr-card">
               <div class="closing-qr-card__frame">
                 <img
@@ -1846,8 +1862,14 @@
     const teamPanels = Array.from(document.querySelectorAll('.team-panel'));
 
     if (teamTabs.length && teamPanels.length) {
+      let teamSwapTimer = null;
+      const reducedMotionTabs = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
       function activateTeamTab(tab, moveFocus) {
         const targetId = tab.getAttribute('aria-controls');
+        const nextPanel = teamPanels.find(function (p) { return p.id === targetId; });
+        const prevPanel = teamPanels.find(function (p) { return !p.hidden && p.id !== targetId; });
+
         teamTabs.forEach(function (t) {
           const active = t === tab;
           t.classList.toggle('is-active', active);
@@ -1855,20 +1877,33 @@
           t.tabIndex = active ? 0 : -1;
         });
 
-        teamPanels.forEach(function (panel) {
-          const isMatch = panel.id === targetId;
-          if (isMatch) {
-            panel.hidden = false;
-            panel.classList.remove('is-active');
-            void panel.offsetWidth;
-            panel.classList.add('is-active');
-          } else {
-            panel.hidden = true;
-            panel.classList.remove('is-active');
-          }
-        });
-
         if (moveFocus) tab.focus();
+        if (!nextPanel || (!prevPanel && !nextPanel.hidden)) return;
+
+        window.clearTimeout(teamSwapTimer);
+        teamPanels.forEach(function (p) { p.classList.remove('is-exiting'); });
+
+        function showNext() {
+          teamPanels.forEach(function (panel) {
+            if (panel === nextPanel) {
+              panel.hidden = false;
+              panel.classList.remove('is-exiting', 'is-active');
+              void panel.offsetWidth;
+              panel.classList.add('is-active');
+            } else {
+              panel.hidden = true;
+              panel.classList.remove('is-active', 'is-exiting');
+            }
+          });
+        }
+
+        if (prevPanel && !reducedMotionTabs) {
+          prevPanel.classList.remove('is-active');
+          prevPanel.classList.add('is-exiting');
+          teamSwapTimer = window.setTimeout(showNext, 170);
+        } else {
+          showNext();
+        }
       }
 
       teamTabs.forEach(function (tab, index) {
@@ -1902,6 +1937,8 @@
 
     if (quoteStage && quoteTabs.length && quotePanels.length) {
       let lockedStageHeight = 0;
+      let quoteSwapTimer = null;
+      const reducedMotionQuote = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       function syncQuoteStageHeight() {
         const currentH = quoteStage.offsetHeight;
@@ -1920,6 +1957,8 @@
         }
 
         syncQuoteStageHeight();
+        const nextPanel = quotePanels.find(function (p) { return p.id === targetId; });
+        const prevPanel = quotePanels.find(function (p) { return !p.hidden && p.id !== targetId; });
 
         quoteTabs.forEach(function (t) {
           const active = t === tab;
@@ -1927,23 +1966,36 @@
           t.tabIndex = active ? 0 : -1;
         });
 
-        quotePanels.forEach(function (panel) {
-          const isMatch = panel.id === targetId;
-          if (isMatch) {
-            panel.hidden = false;
-            panel.setAttribute('tabindex', '0');
-            panel.classList.remove('is-active');
-            void panel.offsetWidth;
-            panel.classList.add('is-active');
-          } else {
-            panel.hidden = 'until-found';
-            panel.removeAttribute('tabindex');
-            panel.classList.remove('is-active');
-          }
-        });
-
-        syncQuoteStageHeight();
         if (moveFocus) tab.focus();
+        if (!nextPanel) return;
+
+        window.clearTimeout(quoteSwapTimer);
+        quotePanels.forEach(function (p) { p.classList.remove('is-exiting'); });
+
+        function showNextQuote() {
+          quotePanels.forEach(function (panel) {
+            if (panel === nextPanel) {
+              panel.hidden = false;
+              panel.setAttribute('tabindex', '0');
+              panel.classList.remove('is-exiting', 'is-active');
+              void panel.offsetWidth;
+              panel.classList.add('is-active');
+            } else {
+              panel.hidden = 'until-found';
+              panel.removeAttribute('tabindex');
+              panel.classList.remove('is-active', 'is-exiting');
+            }
+          });
+          syncQuoteStageHeight();
+        }
+
+        if (prevPanel && !reducedMotionQuote) {
+          prevPanel.classList.remove('is-active');
+          prevPanel.classList.add('is-exiting');
+          quoteSwapTimer = window.setTimeout(showNextQuote, 180);
+        } else {
+          showNextQuote();
+        }
       }
 
       quoteTabs.forEach(function (tab, index) {
@@ -1998,7 +2050,7 @@
       el.classList.add('is-typing');
 
       let idx = 0;
-      const stepMs = 30;
+      const stepMs = 35;
       let lastTs = performance.now();
 
       function tick(now) {
@@ -2012,10 +2064,43 @@
         } else {
           window.setTimeout(function () {
             el.classList.remove('is-typing');
-          }, 420);
+          }, 520);
         }
       }
       requestAnimationFrame(tick);
+    }
+
+    function runCountUp(el) {
+      if (!el || el.dataset.countDone) return;
+      const target = parseFloat(el.getAttribute('data-count-to'));
+      if (isNaN(target)) return;
+      el.dataset.countDone = '1';
+
+      const decimals = parseInt(el.getAttribute('data-count-decimals') || '0', 10);
+      const useComma = el.getAttribute('data-count-comma') === 'true';
+      const prefix   = el.getAttribute('data-count-prefix') || '';
+      const suffix   = el.getAttribute('data-count-suffix') || '';
+      const duration = 1150;
+      const startTs  = performance.now();
+
+      function formatVal(val) {
+        let str = decimals > 0 ? val.toFixed(decimals) : String(Math.round(val));
+        if (useComma) str = str.replace('.', ',');
+        return prefix + str + suffix;
+      }
+
+      function step(now) {
+        const progress = Math.min(1, (now - startTs) / duration);
+        /* Smooth ease-out cubic */
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = target * eased;
+        el.textContent = formatVal(progress < 1 ? current : target);
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        }
+      }
+      el.textContent = formatVal(0);
+      requestAnimationFrame(step);
     }
 
     if (archSection) {
@@ -2030,7 +2115,7 @@
             if (ckTw) runTypewriter(ckTw);
             obs.disconnect();
           }
-        }, { threshold: 0.25 });
+        }, { threshold: 0.2 });
         revealObserver.observe(revealTarget);
       } else {
         archSection.classList.add('is-inview');
@@ -2128,14 +2213,14 @@
         for (let i = 0; i < LINE_COUNT; i++) {
           const tNorm = i / (LINE_COUNT - 1);
           const centered = tNorm - 0.5;
-          const alpha = 0.13 + (1 - Math.abs(centered) * 1.65) * 0.20;
-          const clampedAlpha = Math.max(0.12, Math.min(0.34, alpha));
+          const alpha = 0.18 + (1 - Math.abs(centered) * 1.55) * 0.26;
+          const clampedAlpha = Math.max(0.16, Math.min(0.44, alpha));
 
           const grad = ctx.createLinearGradient(0, 0, width, 0);
           grad.addColorStop(0.0,  'rgba(23, 89, 124, 0)');
-          grad.addColorStop(0.18, 'rgba(36, 135, 181, ' + (clampedAlpha * 0.85).toFixed(3) + ')');
-          grad.addColorStop(0.52, 'rgba(75, 163, 204, ' + clampedAlpha.toFixed(3) + ')');
-          grad.addColorStop(0.82, 'rgba(168, 212, 232, ' + (clampedAlpha * 0.82).toFixed(3) + ')');
+          grad.addColorStop(0.15, 'rgba(36, 135, 181, ' + (clampedAlpha * 0.88).toFixed(3) + ')');
+          grad.addColorStop(0.50, 'rgba(75, 163, 204, ' + clampedAlpha.toFixed(3) + ')');
+          grad.addColorStop(0.84, 'rgba(168, 212, 232, ' + (clampedAlpha * 0.85).toFixed(3) + ')');
           grad.addColorStop(1.0,  'rgba(168, 212, 232, 0)');
           lineGrads.push(grad);
         }
@@ -2175,10 +2260,10 @@
             const x = xNorm * width;
             /* Diagonal sweep from lower-left gently up toward upper-right */
             const diag = (0.58 - xNorm * 0.22) * height + (xNorm - 0.5) * -baseTilt * 0.35;
-            const wave1 = Math.sin(xNorm * Math.PI * 2.15 + elapsedSec * 0.42 + phase) * ampPrimary;
-            const wave2 = Math.cos(xNorm * Math.PI * 3.6 - elapsedSec * 0.28 + phase * 0.7) * ampSecondary;
+            const wave1 = Math.sin(xNorm * Math.PI * 2.15 + elapsedSec * 0.62 + phase) * ampPrimary;
+            const wave2 = Math.cos(xNorm * Math.PI * 3.6 - elapsedSec * 0.42 + phase * 0.7) * ampSecondary;
             /* Ribbon twist pinching gently along the horizontal span */
-            const ribbonSpread = yOffset * (0.65 + 0.55 * Math.sin(xNorm * Math.PI * 1.4 + elapsedSec * 0.22));
+            const ribbonSpread = yOffset * (0.65 + 0.55 * Math.sin(xNorm * Math.PI * 1.4 + elapsedSec * 0.34));
             const y = diag + wave1 + wave2 + ribbonSpread;
 
             if (s === 0) ctx.moveTo(x, y);
@@ -2227,11 +2312,12 @@
       startLoop();
     }
 
-    /* ── Calm 0.5s Ease-Out Scroll Reveals Across All Remaining Sections ── */
-    const revealEls = Array.from(document.querySelectorAll('.reveal-on-scroll'));
-    if (!prefersReducedMotionAll && 'IntersectionObserver' in window && revealEls.length) {
-      document.documentElement.classList.add('js-reveal');
-      const revealThreshold = window.innerWidth < 768 ? 0.12 : 0.25;
+    /* ── Visible Scroll Reveals (y: 28 -> 0, 0.65s), Bento Stagger & Metric Count-Up ── */
+    const revealEls  = Array.from(document.querySelectorAll('.reveal-on-scroll'));
+    const bentoGrid  = document.getElementById('sbento-grid');
+
+    if (!prefersReducedMotionAll && 'IntersectionObserver' in window) {
+      const revealThreshold = window.innerWidth < 768 ? 0.12 : 0.2;
 
       revealEls.forEach(function (el) {
         const innerTw = el.querySelector('[data-typewriter]');
@@ -2244,12 +2330,30 @@
             entry.target.classList.add('is-revealed');
             const innerTw = entry.target.querySelector('[data-typewriter]');
             if (innerTw) runTypewriter(innerTw);
+            const counters = entry.target.querySelectorAll('[data-count-to]');
+            if (counters.length) {
+              counters.forEach(function (c, i) {
+                window.setTimeout(function () { runCountUp(c); }, i * 90);
+              });
+            }
             obs.unobserve(entry.target);
           }
         });
       }, { threshold: revealThreshold });
 
       revealEls.forEach(function (el) { sectionObserver.observe(el); });
+
+      if (bentoGrid) {
+        const bentoObserver = new IntersectionObserver(function (entries, obs) {
+          if (entries[0] && entries[0].isIntersecting) {
+            bentoGrid.classList.add('is-revealed');
+            obs.disconnect();
+          }
+        }, { threshold: window.innerWidth < 768 ? 0.08 : 0.2 });
+        bentoObserver.observe(bentoGrid);
+      }
+    } else if (bentoGrid) {
+      bentoGrid.classList.add('is-revealed');
     }
   </script>
 
