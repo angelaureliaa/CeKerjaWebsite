@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css?v=2" />
-  <link rel="stylesheet" href="css/hero.css?v=27" />
+  <link rel="stylesheet" href="css/hero.css?v=28" />
   <script>
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.documentElement.classList.add('js-reveal');
@@ -939,10 +939,10 @@
 
 
     <!-- ============================================================
-         EDITORIAL QUOTE | 1:1 Scroll-Scrubbed Word Highlight Switcher
+         EDITORIAL QUOTE | Sticky Pinned 1:1 Scroll-Scrubbed Section
          ============================================================ -->
     <section class="editorial-quote" id="testimoni" aria-label="Testimoni dan Tanggapan">
-      <div class="lx-container editorial-quote__inner">
+      <div class="editorial-quote__sticky">
         <div class="editorial-quote__wrap">
 
           <div class="editorial-quote__stage" id="quote-stage">
@@ -976,7 +976,7 @@
           </div>
 
         </div><!-- /.editorial-quote__wrap -->
-      </div>
+      </div><!-- /.editorial-quote__sticky -->
     </section>
 
 
@@ -2014,7 +2014,7 @@
       const reducedMotionQuote = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const panelWordsMap = new WeakMap();
 
-      /* Split each quote into individual word spans for 1:1 scroll scrubbing */
+      /* Split each quote into individual word spans for 1:1 pinned scroll scrubbing */
       if (!reducedMotionQuote) {
         quotePanels.forEach(function (panel) {
           const bq = panel.querySelector('[data-scroll-quote]');
@@ -2029,7 +2029,7 @@
             span.className = 'eq-word';
             span.setAttribute('aria-hidden', 'true');
             span.textContent = word;
-            span.style.opacity = '0.2';
+            span.style.opacity = '0.18';
             bq.appendChild(span);
             if (idx < words.length - 1) {
               bq.appendChild(document.createTextNode(' '));
@@ -2040,45 +2040,61 @@
         });
       }
 
-      function setPanelWordsFull(panel) {
+      function setPanelFullyReadable(panel) {
         const words = panelWordsMap.get(panel);
-        if (!words) return;
-        words.forEach(function (w) { w.style.opacity = '1'; });
+        if (words) {
+          words.forEach(function (w) { w.style.opacity = '1'; });
+        }
+        const meta = panel.querySelector('.editorial-quote__meta');
+        if (meta) {
+          meta.style.opacity = '1';
+          meta.style.transform = 'translateY(0)';
+        }
       }
 
+      /* Scrubbed 1:1 to tall 220vh/240vh outer wrapper: offset ["start start", "end end"] */
       function scrubActiveQuote() {
         if (reducedMotionQuote) return;
         const rect = quoteSection.getBoundingClientRect();
         const vh   = window.innerHeight || 800;
-        const startY = vh * 0.84;
-        const endY   = vh * 0.28;
-        const rawProgress = (startY - rect.top) / Math.max(1, startY - endY);
-        const progress = Math.max(0, Math.min(1, rawProgress));
+        const scrollableDist = Math.max(1, rect.height - vh);
+        const progress = Math.max(0, Math.min(1, -rect.top / scrollableDist));
 
-        /* If user explicitly switched tab, keep fully readable until they scroll back above */
+        const activePanel = quotePanels.find(function (p) { return !p.hidden; });
+        if (!activePanel) return;
+
+        /* If user explicitly switched tab, keep fully readable until scrolling back above start */
         if (manualReadableLock) {
-          if (progress < 0.15) {
+          if (progress < 0.05) {
             manualReadableLock = false;
           } else {
-            const activePanel = quotePanels.find(function (p) { return !p.hidden; });
-            if (activePanel) setPanelWordsFull(activePanel);
+            setPanelFullyReadable(activePanel);
             return;
           }
         }
 
-        const activePanel = quotePanels.find(function (p) { return !p.hidden; });
-        const words = activePanel ? panelWordsMap.get(activePanel) : null;
-        if (!words || !words.length) return;
+        /* Map scrollYProgress 0.05 -> 0.80 across all words (0.80 -> 1.0 holds 100% dark) */
+        const words = panelWordsMap.get(activePanel);
+        if (words && words.length) {
+          const wordNorm = Math.max(0, Math.min(1, (progress - 0.05) / 0.75));
+          const count = words.length;
+          const spread = 0.14;
+          const spanRange = 1 - spread;
 
-        const count = words.length;
-        const spread = 0.16;
-        const spanRange = 1 - spread;
+          for (let i = 0; i < count; i++) {
+            const wStart = count > 1 ? (i / (count - 1)) * spanRange : 0;
+            const wEnd   = wStart + spread;
+            const wProg  = Math.max(0, Math.min(1, (wordNorm - wStart) / (wEnd - wStart)));
+            words[i].style.opacity = (0.18 + 0.82 * wProg).toFixed(3);
+          }
+        }
 
-        for (let i = 0; i < count; i++) {
-          const wStart = count > 1 ? (i / (count - 1)) * spanRange : 0;
-          const wEnd   = wStart + spread;
-          const wProg  = Math.max(0, Math.min(1, (progress - wStart) / (wEnd - wStart)));
-          words[i].style.opacity = (0.2 + 0.8 * wProg).toFixed(3);
+        /* Smoothly fade in attribution between scrollYProgress 0.65 -> 0.85 */
+        const meta = activePanel.querySelector('.editorial-quote__meta');
+        if (meta) {
+          const metaProg = Math.max(0, Math.min(1, (progress - 0.65) / 0.20));
+          meta.style.opacity = metaProg.toFixed(3);
+          meta.style.transform = 'translateY(' + ((1 - metaProg) * 10).toFixed(2) + 'px)';
         }
       }
 
@@ -2136,7 +2152,7 @@
             if (panel === nextPanel) {
               panel.hidden = false;
               panel.setAttribute('tabindex', '0');
-              setPanelWordsFull(panel);
+              setPanelFullyReadable(panel);
               panel.classList.remove('is-exiting', 'is-active');
               void panel.offsetWidth;
               panel.classList.add('is-active');
