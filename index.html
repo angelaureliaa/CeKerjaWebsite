@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css?v=2" />
-  <link rel="stylesheet" href="css/hero.css?v=17" />
+  <link rel="stylesheet" href="css/hero.css?v=18" />
 </head>
 <body>
 
@@ -489,19 +489,47 @@
 
 
     <!-- ============================================================
-         EDITORIAL QUOTE | BP3MI Bali Endorsement
+         EDITORIAL QUOTE | Minimal Centered Testimonial Switcher
          ============================================================ -->
-    <section class="editorial-quote" id="testimoni" aria-label="Tanggapan BP3MI Bali">
+    <section class="editorial-quote" id="testimoni" aria-label="Testimoni dan Tanggapan">
       <div class="lx-container editorial-quote__inner">
-        <figure class="editorial-quote__figure">
-          <blockquote class="editorial-quote__text">
-            &ldquo;Kami sangat mendukung kegiatan edukasi seperti ini karena pentingnya informasi bagi masyarakat untuk menghindari penempatan non-prosedural dan mencegah TPPO. Dengan aplikasi seperti CeKerja, <span class="editorial-quote__soft">masyarakat bisa lebih terlindungi saat menerima informasi lowongan yang ilegal.&rdquo;</span>
-          </blockquote>
-          <figcaption class="editorial-quote__meta">
-            <div class="editorial-quote__name">Kadek Agus Arnawa, S.H.</div>
-            <div class="editorial-quote__role">BP3MI Bali</div>
-          </figcaption>
-        </figure>
+        <div class="editorial-quote__wrap">
+
+          <div class="editorial-quote__stage" id="quote-stage">
+            <!-- Item 1: BP3MI Bali (Default active) -->
+            <div class="editorial-quote__panel is-active" role="tabpanel" id="quote-panel-bp3mi" aria-labelledby="quote-tab-bp3mi" tabindex="0">
+              <figure class="editorial-quote__figure">
+                <blockquote class="editorial-quote__text">
+                  &ldquo;Kami sangat mendukung kegiatan edukasi seperti ini karena pentingnya informasi bagi masyarakat untuk menghindari penempatan non-prosedural dan mencegah TPPO. Dengan aplikasi seperti CeKerja, <span class="editorial-quote__soft">masyarakat bisa lebih terlindungi saat menerima informasi lowongan yang ilegal.&rdquo;</span>
+                </blockquote>
+                <figcaption class="editorial-quote__meta">
+                  <div class="editorial-quote__name">Kadek Agus Arnawa, S.H.</div>
+                  <div class="editorial-quote__role">BP3MI Bali</div>
+                </figcaption>
+              </figure>
+            </div>
+
+            <!-- Item 2: Peserta Sosialisasi -->
+            <div class="editorial-quote__panel" role="tabpanel" id="quote-panel-peserta" aria-labelledby="quote-tab-peserta" hidden="until-found">
+              <figure class="editorial-quote__figure">
+                <blockquote class="editorial-quote__text">
+                  &ldquo;Sesi sosialisasi bersama BP3MI kemarin sangat insightful dan aplikasi yang dikenalkan juga menarik. <span class="editorial-quote__soft">Bisa membantu banget buat jobseeker yang ragu apakah lowongan yang diterima itu legit atau bukan.&rdquo;</span>
+                </blockquote>
+                <figcaption class="editorial-quote__meta">
+                  <div class="editorial-quote__name">Andika Aryadi Putra</div>
+                  <div class="editorial-quote__role">Mahasiswa, Bandung &middot; Peserta Sosialisasi</div>
+                </figcaption>
+              </figure>
+            </div>
+          </div><!-- /.editorial-quote__stage -->
+
+          <div class="editorial-quote__tabs" role="tablist" aria-label="Pilih testimoni">
+            <button type="button" class="editorial-quote__tab" role="tab" id="quote-tab-bp3mi" aria-selected="true" data-quote-target="quote-panel-bp3mi">BP3MI Bali</button>
+            <span class="editorial-quote__sep" role="presentation" aria-hidden="true">&middot;</span>
+            <button type="button" class="editorial-quote__tab" role="tab" id="quote-tab-peserta" aria-selected="false" data-quote-target="quote-panel-peserta" tabindex="-1">Peserta</button>
+          </div>
+
+        </div><!-- /.editorial-quote__wrap -->
       </div>
     </section>
 
@@ -1900,6 +1928,95 @@
             activateTeamTab(teamTabs[nextIdx], true);
           }
         });
+      });
+    }
+
+    /* ── Minimal Editorial Quote Switcher (BP3MI Bali / Peserta) ── */
+    const quoteStage  = document.getElementById('quote-stage');
+    const quoteTabs   = Array.from(document.querySelectorAll('.editorial-quote__tab[data-quote-target]'));
+    const quotePanels = Array.from(document.querySelectorAll('.editorial-quote__panel'));
+
+    if (quoteStage && quoteTabs.length && quotePanels.length) {
+      let lockedStageHeight = 0;
+
+      function syncQuoteStageHeight() {
+        const currentH = quoteStage.offsetHeight;
+        if (currentH > lockedStageHeight) {
+          lockedStageHeight = currentH;
+          quoteStage.style.minHeight = lockedStageHeight + 'px';
+        }
+      }
+
+      function activateQuoteTab(tab, moveFocus) {
+        const targetId = tab.getAttribute('data-quote-target');
+        const alreadyActive = tab.getAttribute('aria-selected') === 'true';
+        if (alreadyActive) {
+          if (moveFocus) tab.focus();
+          return;
+        }
+
+        syncQuoteStageHeight();
+
+        quoteTabs.forEach(function (t) {
+          const active = t === tab;
+          t.setAttribute('aria-selected', String(active));
+          t.tabIndex = active ? 0 : -1;
+        });
+
+        quotePanels.forEach(function (panel) {
+          const isMatch = panel.id === targetId;
+          if (isMatch) {
+            panel.hidden = false;
+            panel.setAttribute('tabindex', '0');
+            panel.classList.remove('is-active');
+            void panel.offsetWidth;
+            panel.classList.add('is-active');
+          } else {
+            panel.hidden = 'until-found';
+            panel.removeAttribute('tabindex');
+            panel.classList.remove('is-active');
+          }
+        });
+
+        syncQuoteStageHeight();
+        if (moveFocus) tab.focus();
+      }
+
+      quoteTabs.forEach(function (tab, index) {
+        tab.addEventListener('click', function () {
+          activateQuoteTab(tab, false);
+        });
+        tab.addEventListener('keydown', function (e) {
+          let nextIdx = null;
+          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+            nextIdx = (index + 1) % quoteTabs.length;
+          } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+            nextIdx = (index - 1 + quoteTabs.length) % quoteTabs.length;
+          } else if (e.key === 'Home') {
+            nextIdx = 0;
+          } else if (e.key === 'End') {
+            nextIdx = quoteTabs.length - 1;
+          }
+          if (nextIdx !== null) {
+            e.preventDefault();
+            activateQuoteTab(quoteTabs[nextIdx], true);
+          }
+        });
+      });
+
+      /* Sync tab state if browser Find-in-Page reveals a hidden="until-found" quote */
+      quotePanels.forEach(function (panel) {
+        panel.addEventListener('beforematch', function () {
+          const matchingTab = quoteTabs.find(function (t) {
+            return t.getAttribute('data-quote-target') === panel.id;
+          });
+          if (matchingTab) activateQuoteTab(matchingTab, false);
+        });
+      });
+
+      window.addEventListener('resize', function () {
+        lockedStageHeight = 0;
+        quoteStage.style.minHeight = '';
       });
     }
   </script>

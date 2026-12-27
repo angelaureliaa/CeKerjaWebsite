@@ -3381,7 +3381,7 @@ dialog.sbento-modal[open]:not([data-closing])::backdrop {
 }
 
 /* ============================================================
-   EDITORIAL QUOTE | Minimal Centered Endorsement Pause
+   EDITORIAL QUOTE | Minimal Centered Testimonial Switcher
    Strictly reuses existing CeKerja palette tokens
    ============================================================ */
 .editorial-quote {
@@ -3397,13 +3397,56 @@ dialog.sbento-modal[open]:not([data-closing])::backdrop {
   padding-inline: 1.5rem;
 }
 
-.editorial-quote__figure {
+.editorial-quote__wrap {
   margin: 0 auto;
   max-inline-size: 820px;
-  text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
+  text-align: center;
+}
+
+.editorial-quote__stage {
+  inline-size: 100%;
+  display: grid;
+  align-items: center;
+}
+
+/* Keep padding/margins off the panel itself for hidden="until-found" compatibility */
+.editorial-quote__panel {
+  grid-area: 1 / 1;
+}
+
+.editorial-quote__panel:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 8px;
+  border-radius: 6px;
+}
+
+.editorial-quote__figure {
+  margin: 0;
+  inline-size: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .editorial-quote__panel.is-active .editorial-quote__figure {
+    animation: editorial-quote-fade 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes editorial-quote-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .editorial-quote__text {
@@ -3442,4 +3485,96 @@ dialog.sbento-modal[open]:not([data-closing])::backdrop {
   font-weight: 500;
   color: var(--text-muted);
   line-height: 1.35;
+}
+
+/* Minimal unobtrusive switcher beneath attribution */
+.editorial-quote__tabs {
+  position: relative;
+  margin-block-start: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.875rem;
+}
+
+/* Animated active underline via CSS Anchor Positioning */
+.editorial-quote__tabs::before {
+  content: '';
+  position: absolute;
+  position-anchor: --quote-tab-active;
+  inset-block-start: anchor(self-end);
+  inset-inline-start: anchor(self-start);
+  inset-inline-end: anchor(self-end);
+  block-size: 1.5px;
+  background: var(--text-head);
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+@media (forced-colors: active) {
+  .editorial-quote__tabs::before {
+    background: CanvasText;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .editorial-quote__tabs::before {
+    transition: inset 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+.editorial-quote__tab {
+  position: relative;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0.25rem 0.125rem 0.45rem;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  line-height: 1.3;
+  color: var(--text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.18s ease;
+}
+
+.editorial-quote__tab:hover {
+  color: var(--text-body);
+}
+
+.editorial-quote__tab[aria-selected="true"] {
+  color: var(--text-head);
+  anchor-name: --quote-tab-active;
+}
+
+.editorial-quote__tab:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.editorial-quote__sep {
+  color: var(--text-muted);
+  opacity: 0.45;
+  font-size: 0.875rem;
+  line-height: 1;
+  padding-block-end: 0.2rem;
+  user-select: none;
+}
+
+/* Fallback for browsers without CSS Anchor Positioning */
+@supports not (position-anchor: --quote-tab-active) {
+  .editorial-quote__tabs::before {
+    content: none;
+  }
+
+  .editorial-quote__tab[aria-selected="true"]::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    border-block-end: 1.5px solid var(--text-head);
+  }
 }
