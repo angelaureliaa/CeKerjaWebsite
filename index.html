@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css?v=2" />
-  <link rel="stylesheet" href="css/hero.css?v=15" />
+  <link rel="stylesheet" href="css/hero.css?v=16" />
 </head>
 <body>
 
@@ -381,6 +381,109 @@
 
         </div><!-- /.ck-tiers -->
 
+      </div><!-- /.lx-container -->
+    </section>
+
+
+    <!-- ============================================================
+         HASIL & VALIDASI | Real Field Results & Testing
+         ============================================================ -->
+    <section class="results-section" id="hasil" aria-labelledby="hasil-heading">
+
+      <!-- Subtle decorative sweeping curve & architectural grid on the right -->
+      <div class="results-graphic" aria-hidden="true">
+        <svg viewBox="0 0 640 520" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMaxYMax slice">
+          <defs>
+            <linearGradient id="ckCurveGrad" x1="80" y1="500" x2="620" y2="30" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="currentColor" stop-opacity="0.02"/>
+              <stop offset="55%" stop-color="currentColor" stop-opacity="0.16"/>
+              <stop offset="100%" stop-color="currentColor" stop-opacity="0.04"/>
+            </linearGradient>
+            <linearGradient id="ckCurveStroke" x1="40" y1="500" x2="640" y2="20" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="currentColor" stop-opacity="0.06"/>
+              <stop offset="50%" stop-color="currentColor" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="currentColor" stop-opacity="0.08"/>
+            </linearGradient>
+          </defs>
+          <!-- Subtle diagonal / orbital grid lines -->
+          <g stroke="currentColor" stroke-opacity="0.08" stroke-width="1">
+            <path d="M120 520 Q360 390 640 120"/>
+            <path d="M190 520 Q410 410 640 190"/>
+            <path d="M260 520 Q460 430 640 260"/>
+            <path d="M330 520 Q505 450 640 330"/>
+            <path d="M60 520 Q310 365 640 50"/>
+            <line x1="220" y1="520" x2="640" y2="100" stroke-dasharray="4 6"/>
+            <line x1="340" y1="520" x2="640" y2="220" stroke-dasharray="4 6"/>
+            <line x1="460" y1="520" x2="640" y2="340" stroke-dasharray="4 6"/>
+          </g>
+          <!-- Soft filled sweeping arc -->
+          <path d="M80 520 Q350 380 640 70 L640 520 Z" fill="url(#ckCurveGrad)"/>
+          <!-- Primary crisp sweeping curve -->
+          <path d="M80 520 Q350 380 640 70" stroke="url(#ckCurveStroke)" stroke-width="1.75"/>
+          <path d="M150 520 Q400 400 640 145" stroke="url(#ckCurveStroke)" stroke-width="1"/>
+          <!-- Quiet architectural accent nodes along curve -->
+          <circle cx="372" cy="338" r="3.5" fill="currentColor" fill-opacity="0.22"/>
+          <circle cx="496" cy="218" r="3" fill="currentColor" fill-opacity="0.18"/>
+          <circle cx="578" cy="134" r="2.5" fill="currentColor" fill-opacity="0.14"/>
+        </svg>
+      </div>
+
+      <div class="lx-container lx-container--results">
+        <div class="results-layout">
+
+          <!-- Left Column (~55%): Pill Badge, 2-Tone Headline, 2x2 Stats Grid, Inline CTA -->
+          <div class="results-content">
+            <div class="results-pill" role="note">
+              <span class="results-pill__dot" aria-hidden="true"></span>
+              Hasil &amp; Validasi
+            </div>
+
+            <h2 class="results-title" id="hasil-heading">
+              <span class="results-title__lead">Dibangun dan diuji di lapangan.</span>
+              <span class="results-title__muted">Dirancang untuk melindungi pencari kerja Indonesia, langsung di Google Play.</span>
+            </h2>
+
+            <div class="results-grid" role="list" aria-label="Hasil pengembangan dan validasi CeKerja">
+              <div class="results-stat" role="listitem">
+                <div class="results-stat__value">1,60 &rarr; 4,47</div>
+                <p class="results-stat__label">Skor pemahaman ciri loker manipulatif (skala 5, n=15 peserta sosialisasi BP3MI Bali)</p>
+              </div>
+
+              <div class="results-stat" role="listitem">
+                <div class="results-stat__value">4,67 / 5</div>
+                <p class="results-stat__label">Skor kegunaan aplikasi setelah demo langsung (n=15 responden)</p>
+              </div>
+
+              <div class="results-stat" role="listitem">
+                <div class="results-stat__value">273 / 273</div>
+                <p class="results-stat__label">Pengujian teknis Flutter lolos tanpa kendala</p>
+              </div>
+
+              <div class="results-stat" role="listitem">
+                <div class="results-stat__value">&lt; 4 bulan</div>
+                <p class="results-stat__label">Dari riset wawancara korban pertama hingga rilis di Google Play</p>
+              </div>
+            </div>
+
+            <a
+              href="https://play.google.com/store/apps/details?id=net.angelaurelia.cekerja"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="results-cta"
+              aria-label="Coba CeKerja di Google Play"
+            >
+              <span>Coba CeKerja di Google Play</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3.5 8H12.5"/>
+                <path d="M8.75 4.25L12.5 8L8.75 11.75"/>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Right Column (~45%): Airy breathing room for sweeping decorative curve -->
+          <div class="results-spacer" aria-hidden="true"></div>
+
+        </div><!-- /.results-layout -->
       </div><!-- /.lx-container -->
     </section>
 
