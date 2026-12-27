@@ -3569,7 +3569,8 @@ dialog.sbento-modal[open]:not([data-closing])::backdrop {
     radial-gradient(ellipse 70% 50% at 32% 18%, rgba(36, 135, 181, 0.18), transparent 68%),
     radial-gradient(ellipse 55% 45% at 88% 82%, rgba(75, 163, 204, 0.10), transparent 70%);
   color: #FFFFFF;
-  padding-block: clamp(4.75rem, 8.5vw, 6.75rem);
+  padding-block-start: clamp(4.5rem, 8vw, 6.25rem);
+  padding-block-end: 0;
   overflow-x: clip;
   border-block: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -4058,48 +4059,67 @@ dialog.sbento-modal[open]:not([data-closing])::backdrop {
   display: none;
 }
 
-/* ── BOTTOM HALF: Results & Validation Strip (Same Dark Canvas) ── */
+/* ── BOTTOM HALF: Results & Validation Strip (Full-Width Animated Wave) ── */
 .arch-results {
   position: relative;
-  margin-block-start: clamp(4rem, 7vw, 5.5rem);
-  padding-block-start: clamp(3.5rem, 6vw, 4.75rem);
+  margin-block-start: clamp(3.5rem, 6vw, 4.75rem);
+  padding-block: clamp(3.75rem, 6vw, 5rem);
   border-block-start: 1px solid rgba(255, 255, 255, 0.09);
-}
-
-.arch-results__waves {
-  position: absolute;
-  inset-inline: -4rem;
-  inset-block-end: -2rem;
-  height: 240px;
-  pointer-events: none;
-  opacity: 0.85;
   overflow: hidden;
 }
 
-.arch-results__waves svg {
+.arch-wave-canvas {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   display: block;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.arch-results__inner {
+  position: relative;
+  z-index: 10;
 }
 
 .arch-results__head {
-  position: relative;
-  z-index: 2;
-  margin-block-end: clamp(2.25rem, 4vw, 3rem);
+  max-width: 680px;
+}
+
+.arch-results__title {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: clamp(1.25rem, 1.05rem + 0.65vw, 1.5rem);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: rgba(214, 237, 247, 0.72);
+}
+
+.arch-results__lead {
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.arch-results__muted {
+  font-weight: 400;
+  color: rgba(214, 237, 247, 0.72);
 }
 
 .arch-metrics {
   position: relative;
-  z-index: 2;
+  z-index: 10;
+  margin-block-start: clamp(2.5rem, 4.5vw, 3.5rem);
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(1.5rem, 3vw, 2.5rem);
+  gap: clamp(1.5rem, 2.5vw, 2rem);
 }
 
 .arch-metric {
   position: relative;
-  padding-inline-start: 1.125rem;
-  border-inline-start: 1.5px solid rgba(75, 163, 204, 0.55);
+  padding-inline-start: 1rem;
+  border-inline-start: 2px solid rgba(75, 163, 204, 0.65);
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
@@ -4107,8 +4127,8 @@ dialog.sbento-modal[open]:not([data-closing])::backdrop {
 
 .arch-metric__value {
   font-family: 'Inter', system-ui, sans-serif;
-  font-size: clamp(1.5rem, 1.15rem + 1.1vw, 2.05rem);
-  font-weight: 700;
+  font-size: clamp(1.75rem, 1.35rem + 0.9vw, 2.25rem);
+  font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.15;
   color: #FFFFFF;
@@ -4121,13 +4141,13 @@ dialog.sbento-modal[open]:not([data-closing])::backdrop {
   font-size: 0.875rem;
   font-weight: 450;
   line-height: 1.5;
-  color: rgba(214, 237, 247, 0.68);
+  color: rgba(214, 237, 247, 0.72);
 }
 
 .arch-results__cta {
   position: relative;
-  z-index: 2;
-  margin-block-start: clamp(2.25rem, 4vw, 2.75rem);
+  z-index: 10;
+  margin-block-start: 2rem;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;

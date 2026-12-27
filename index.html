@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css?v=2" />
-  <link rel="stylesheet" href="css/hero.css?v=20" />
+  <link rel="stylesheet" href="css/hero.css?v=21" />
 </head>
 <body>
 
@@ -822,29 +822,24 @@
             </div>
           </div><!-- /.arch-mobile -->
         </div><!-- /.arch-top -->
+      </div><!-- /.lx-container -->
 
-        <!-- BOTTOM HALF: Results & Validation Strip (Same Dark Canvas) -->
-        <div class="arch-results" id="hasil" aria-labelledby="hasil-heading">
-          <!-- Calm ambient flowing wave lines behind metrics -->
-          <div class="arch-results__waves" aria-hidden="true">
-            <svg viewBox="0 0 1200 280" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-              <path d="M0 230 C 260 150, 480 260, 760 175 C 940 120, 1080 140, 1200 95" stroke="#4BA3CC" stroke-opacity="0.16" stroke-width="1.25"/>
-              <path d="M0 255 C 310 185, 520 270, 810 198 C 980 155, 1100 170, 1200 135" stroke="#A8D4E8" stroke-opacity="0.11" stroke-width="1"/>
-              <path d="M0 205 C 220 135, 450 235, 720 152 C 910 95, 1070 115, 1200 68" stroke="#2487B5" stroke-opacity="0.12" stroke-width="1"/>
-            </svg>
-          </div>
+      <!-- BOTTOM HALF: Results & Validation Band (Seamless Full-Width Wave Canvas) -->
+      <div class="arch-results" id="hasil" aria-labelledby="hasil-heading">
+        <canvas class="arch-wave-canvas" id="arch-wave-canvas" aria-hidden="true"></canvas>
 
+        <div class="lx-container lx-container--arch arch-results__inner">
           <div class="arch-results__head">
-            <h2 class="arch-title arch-title--results" id="hasil-heading">
-              <span class="arch-title__lead">Diuji dan divalidasi di lapangan.</span>
-              <span class="arch-title__muted">Hasil nyata dari pengembangan, pengujian teknis, dan sosialisasi bersama BP3MI Bali.</span>
+            <h2 class="arch-results__title" id="hasil-heading">
+              <strong class="arch-results__lead">Diuji di lapangan.</strong>
+              <span class="arch-results__muted">Dirancang untuk melindungi pencari kerja Indonesia, kini hadir di Google Play.</span>
             </h2>
           </div>
 
           <div class="arch-metrics" role="list" aria-label="Hasil pengembangan dan validasi CeKerja">
             <div class="arch-metric" role="listitem">
               <div class="arch-metric__value">1,60 &rarr; 4,47</div>
-              <p class="arch-metric__label">Pemahaman ciri loker manipulatif (skala 5, n=15)</p>
+              <p class="arch-metric__label">Skor pemahaman ciri loker manipulatif (skala 5, n=15)</p>
             </div>
 
             <div class="arch-metric" role="listitem">
@@ -876,9 +871,8 @@
               <path d="M8.75 4.25L12.5 8L8.75 11.75"/>
             </svg>
           </a>
-        </div><!-- /.arch-results -->
-
-      </div><!-- /.lx-container -->
+        </div><!-- /.lx-container -->
+      </div><!-- /.arch-results -->
     </section>
 
 
@@ -2165,6 +2159,125 @@
           setActiveNode(null);
         }
       });
+    }
+
+    /* ── Stripe-Style Multi-Line Animated Ribbon Wave behind Hasil & Validasi ── */
+    const waveCanvas = document.getElementById('arch-wave-canvas');
+    if (waveCanvas && waveCanvas.getContext) {
+      const ctx = waveCanvas.getContext('2d');
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const LINE_COUNT = 26;
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let rafId = null;
+      let isVisible = true;
+      let startTime = performance.now();
+
+      let lineGrads = [];
+
+      function buildGradients() {
+        lineGrads = [];
+        for (let i = 0; i < LINE_COUNT; i++) {
+          const tNorm = i / (LINE_COUNT - 1);
+          const centered = tNorm - 0.5;
+          const alpha = 0.13 + (1 - Math.abs(centered) * 1.65) * 0.20;
+          const clampedAlpha = Math.max(0.12, Math.min(0.34, alpha));
+
+          const grad = ctx.createLinearGradient(0, 0, width, 0);
+          grad.addColorStop(0.0,  'rgba(23, 89, 124, 0)');
+          grad.addColorStop(0.18, 'rgba(36, 135, 181, ' + (clampedAlpha * 0.85).toFixed(3) + ')');
+          grad.addColorStop(0.52, 'rgba(75, 163, 204, ' + clampedAlpha.toFixed(3) + ')');
+          grad.addColorStop(0.82, 'rgba(168, 212, 232, ' + (clampedAlpha * 0.82).toFixed(3) + ')');
+          grad.addColorStop(1.0,  'rgba(168, 212, 232, 0)');
+          lineGrads.push(grad);
+        }
+      }
+
+      function resizeWave() {
+        const rect = waveCanvas.getBoundingClientRect();
+        width = Math.max(1, rect.width);
+        height = Math.max(1, rect.height);
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        waveCanvas.width = Math.round(width * dpr);
+        waveCanvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        buildGradients();
+        if (prefersReducedMotion.matches || !isVisible) {
+          drawWave(0);
+        }
+      }
+
+      function drawWave(elapsedSec) {
+        ctx.clearRect(0, 0, width, height);
+        const steps = width < 640 ? 48 : 88;
+        const baseTilt = height * 0.22;
+        const ampPrimary = Math.min(height * 0.17, 56);
+        const ampSecondary = Math.min(height * 0.08, 26);
+
+        for (let i = 0; i < LINE_COUNT; i++) {
+          const tNorm = i / (LINE_COUNT - 1);
+          const centered = tNorm - 0.5;
+
+          ctx.beginPath();
+          const phase = i * 0.145;
+          const yOffset = centered * Math.min(height * 0.34, 118);
+
+          for (let s = 0; s <= steps; s++) {
+            const xNorm = s / steps;
+            const x = xNorm * width;
+            /* Diagonal sweep from lower-left gently up toward upper-right */
+            const diag = (0.58 - xNorm * 0.22) * height + (xNorm - 0.5) * -baseTilt * 0.35;
+            const wave1 = Math.sin(xNorm * Math.PI * 2.15 + elapsedSec * 0.42 + phase) * ampPrimary;
+            const wave2 = Math.cos(xNorm * Math.PI * 3.6 - elapsedSec * 0.28 + phase * 0.7) * ampSecondary;
+            /* Ribbon twist pinching gently along the horizontal span */
+            const ribbonSpread = yOffset * (0.65 + 0.55 * Math.sin(xNorm * Math.PI * 1.4 + elapsedSec * 0.22));
+            const y = diag + wave1 + wave2 + ribbonSpread;
+
+            if (s === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+
+          ctx.strokeStyle = lineGrads[i];
+          ctx.lineWidth = i % 4 === 0 ? 1.0 : 0.8;
+          ctx.stroke();
+        }
+      }
+
+      function loop(now) {
+        if (!isVisible || prefersReducedMotion.matches) {
+          rafId = null;
+          return;
+        }
+        drawWave((now - startTime) * 0.001);
+        rafId = requestAnimationFrame(loop);
+      }
+
+      function startLoop() {
+        if (prefersReducedMotion.matches) {
+          drawWave(0);
+          return;
+        }
+        if (!rafId && isVisible) {
+          rafId = requestAnimationFrame(loop);
+        }
+      }
+
+      resizeWave();
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(resizeWave).observe(waveCanvas);
+      } else {
+        window.addEventListener('resize', resizeWave);
+      }
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          isVisible = entries[0] ? entries[0].isIntersecting : true;
+          if (isVisible) startLoop();
+        }, { threshold: 0.02 }).observe(waveCanvas);
+      }
+
+      startLoop();
     }
   </script>
 
