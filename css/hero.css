@@ -818,7 +818,7 @@ html, body {
   }
 }
 
-/* ── Entrance Animations (staggered fade-up + showcase scale + side card bob) ── */
+/* ── Entrance Animations (staggered text + pop-in video + gentle swaying phones) ── */
 @keyframes hero-fade-up {
   from {
     opacity: 0;
@@ -833,17 +833,33 @@ html, body {
 @keyframes hero-stage-in {
   from {
     opacity: 0;
-    transform: translateY(20px) scale(0.95);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
-@keyframes hero-card-bob {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-6px); }
+@keyframes hero-video-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes hero-phone-sway-left {
+  0%, 100% { transform: translateY(0) rotate(-0.8deg); }
+  50%      { transform: translateY(-8px) rotate(0.8deg); }
+}
+
+@keyframes hero-phone-sway-right {
+  0%, 100% { transform: translateY(0) rotate(0.8deg); }
+  50%      { transform: translateY(-8px) rotate(-0.8deg); }
 }
 
 .hero-anim {
@@ -854,20 +870,27 @@ html, body {
 .hero-anim--3 { animation-delay: 160ms; }
 .hero-anim--4 { animation-delay: 240ms; }
 .hero-anim--5 {
-  animation: hero-stage-in 760ms cubic-bezier(0.22, 1, 0.36, 1) 320ms both;
+  animation: hero-stage-in 680ms cubic-bezier(0.22, 1, 0.36, 1) 260ms both;
+}
+
+.hero-stage__video {
+  animation: hero-video-pop 700ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both;
 }
 
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   .hero-stage__left {
-    animation: hero-card-bob 5.4s ease-in-out infinite;
+    animation: hero-phone-sway-left 6s ease-in-out infinite;
+    will-change: transform;
   }
   .hero-stage__right {
-    animation: hero-card-bob 5.8s ease-in-out -2.7s infinite;
+    animation: hero-phone-sway-right 6s ease-in-out -3s infinite;
+    will-change: transform;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-anim,
+  .hero-stage__video,
   .hero-stage__left,
   .hero-stage__right {
     animation: none;
@@ -3599,6 +3622,13 @@ dialog.sbento-modal[open]:not([data-closing])::backdrop {
   color: var(--text-muted);
 }
 
+/* 1:1 Scroll-Scrubbed Word Highlight Span */
+.eq-word {
+  display: inline;
+  color: var(--text-head);
+  will-change: opacity;
+}
+
 .editorial-quote__meta {
   margin-block-start: 2rem;
   display: flex;
@@ -3730,6 +3760,30 @@ dialog.sbento-modal[open]:not([data-closing])::backdrop {
   padding-block-end: 0;
   overflow-x: clip;
   border-block: 1px solid rgba(255, 255, 255, 0.08);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.arch-dark.arch-will-reveal {
+  opacity: 0.85;
+}
+
+.arch-dark.arch-will-reveal.is-inview {
+  opacity: 1;
+}
+
+/* Subtle inner focus glow radiating softly around center CeKerja hub on entry */
+.arch-dark__focus-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle 420px at 50% 34%, rgba(75, 163, 204, 0.22), rgba(36, 135, 181, 0.07) 48%, transparent 72%);
+  opacity: 0;
+  transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1) 180ms;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.arch-dark.is-inview .arch-dark__focus-glow {
+  opacity: 1;
 }
 
 .arch-dark__bg-grid {
@@ -4445,28 +4499,6 @@ html.js-reveal .sbento-stagger.is-revealed .sbento-card:hover {
   transition-delay: 0ms;
 }
 
-/* Subtle crisp typewriter caret for Dark Mode headlines (#cara-kerja & #hasil) */
-.tw-target {
-  display: inline;
-  padding-inline-end: 0.15em;
-}
-
-.tw-target.is-typing::after {
-  content: '';
-  display: inline-block;
-  width: 2px;
-  height: 0.88em;
-  margin-inline-start: 2px;
-  vertical-align: -0.08em;
-  background-color: #4BA3CC;
-  animation: twCaretBlink 0.7s steps(2, start) infinite;
-}
-
-@keyframes twCaretBlink {
-  0%, 100% { opacity: 1; }
-  50%      { opacity: 0; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html.js-reveal .reveal-on-scroll,
   html.js-reveal .sbento-stagger .sbento-card {
@@ -4474,10 +4506,12 @@ html.js-reveal .sbento-stagger.is-revealed .sbento-card:hover {
     transform: none;
     transition: none;
   }
-  .vflow-orb {
-    display: none;
+  .arch-dark.arch-will-reveal,
+  .arch-dark__focus-glow {
+    opacity: 1;
+    transition: none;
   }
-  .tw-target.is-typing::after {
+  .vflow-orb {
     display: none;
   }
 }

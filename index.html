@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css?v=2" />
-  <link rel="stylesheet" href="css/hero.css?v=26" />
+  <link rel="stylesheet" href="css/hero.css?v=27" />
   <script>
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.documentElement.classList.add('js-reveal');
@@ -605,6 +605,7 @@
          ============================================================ -->
     <section class="arch-dark" id="cara-kerja" aria-labelledby="ck-title">
       <div class="arch-dark__bg-grid" aria-hidden="true"></div>
+      <div class="arch-dark__focus-glow" aria-hidden="true"></div>
 
       <div class="lx-container lx-container--arch">
 
@@ -616,7 +617,7 @@
               Cara Kerja
             </div>
             <h2 class="arch-title" id="ck-title">
-              <span class="arch-title__lead tw-target" data-typewriter="Bekerja otomatis di perangkatmu." aria-label="Bekerja otomatis di perangkatmu.">Bekerja otomatis di perangkatmu.</span>
+              <span class="arch-title__lead">Bekerja otomatis di perangkatmu.</span>
               <span class="arch-title__muted">Memindai notifikasi WhatsApp, Telegram, dan SMS secara lokal tanpa menyimpan teks pesan.</span>
             </h2>
           </header>
@@ -892,7 +893,7 @@
         <div class="lx-container lx-container--arch arch-results__inner">
           <div class="arch-results__head reveal-on-scroll">
             <h2 class="arch-results__title" id="hasil-heading">
-              <strong class="arch-results__lead tw-target" data-typewriter="Diuji di lapangan." aria-label="Diuji di lapangan.">Diuji di lapangan.</strong>
+              <strong class="arch-results__lead">Diuji di lapangan.</strong>
               <span class="arch-results__muted">Dirancang untuk melindungi pencari kerja Indonesia, kini hadir di Google Play.</span>
             </h2>
           </div>
@@ -938,19 +939,17 @@
 
 
     <!-- ============================================================
-         EDITORIAL QUOTE | Minimal Centered Testimonial Switcher
+         EDITORIAL QUOTE | 1:1 Scroll-Scrubbed Word Highlight Switcher
          ============================================================ -->
     <section class="editorial-quote" id="testimoni" aria-label="Testimoni dan Tanggapan">
       <div class="lx-container editorial-quote__inner">
-        <div class="editorial-quote__wrap reveal-on-scroll">
+        <div class="editorial-quote__wrap">
 
           <div class="editorial-quote__stage" id="quote-stage">
             <!-- Item 1: BP3MI Bali (Default active) -->
             <div class="editorial-quote__panel is-active" role="tabpanel" id="quote-panel-bp3mi" aria-labelledby="quote-tab-bp3mi" tabindex="0">
               <figure class="editorial-quote__figure">
-                <blockquote class="editorial-quote__text">
-                  &ldquo;Dengan aplikasi seperti CeKerja, <span class="editorial-quote__soft">masyarakat bisa lebih terlindungi saat menerima informasi lowongan kerja yang ilegal.&rdquo;</span>
-                </blockquote>
+                <blockquote class="editorial-quote__text" data-scroll-quote>&ldquo;Dengan aplikasi seperti CeKerja, masyarakat bisa lebih terlindungi saat menerima informasi lowongan kerja yang ilegal.&rdquo;</blockquote>
                 <figcaption class="editorial-quote__meta">
                   <div class="editorial-quote__name">Kadek Agus Arnawa, S.H.</div>
                   <div class="editorial-quote__role">BP3MI Bali</div>
@@ -961,9 +960,7 @@
             <!-- Item 2: Pengguna Closed Testing -->
             <div class="editorial-quote__panel" role="tabpanel" id="quote-panel-penguji" aria-labelledby="quote-tab-penguji" hidden="until-found">
               <figure class="editorial-quote__figure">
-                <blockquote class="editorial-quote__text">
-                  &ldquo;Cukup terbantu, desain antarmuka mudah dipahami, dan alur penggunaan jelas. <span class="editorial-quote__soft">Secara UI dan UX semuanya mengalir saja.&rdquo;</span>
-                </blockquote>
+                <blockquote class="editorial-quote__text" data-scroll-quote>&ldquo;Cukup terbantu, desain antarmuka mudah dipahami, dan alur penggunaan jelas. Secara UI dan UX semuanya mengalir saja.&rdquo;</blockquote>
                 <figcaption class="editorial-quote__meta">
                   <div class="editorial-quote__name">Pengguna Closed Testing</div>
                   <div class="editorial-quote__role">Penguji Aplikasi Android CeKerja</div>
@@ -2004,15 +2001,102 @@
       });
     }
 
-    /* ── Minimal Editorial Quote Switcher (BP3MI Bali / Peserta) ── */
-    const quoteStage  = document.getElementById('quote-stage');
-    const quoteTabs   = Array.from(document.querySelectorAll('.editorial-quote__tab[data-quote-target]'));
-    const quotePanels = Array.from(document.querySelectorAll('.editorial-quote__panel'));
+    /* ── Editorial Quote Switcher + 1:1 Scroll-Scrubbed Word Highlight ── */
+    const quoteSection = document.getElementById('testimoni');
+    const quoteStage   = document.getElementById('quote-stage');
+    const quoteTabs    = Array.from(document.querySelectorAll('.editorial-quote__tab[data-quote-target]'));
+    const quotePanels  = Array.from(document.querySelectorAll('.editorial-quote__panel'));
 
-    if (quoteStage && quoteTabs.length && quotePanels.length) {
+    if (quoteSection && quoteStage && quoteTabs.length && quotePanels.length) {
       let lockedStageHeight = 0;
       let quoteSwapTimer = null;
+      let manualReadableLock = false;
       const reducedMotionQuote = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const panelWordsMap = new WeakMap();
+
+      /* Split each quote into individual word spans for 1:1 scroll scrubbing */
+      if (!reducedMotionQuote) {
+        quotePanels.forEach(function (panel) {
+          const bq = panel.querySelector('[data-scroll-quote]');
+          if (!bq) return;
+          const rawText = bq.textContent.trim();
+          bq.setAttribute('aria-label', rawText);
+          const words = rawText.split(/\s+/);
+          bq.textContent = '';
+          const spans = [];
+          words.forEach(function (word, idx) {
+            const span = document.createElement('span');
+            span.className = 'eq-word';
+            span.setAttribute('aria-hidden', 'true');
+            span.textContent = word;
+            span.style.opacity = '0.2';
+            bq.appendChild(span);
+            if (idx < words.length - 1) {
+              bq.appendChild(document.createTextNode(' '));
+            }
+            spans.push(span);
+          });
+          panelWordsMap.set(panel, spans);
+        });
+      }
+
+      function setPanelWordsFull(panel) {
+        const words = panelWordsMap.get(panel);
+        if (!words) return;
+        words.forEach(function (w) { w.style.opacity = '1'; });
+      }
+
+      function scrubActiveQuote() {
+        if (reducedMotionQuote) return;
+        const rect = quoteSection.getBoundingClientRect();
+        const vh   = window.innerHeight || 800;
+        const startY = vh * 0.84;
+        const endY   = vh * 0.28;
+        const rawProgress = (startY - rect.top) / Math.max(1, startY - endY);
+        const progress = Math.max(0, Math.min(1, rawProgress));
+
+        /* If user explicitly switched tab, keep fully readable until they scroll back above */
+        if (manualReadableLock) {
+          if (progress < 0.15) {
+            manualReadableLock = false;
+          } else {
+            const activePanel = quotePanels.find(function (p) { return !p.hidden; });
+            if (activePanel) setPanelWordsFull(activePanel);
+            return;
+          }
+        }
+
+        const activePanel = quotePanels.find(function (p) { return !p.hidden; });
+        const words = activePanel ? panelWordsMap.get(activePanel) : null;
+        if (!words || !words.length) return;
+
+        const count = words.length;
+        const spread = 0.16;
+        const spanRange = 1 - spread;
+
+        for (let i = 0; i < count; i++) {
+          const wStart = count > 1 ? (i / (count - 1)) * spanRange : 0;
+          const wEnd   = wStart + spread;
+          const wProg  = Math.max(0, Math.min(1, (progress - wStart) / (wEnd - wStart)));
+          words[i].style.opacity = (0.2 + 0.8 * wProg).toFixed(3);
+        }
+      }
+
+      let quoteScrollTicking = false;
+      function onQuoteScroll() {
+        if (quoteScrollTicking) return;
+        quoteScrollTicking = true;
+        requestAnimationFrame(function () {
+          quoteScrollTicking = false;
+          scrubActiveQuote();
+        });
+      }
+
+      if (!reducedMotionQuote) {
+        window.addEventListener('scroll', onQuoteScroll, { passive: true });
+        window.addEventListener('resize', onQuoteScroll, { passive: true });
+        scrubActiveQuote();
+      }
 
       function syncQuoteStageHeight() {
         const currentH = quoteStage.offsetHeight;
@@ -2043,6 +2127,7 @@
         if (moveFocus) tab.focus();
         if (!nextPanel) return;
 
+        manualReadableLock = true;
         window.clearTimeout(quoteSwapTimer);
         quotePanels.forEach(function (p) { p.classList.remove('is-exiting'); });
 
@@ -2051,6 +2136,7 @@
             if (panel === nextPanel) {
               panel.hidden = false;
               panel.setAttribute('tabindex', '0');
+              setPanelWordsFull(panel);
               panel.classList.remove('is-exiting', 'is-active');
               void panel.offsetWidth;
               panel.classList.add('is-active');
@@ -2110,39 +2196,10 @@
       });
     }
 
-    /* ── Unified Scroll Reveals & Dark-Mode Typewriter Headlines ── */
+    /* ── Dark Mode Focus-In Reveal & Metric Count-Up ── */
     const prefersReducedMotionAll = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const archSection = document.getElementById('cara-kerja');
     const archDiagram = document.getElementById('arch-diagram');
-
-    function runTypewriter(el) {
-      if (!el || el.dataset.twDone) return;
-      const fullText = el.getAttribute('data-typewriter') || '';
-      if (!fullText) return;
-      el.dataset.twDone = '1';
-      el.textContent = '';
-      el.classList.add('is-typing');
-
-      let idx = 0;
-      const stepMs = 35;
-      let lastTs = performance.now();
-
-      function tick(now) {
-        if (now - lastTs >= stepMs) {
-          idx += 1;
-          el.textContent = fullText.slice(0, idx);
-          lastTs = now;
-        }
-        if (idx < fullText.length) {
-          requestAnimationFrame(tick);
-        } else {
-          window.setTimeout(function () {
-            el.classList.remove('is-typing');
-          }, 520);
-        }
-      }
-      requestAnimationFrame(tick);
-    }
 
     function runCountUp(el) {
       if (!el || el.dataset.countDone) return;
@@ -2178,18 +2235,15 @@
     }
 
     if (archSection) {
-      const ckTw = archSection.querySelector('#ck-title [data-typewriter]');
       if (!prefersReducedMotionAll && 'IntersectionObserver' in window) {
         archSection.classList.add('arch-will-reveal');
-        if (ckTw) ckTw.textContent = '';
         const revealTarget = archSection.querySelector('.arch-top') || archSection;
         const revealObserver = new IntersectionObserver(function (entries, obs) {
           if (entries[0] && entries[0].isIntersecting) {
             archSection.classList.add('is-inview');
-            if (ckTw) runTypewriter(ckTw);
             obs.disconnect();
           }
-        }, { threshold: 0.2 });
+        }, { threshold: 0.18 });
         revealObserver.observe(revealTarget);
       } else {
         archSection.classList.add('is-inview');
@@ -2393,17 +2447,10 @@
     if (!prefersReducedMotionAll && 'IntersectionObserver' in window) {
       const revealThreshold = window.innerWidth < 768 ? 0.12 : 0.2;
 
-      revealEls.forEach(function (el) {
-        const innerTw = el.querySelector('[data-typewriter]');
-        if (innerTw) innerTw.textContent = '';
-      });
-
       const sectionObserver = new IntersectionObserver(function (entries, obs) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-revealed');
-            const innerTw = entry.target.querySelector('[data-typewriter]');
-            if (innerTw) runTypewriter(innerTw);
             const counters = entry.target.querySelectorAll('[data-count-to]');
             if (counters.length) {
               counters.forEach(function (c, i) {
