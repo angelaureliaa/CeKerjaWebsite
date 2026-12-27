@@ -1799,119 +1799,822 @@ html, body {
   font-size: 0.875rem; color: var(--text-body); line-height: 1.7;
 }
 
-/* ── Bento Grid Layout ── */
-.bento-grid {
+/* ============================================================
+   FITUR | Stripe-Inspired Interactive Expandable Bento Grid
+   Strictly reuses existing CeKerja palette tokens
+   ============================================================ */
+.lx-container--bento {
+  max-inline-size: 1140px;
+}
+
+.sbento-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.25rem;
+  gap: 1.125rem;
 }
-@media (min-width: 600px) {
-  .bento-grid { grid-template-columns: repeat(2, 1fr); }
-}
-@media (min-width: 900px) {
-  .bento-grid {
-    grid-template-columns: repeat(6, 1fr);
+
+@media (min-width: 640px) {
+  .sbento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .bento-card--third {
-    grid-column: span 2; /* 3 equal cards in Row 1 (Sejajar di baris atas) */
-  }
-  .bento-card--half {
-    grid-column: span 3; /* 2 expanded cards in Row 2 (Bottom row expand) */
+  .sbento-card--wide {
+    grid-column: span 2;
   }
 }
 
-.bento-card {
+@media (min-width: 960px) {
+  .sbento-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.125rem;
+  }
+  .sbento-card--wide   { grid-column: span 7; }
+  .sbento-card--narrow { grid-column: span 5; }
+  .sbento-card--col    { grid-column: span 4; }
+}
+
+.sbento-card {
   background: var(--surface);
-  border: 1.5px solid var(--border);
-  border-radius: 20px;
-  padding: 1.75rem;
-  box-shadow: var(--shadow-xs);
-  transition: all 280ms var(--ease);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 1.375rem;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
   position: relative;
-  overflow: hidden;
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+  transition: border-color 200ms var(--ease),
+              box-shadow 220ms var(--ease),
+              transform 220ms var(--ease);
 }
-.bento-card:hover {
+
+.sbento-card:hover {
+  border-color: var(--brand);
   box-shadow: var(--shadow-md);
-  transform: translateY(-4px);
+}
+
+.sbento-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.875rem;
+}
+
+.sbento-card__title-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-inline-size: 0;
+}
+
+.sbento-card__icon {
+  inline-size: 36px;
+  block-size: 36px;
+  border-radius: 10px;
+  background: var(--canvas);
+  border: 1px solid var(--border);
+  color: var(--brand);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 200ms var(--ease), border-color 200ms var(--ease);
+}
+.sbento-card:hover .sbento-card__icon {
+  background: var(--brand-light);
   border-color: var(--brand-border);
 }
 
-/* Color Variant Cards matching reference */
-.bento-card--safe {
-  background: #F0FDF4;
-  border-color: #A7F3D0;
-}
-.bento-card--safe:hover {
-  border-color: #34D399;
-}
-.bento-card--purple {
-  background: #F5F3FF;
-  border-color: #DDD6FE;
-}
-.bento-card--purple:hover {
-  border-color: #A78BFA;
-}
-.bento-card--danger {
-  background: linear-gradient(175deg, #FEF2F2 0%, #FFF5F5 100%);
-  border-color: #FECACA;
-}
-.bento-card--danger:hover {
-  border-color: #FCA5A5;
-}
-.bento-card--teal {
-  background: #F0F9FF;
-  border-color: #BAE6FD;
-}
-.bento-card--teal:hover {
-  border-color: #7DD3FC;
+.sbento-card__title {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--text-head);
+  margin: 0 0 0.2rem;
 }
 
-.bento-card__icon {
-  width: 50px; height: 50px;
-  border-radius: 14px;
-  display: flex; align-items: center; justify-content: center;
-  margin-bottom: 1.25rem;
-  flex-shrink: 0;
-}
-.bento-card h3 {
-  font-size: 1.0625rem; font-weight: 800; color: var(--text-head); margin-bottom: 0.5rem;
-}
-.bento-card p {
-  font-size: 0.875rem; color: var(--text-body); line-height: 1.7; flex: 1;
+.sbento-card__sub {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  margin: 0;
 }
 
-.bento-preview-widget {
-  margin-top: 1.25rem;
-  background: var(--canvas-alt);
+/* Crisp top-right expand button (↗↙) */
+.sbento-expand {
+  inline-size: 32px;
+  block-size: 32px;
+  border-radius: 8px;
   border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 0.875rem 1rem;
+  background: var(--surface);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 200ms var(--ease),
+              background-color 200ms var(--ease),
+              border-color 200ms var(--ease),
+              color 200ms var(--ease),
+              box-shadow 200ms var(--ease);
+}
+
+.sbento-card:hover .sbento-expand,
+.sbento-expand:focus-visible {
+  background: var(--brand-light);
+  border-color: var(--brand-border);
+  color: var(--brand);
+  transform: scale(1.06);
+  box-shadow: var(--shadow-xs);
+}
+.sbento-expand:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* Recessed Micro-UI Stage */
+.sbento-stage {
+  background: var(--canvas);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.875rem;
+  min-block-size: 148px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
 }
-.bento-preview-row {
+
+.sbento-stage--expanded {
+  min-block-size: 168px;
+  padding: 1.125rem;
+}
+
+/* ── Micro-UI 1: Incoming Notification Stack + Scan Sweep ── */
+.mu-notif-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.mu-notif {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.65rem 0.75rem;
+}
+
+.mu-notif--incoming {
+  border-color: var(--danger-border);
+  animation: mu-slide-in 6s var(--ease) infinite;
+}
+
+.mu-scan-sweep {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: 42%;
+  background: linear-gradient(90deg, transparent, rgba(31, 73, 102, 0.14), transparent);
+  transform: translateX(-120%);
+  pointer-events: none;
+  animation: mu-sweep 6s ease-in-out infinite;
+}
+
+.mu-notif__head {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-block-end: 0.3rem;
+}
+
+.mu-notif__source {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-head);
+}
+.mu-notif__source svg {
+  color: var(--brand);
+  flex-shrink: 0;
+}
+
+.mu-notif__msg {
+  font-size: 0.71875rem;
+  line-height: 1.42;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.mu-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.65625rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.mu-badge--danger {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid var(--danger-border);
+}
+.mu-badge--safe {
+  background: var(--safe-bg);
+  color: var(--safe);
+  border: 1px solid var(--safe-border);
+}
+.mu-badge--pop {
+  animation: mu-badge-pop 6s var(--ease) infinite;
+}
+
+@keyframes mu-slide-in {
+  0%      { opacity: 0.35; transform: translateY(-6px); }
+  12%, 88% { opacity: 1; transform: translateY(0); }
+  100%    { opacity: 0.35; transform: translateY(-6px); }
+}
+
+@keyframes mu-sweep {
+  0%, 14% { transform: translateX(-120%); opacity: 0; }
+  20%     { opacity: 1; }
+  42%     { transform: translateX(260%); opacity: 1; }
+  48%, 100% { transform: translateX(260%); opacity: 0; }
+}
+
+@keyframes mu-badge-pop {
+  0%, 36% { opacity: 0; transform: scale(0.86); }
+  46%, 88% { opacity: 1; transform: scale(1); }
+  100%    { opacity: 0; transform: scale(0.86); }
+}
+
+/* ── Micro-UI 2: Encrypted Sandbox Log Stack ── */
+.mu-vault {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.mu-vault__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.4rem 0.6rem;
   background: var(--surface);
-  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.mu-vault__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.71875rem;
+  font-weight: 700;
+  color: var(--text-head);
+}
+.mu-vault__label svg { color: var(--brand); }
+
+.mu-vault__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--safe);
+}
+
+.mu-pulse-dot {
+  position: relative;
+  inline-size: 7px;
+  block-size: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.mu-pulse-dot--safe {
+  background: var(--safe);
+}
+.mu-pulse-dot--safe::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1.5px solid var(--safe);
+  animation: mu-ring-pulse 2.4s ease-out infinite;
+}
+
+@keyframes mu-ring-pulse {
+  0%   { transform: scale(0.8); opacity: 0.85; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+
+.mu-vault__logs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.mu-log-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.65rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+.mu-log-row--1 { animation: mu-log-fade 5.5s var(--ease) infinite; }
+.mu-log-row--2 { animation: mu-log-fade 5.5s var(--ease) 0.35s infinite; }
+
+.mu-log-row__left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-inline-size: 0;
+}
+.mu-log-dot {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.mu-log-dot--danger { background: var(--danger); }
+.mu-log-dot--amber  { background: var(--amber); }
+
+.mu-log-title {
+  font-size: 0.71875rem;
+  font-weight: 600;
+  color: var(--text-body);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mu-log-tag {
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: var(--brand);
+  background: var(--brand-light);
+  border: 1px solid var(--brand-border);
+  padding: 0.1rem 0.45rem;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+@keyframes mu-log-fade {
+  0%, 100% { opacity: 0.72; transform: translateY(2px); }
+  20%, 75% { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Micro-UI 3: OCR Scanning Beam over Simulated Text ── */
+.mu-ocr {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 10px;
-  font-size: 0.8125rem;
+  padding: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  overflow: hidden;
+}
+
+.mu-ocr__beam {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  block-size: 2px;
+  background: linear-gradient(90deg, transparent, var(--brand), transparent);
+  box-shadow: 0 0 10px rgba(31, 73, 102, 0.35);
+  pointer-events: none;
+  animation: mu-ocr-scan 4.4s ease-in-out infinite;
+}
+
+.mu-ocr__line {
+  block-size: 7px;
+  border-radius: 99px;
+  background: var(--canvas-alt);
+}
+.mu-ocr__line--short { inline-size: 48%; }
+.mu-ocr__line--full  { inline-size: 92%; }
+.mu-ocr__line--mid   { inline-size: 68%; }
+
+.mu-ocr__flag {
+  font-size: 0.71875rem;
+  font-weight: 600;
+  color: var(--danger);
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  border-radius: 6px;
+  padding: 0.25rem 0.5rem;
+  line-height: 1.35;
+  animation: mu-ocr-highlight 4.4s ease-in-out infinite;
+}
+
+@keyframes mu-ocr-scan {
+  0%   { transform: translateY(10px); opacity: 0.3; }
+  15%  { opacity: 1; }
+  50%  { transform: translateY(96px); opacity: 1; }
+  85%  { opacity: 1; }
+  100% { transform: translateY(10px); opacity: 0.3; }
+}
+
+@keyframes mu-ocr-highlight {
+  0%, 24%, 76%, 100% { opacity: 0.65; }
+  38%, 62%           { opacity: 1; }
+}
+
+/* ── Micro-UI 4: Verified BP2MI Hotline Card ── */
+.mu-hotline {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.mu-hotline__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mu-hotline__verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--safe);
+}
+
+.mu-hotline__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.mu-hotline__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+.mu-hotline__name {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+.mu-hotline__num {
+  font-size: 1.0625rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-head);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.mu-hotline__call-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--surface);
+  font-size: 0.71875rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+/* ── Micro-UI 5: Animated & Interactive Mini Toggles ── */
+.mu-toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.mu-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.7rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.mu-toggle-label {
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--text-head);
+}
+
+.mu-switch {
+  inline-size: 36px;
+  block-size: 20px;
+  border-radius: 999px;
+  background: var(--brand);
+  padding: 2px;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.mu-switch__knob {
+  inline-size: 16px;
+  block-size: 16px;
+  border-radius: 50%;
+  background: var(--surface);
   box-shadow: var(--shadow-xs);
+  transform: translateX(16px);
 }
-.bento-preview-tag {
+
+.mu-switch--a {
+  animation: mu-switch-bg 5.5s ease-in-out infinite;
+}
+.mu-switch--a .mu-switch__knob {
+  animation: mu-switch-knob 5.5s ease-in-out infinite;
+}
+.mu-switch--b {
+  animation: mu-switch-bg 5.5s ease-in-out 2.2s infinite;
+}
+.mu-switch--b .mu-switch__knob {
+  animation: mu-switch-knob 5.5s ease-in-out 2.2s infinite;
+}
+
+@keyframes mu-switch-bg {
+  0%, 42%, 82%, 100% { background: var(--brand); }
+  52%, 72%           { background: var(--border-mid); }
+}
+
+@keyframes mu-switch-knob {
+  0%, 42%, 82%, 100% { transform: translateX(16px); }
+  52%, 72%           { transform: translateX(0); }
+}
+
+/* Interactive checkboxes inside expanded Privacy modal */
+.mu-toggles--interactive .mu-toggle-row {
+  cursor: pointer;
+}
+.mu-real-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  inline-size: 38px;
+  block-size: 22px;
+  border-radius: 999px;
+  background: var(--border-mid);
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 180ms var(--ease);
+}
+.mu-real-switch::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 3px;
+  inset-inline-start: 3px;
+  inline-size: 16px;
+  block-size: 16px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: var(--shadow-xs);
+  transition: transform 180ms var(--ease);
+}
+.mu-real-switch:checked {
+  background: var(--brand);
+}
+.mu-real-switch:checked::before {
+  transform: translateX(16px);
+}
+.mu-real-switch:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   EXPANDED FEATURE MODAL | Native <dialog> Top-Layer Transition
+   ============================================================ */
+dialog.sbento-modal {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--text-head);
+  inline-size: min(calc(100% - 2rem), 620px);
+  max-block-size: min(88dvh, 720px);
+  overflow: auto;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 240ms;
+  transition-timing-function: var(--ease);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.sbento-modal {
+    transform: scale(0.95) translateY(8px);
+  }
+}
+
+dialog.sbento-modal:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.sbento-modal::backdrop {
+  background-color: rgba(15, 23, 42, 0);
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 240ms;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog.sbento-modal[open]:not([data-closing]) {
+  opacity: 1;
+}
+
+@starting-style {
+  dialog.sbento-modal[open]:not([data-closing]) {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.sbento-modal[open]:not([data-closing]) {
+    transform: scale(1) translateY(0);
+  }
+
+  @starting-style {
+    dialog.sbento-modal[open]:not([data-closing]) {
+      transform: scale(0.95) translateY(8px);
+    }
+  }
+}
+
+dialog.sbento-modal[open]:not([data-closing])::backdrop {
+  background-color: rgba(15, 23, 42, 0.42);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+@starting-style {
+  dialog.sbento-modal[open]:not([data-closing])::backdrop {
+    background-color: rgba(15, 23, 42, 0);
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+  }
+}
+
+.sbento-modal__panel {
+  padding: clamp(1.375rem, 3.5vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sbento-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.sbento-modal__eyebrow {
+  display: inline-flex;
+  align-items: center;
   font-size: 0.6875rem;
-  font-weight: 800;
-  padding: 3px 8px;
-  border-radius: 100px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand);
+  background: var(--brand-light);
+  border: 1px solid var(--brand-border);
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
 }
-.bento-preview-tag--danger { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
-.bento-preview-tag--safe   { background: var(--safe-bg);   color: var(--safe);   border: 1px solid var(--safe-border); }
+
+.sbento-modal__close {
+  inline-size: 34px;
+  block-size: 34px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease);
+}
+.sbento-modal__close:hover {
+  background: var(--canvas);
+  border-color: var(--border-mid);
+  color: var(--text-head);
+}
+.sbento-modal__close:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.sbento-modal__title {
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.5625rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--text-head);
+  margin: 0;
+}
+
+.sbento-modal__lead {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--text-body);
+  margin: 0;
+}
+
+.sbento-modal__preview {
+  margin-block: 0.25rem;
+}
+
+.sbento-modal__section-label {
+  font-size: 0.71875rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-block-start: 0.25rem;
+}
+
+.sbento-modal__bullets {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+.sbento-modal__bullets li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--text-body);
+}
+.sbento-modal__bullets li svg {
+  color: var(--brand);
+  flex-shrink: 0;
+  margin-block-start: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mu-notif--incoming,
+  .mu-scan-sweep,
+  .mu-badge--pop,
+  .mu-pulse-dot--safe::after,
+  .mu-log-row--1,
+  .mu-log-row--2,
+  .mu-ocr__beam,
+  .mu-ocr__flag,
+  .mu-switch--a,
+  .mu-switch--a .mu-switch__knob,
+  .mu-switch--b,
+  .mu-switch--b .mu-switch__knob {
+    animation: none;
+  }
+  .mu-badge--pop { opacity: 1; transform: none; }
+  .mu-scan-sweep { display: none; }
+  dialog.sbento-modal,
+  dialog.sbento-modal::backdrop {
+    transition-duration: 100ms;
+  }
+}
 
 /* ── Trust Accordions (Dropdowns) ── */
 .trust-accordions {

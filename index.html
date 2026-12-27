@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css?v=2" />
-  <link rel="stylesheet" href="css/hero.css?v=7" />
+  <link rel="stylesheet" href="css/hero.css?v=8" />
 </head>
 <body>
 
@@ -418,10 +418,10 @@
 
 
     <!-- ============================================================
-         FITUR | Bento Grid Layout
+         FITUR | Stripe-Inspired Interactive Expandable Bento Grid
          ============================================================ -->
     <section class="section-light-alt" id="fitur" aria-labelledby="fitur-heading">
-      <div class="lx-container">
+      <div class="lx-container lx-container--bento">
 
         <header class="lx-header">
           <div class="lx-eyebrow" role="note">
@@ -436,95 +436,288 @@
           </p>
         </header>
 
-        <!-- Bento Grid -->
-        <div class="bento-grid" role="list" aria-label="Fitur utama CeKerja">
+        <!-- Asymmetric Bento Grid (Row 1: 7/5 | Row 2: 4/4/4) -->
+        <div class="sbento-grid" role="list" aria-label="Fitur utama CeKerja">
 
-          <!-- Row 1: Top 3 Cards (Sejajar di baris atas) -->
-          <!-- Card 1: Deteksi Pasif & Alert Seketika -->
-          <article class="bento-card bento-card--third bento-card--teal" role="listitem">
-            <div class="bento-card__icon" style="background:var(--brand-light);border:1px solid var(--brand-border);" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#17597C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-                <circle cx="18" cy="8" r="3" fill="#DC2626" stroke="none"/>
-              </svg>
-            </div>
-            <h3>Deteksi Pasif &amp; Alert Seketika</h3>
-            <p>Memantau notifikasi masuk dari WhatsApp, Telegram, dan SMS secara otomatis. Peringatan langsung muncul di layar sebelum Anda sempat merespons pesan bermasalah.</p>
-            <div class="bento-preview-widget" aria-hidden="true">
-              <div class="bento-preview-row">
-                <span>💬 WhatsApp · Nomor Tidak Dikenal</span>
+          <!-- Card 1 (Wide Anchor): Deteksi Pasif & Alert Seketika -->
+          <article class="sbento-card sbento-card--wide" data-feature="deteksi" role="listitem">
+            <div class="sbento-card__top">
+              <div class="sbento-card__title-group">
+                <span class="sbento-card__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="sbento-card__title">Deteksi Pasif &amp; Alert Seketika</h3>
+                  <p class="sbento-card__sub">Memindai notifikasi WhatsApp, Telegram, dan SMS secara otomatis.</p>
+                </div>
               </div>
-              <div class="bento-preview-row">
-                <span>🏦 Notifikasi Bank &amp; Kode OTP</span>
+              <button type="button" class="sbento-expand" data-open-feature="deteksi" aria-label="Perluas detail fitur Deteksi Pasif & Alert Seketika">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9.5 2.5H13.5V6.5"/>
+                  <path d="M13.5 2.5L9 7"/>
+                  <path d="M6.5 13.5H2.5V9.5"/>
+                  <path d="M2.5 13.5L7 9"/>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Micro-UI 1: Incoming Notification Stack + Scan Sweep + Status Badge -->
+            <div class="sbento-stage" aria-hidden="true">
+              <div class="mu-notif-stack">
+                <div class="mu-notif mu-notif--incoming">
+                  <div class="mu-scan-sweep"></div>
+                  <div class="mu-notif__head">
+                    <span class="mu-notif__source">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                      </svg>
+                      WhatsApp · +62 812-XXXX
+                    </span>
+                    <span class="mu-badge mu-badge--danger mu-badge--pop">Potensi Penipuan</span>
+                  </div>
+                  <p class="mu-notif__msg">Lowongan admin luar negeri gaji Rp 28 jt/bln, proses cepat tanpa wawancara…</p>
+                </div>
+
+                <div class="mu-notif mu-notif--safe">
+                  <div class="mu-notif__head">
+                    <span class="mu-notif__source">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2.5L4.5 5.5V11.5C4.5 16.5 7.7 20.6 12 22C16.3 20.6 19.5 16.5 19.5 11.5V5.5L12 2.5Z"/>
+                        <path d="M9 12L11 14L15 10"/>
+                      </svg>
+                      Notifikasi Bank · OTP
+                    </span>
+                    <span class="mu-badge mu-badge--safe">Aman · OTP Diabaikan</span>
+                  </div>
+                  <p class="mu-notif__msg">Tidak dipindai · dilewati otomatis di lapisan filter pertama</p>
+                </div>
               </div>
             </div>
           </article>
 
-          <!-- Card 2: Riwayat Lokal Terenkripsi -->
-          <article class="bento-card bento-card--third bento-card--safe" role="listitem">
-            <div class="bento-card__icon" style="background:var(--safe-bg);border:1px solid var(--safe-border);" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-              </svg>
+          <!-- Card 2 (Narrow): Riwayat Lokal Terenkripsi -->
+          <article class="sbento-card sbento-card--narrow" data-feature="riwayat" role="listitem">
+            <div class="sbento-card__top">
+              <div class="sbento-card__title-group">
+                <span class="sbento-card__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="sbento-card__title">Riwayat Lokal Terenkripsi</h3>
+                  <p class="sbento-card__sub">Tersimpan ketat di dalam sandbox Android ponsel Anda.</p>
+                </div>
+              </div>
+              <button type="button" class="sbento-expand" data-open-feature="riwayat" aria-label="Perluas detail fitur Riwayat Lokal Terenkripsi">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9.5 2.5H13.5V6.5"/>
+                  <path d="M13.5 2.5L9 7"/>
+                  <path d="M6.5 13.5H2.5V9.5"/>
+                  <path d="M2.5 13.5L7 9"/>
+                </svg>
+              </button>
             </div>
-            <h3>Riwayat Lokal Terenkripsi</h3>
-            <p>Riwayat disimpan hanya di ponsel Anda, terlindungi sandbox Android. Hanya kasus terindikasi mencurigakan yang dicatat, dan Anda bisa menghapusnya kapan saja.</p>
-          </article>
 
-          <!-- Card 3: Hotline & Verifikasi BP2MI (Sejajar di baris atas!) -->
-          <article class="bento-card bento-card--third bento-card--danger" role="listitem">
-            <div class="bento-card__icon" style="background:var(--danger-bg);border:1px solid var(--danger-border);" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.35 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
-              </svg>
-            </div>
-            <h3>Hotline &amp; Verifikasi BP2MI</h3>
-            <p>Akses langsung satu sentuhan ke kanal resmi Badan Pelindungan Pekerja Migran Indonesia (BP2MI) untuk verifikasi legitimasi P3MI dan pelaporan modus penipuan kerja luar negeri.</p>
-            <div style="margin-top:auto;padding-top:1rem;" aria-hidden="true">
-              <div style="background:#FFFFFF;border:1px solid var(--danger-border);border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px;box-shadow:var(--shadow-xs);">
-                <span style="font-size:14px;">📞</span>
-                <span style="font-size:12px;font-weight:800;color:#DC2626;">Hotline BP2MI 0800 1000</span>
+            <!-- Micro-UI 2: Encrypted Sandbox Log Stack -->
+            <div class="sbento-stage" aria-hidden="true">
+              <div class="mu-vault">
+                <div class="mu-vault__bar">
+                  <span class="mu-vault__label">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 2.5L4.5 5.5V11.5C4.5 16.5 7.7 20.6 12 22C16.3 20.6 19.5 16.5 19.5 11.5V5.5L12 2.5Z"/>
+                    </svg>
+                    Android Sandbox
+                  </span>
+                  <span class="mu-vault__status">
+                    <span class="mu-pulse-dot mu-pulse-dot--safe"></span>
+                    Terenkripsi
+                  </span>
+                </div>
+
+                <div class="mu-vault__logs">
+                  <div class="mu-log-row mu-log-row--1">
+                    <div class="mu-log-row__left">
+                      <span class="mu-log-dot mu-log-dot--danger"></span>
+                      <span class="mu-log-title">Indikasi TPPO · 10:42</span>
+                    </div>
+                    <span class="mu-log-tag">Lokal</span>
+                  </div>
+                  <div class="mu-log-row mu-log-row--2">
+                    <div class="mu-log-row__left">
+                      <span class="mu-log-dot mu-log-dot--amber"></span>
+                      <span class="mu-log-title">Biaya Admin · Kemarin</span>
+                    </div>
+                    <span class="mu-log-tag">Lokal</span>
+                  </div>
+                </div>
               </div>
             </div>
           </article>
 
-          <!-- Row 2: Bottom 2 Expanded Cards -->
-          <!-- Card 4: Kontrol Privasi Penuh (Expanded) -->
-          <article class="bento-card bento-card--half bento-card--purple" role="listitem">
-            <div class="bento-card__icon" style="background:var(--purple-bg);border:1px solid var(--purple-border);" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="4" y1="6" x2="20" y2="6"/>
-                <line x1="4" y1="12" x2="20" y2="12"/>
-                <line x1="4" y1="18" x2="20" y2="18"/>
-                <circle cx="8" cy="6" r="2" fill="white" stroke="#7C3AED"/>
-                <circle cx="16" cy="12" r="2" fill="white" stroke="#7C3AED"/>
-                <circle cx="10" cy="18" r="2" fill="white" stroke="#7C3AED"/>
-              </svg>
+          <!-- Card 3 (Row 2 Col 1): Cek Manual & OCR -->
+          <article class="sbento-card sbento-card--col" data-feature="ocr" role="listitem">
+            <div class="sbento-card__top">
+              <div class="sbento-card__title-group">
+                <span class="sbento-card__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 7V5a2 2 0 0 1 2-2h2"/>
+                    <path d="M17 3h2a2 2 0 0 1 2 2v2"/>
+                    <path d="M21 17v2a2 2 0 0 1-2 2h-2"/>
+                    <path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+                    <line x1="7" y1="12" x2="17" y2="12"/>
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="sbento-card__title">Cek Manual &amp; OCR</h3>
+                  <p class="sbento-card__sub">Tempel teks atau pindai tangkapan layar secara lokal.</p>
+                </div>
+              </div>
+              <button type="button" class="sbento-expand" data-open-feature="ocr" aria-label="Perluas detail fitur Cek Manual & OCR">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9.5 2.5H13.5V6.5"/>
+                  <path d="M13.5 2.5L9 7"/>
+                  <path d="M6.5 13.5H2.5V9.5"/>
+                  <path d="M2.5 13.5L7 9"/>
+                </svg>
+              </button>
             </div>
-            <h3>Kontrol Privasi Penuh</h3>
-            <p>Kontrol penuh di tangan Anda: kelola izin baca notifikasi, hapus riwayat, dan atur preferensi dari satu tempat. Tidak ada yang berjalan tanpa izin eksplisit Anda.</p>
+
+            <!-- Micro-UI 3: OCR Scanning Beam over Simulated Text -->
+            <div class="sbento-stage" aria-hidden="true">
+              <div class="mu-ocr">
+                <div class="mu-ocr__beam"></div>
+                <div class="mu-ocr__line mu-ocr__line--short"></div>
+                <div class="mu-ocr__line mu-ocr__line--full"></div>
+                <div class="mu-ocr__flag">“Transfer biaya admin Rp 2,5 jt”</div>
+                <div class="mu-ocr__line mu-ocr__line--mid"></div>
+              </div>
+            </div>
           </article>
 
-          <!-- Card 5: Cek Manual & OCR (Expanded) -->
-          <article class="bento-card bento-card--half bento-card--teal" role="listitem">
-            <div class="bento-card__icon" style="background:var(--brand-light);border:1px solid var(--brand-border);" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#17597C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="8"/>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-                <line x1="11" y1="8" x2="11" y2="14"/>
-                <line x1="8" y1="11" x2="14" y2="11"/>
-              </svg>
+          <!-- Card 4 (Row 2 Col 2): Hotline & Verifikasi BP2MI -->
+          <article class="sbento-card sbento-card--col" data-feature="bp2mi" role="listitem">
+            <div class="sbento-card__top">
+              <div class="sbento-card__title-group">
+                <span class="sbento-card__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.35 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="sbento-card__title">Hotline &amp; Verifikasi BP2MI</h3>
+                  <p class="sbento-card__sub">Akses satu sentuhan ke kanal resmi verifikasi P3MI.</p>
+                </div>
+              </div>
+              <button type="button" class="sbento-expand" data-open-feature="bp2mi" aria-label="Perluas detail fitur Hotline & Verifikasi BP2MI">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9.5 2.5H13.5V6.5"/>
+                  <path d="M13.5 2.5L9 7"/>
+                  <path d="M6.5 13.5H2.5V9.5"/>
+                  <path d="M2.5 13.5L7 9"/>
+                </svg>
+              </button>
             </div>
-            <h3>Cek Manual &amp; OCR</h3>
-            <p>Punya teks lowongan yang ingin dicek? Tempel langsung atau unggah screenshot. OCR berjalan di ponsel Anda sehingga gambar aslinya tidak pernah keluar dari perangkat.</p>
+
+            <!-- Micro-UI 4: Verified BP2MI Hotline Card -->
+            <div class="sbento-stage" aria-hidden="true">
+              <div class="mu-hotline">
+                <div class="mu-hotline__top">
+                  <span class="mu-hotline__verified">
+                    <span class="mu-pulse-dot mu-pulse-dot--safe"></span>
+                    Kanal Resmi Terverifikasi
+                  </span>
+                </div>
+                <div class="mu-hotline__row">
+                  <div class="mu-hotline__info">
+                    <span class="mu-hotline__name">BP2MI</span>
+                    <span class="mu-hotline__num">0800 1000</span>
+                  </div>
+                  <span class="mu-hotline__call-btn">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.35 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                    Hubungi
+                  </span>
+                </div>
+              </div>
+            </div>
           </article>
 
-        </div><!-- /.bento-grid -->
+          <!-- Card 5 (Row 2 Col 3): Kontrol Privasi Penuh -->
+          <article class="sbento-card sbento-card--col" data-feature="privasi" role="listitem">
+            <div class="sbento-card__top">
+              <div class="sbento-card__title-group">
+                <span class="sbento-card__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="4" y1="6" x2="20" y2="6"/>
+                    <line x1="4" y1="12" x2="20" y2="12"/>
+                    <line x1="4" y1="18" x2="20" y2="18"/>
+                    <circle cx="9" cy="6" r="2" fill="var(--surface)"/>
+                    <circle cx="15" cy="12" r="2" fill="var(--surface)"/>
+                    <circle cx="10" cy="18" r="2" fill="var(--surface)"/>
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="sbento-card__title">Kontrol Privasi Penuh</h3>
+                  <p class="sbento-card__sub">Kelola izin notifikasi dan hapus riwayat kapan saja.</p>
+                </div>
+              </div>
+              <button type="button" class="sbento-expand" data-open-feature="privasi" aria-label="Perluas detail fitur Kontrol Privasi Penuh">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9.5 2.5H13.5V6.5"/>
+                  <path d="M13.5 2.5L9 7"/>
+                  <path d="M6.5 13.5H2.5V9.5"/>
+                  <path d="M2.5 13.5L7 9"/>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Micro-UI 5: Animated Mini Privacy Toggles -->
+            <div class="sbento-stage" aria-hidden="true">
+              <div class="mu-toggles">
+                <div class="mu-toggle-row">
+                  <span class="mu-toggle-label">Filter Bank &amp; OTP</span>
+                  <span class="mu-switch mu-switch--a"><span class="mu-switch__knob"></span></span>
+                </div>
+                <div class="mu-toggle-row">
+                  <span class="mu-toggle-label">Anonimisasi Lokal</span>
+                  <span class="mu-switch mu-switch--b"><span class="mu-switch__knob"></span></span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div><!-- /.sbento-grid -->
 
       </div><!-- /.lx-container -->
     </section>
+
+    <!-- Native Modal Detail View for Expanded Bento Feature Cards -->
+    <dialog id="feature-modal" class="sbento-modal" closedby="any" aria-labelledby="feature-modal-title">
+      <div class="sbento-modal__panel">
+        <div class="sbento-modal__header">
+          <span class="sbento-modal__eyebrow" id="feature-modal-eyebrow">Fitur CeKerja</span>
+          <button type="button" class="sbento-modal__close" id="feature-modal-close" aria-label="Tutup detail fitur" autofocus>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5"/>
+            </svg>
+          </button>
+        </div>
+
+        <h1 class="sbento-modal__title" id="feature-modal-title"></h1>
+        <p class="sbento-modal__lead" id="feature-modal-lead"></p>
+
+        <div class="sbento-modal__preview" id="feature-modal-preview"></div>
+
+        <div class="sbento-modal__section-label">Cara melindungi pencari kerja</div>
+        <ul class="sbento-modal__bullets" id="feature-modal-bullets"></ul>
+      </div>
+    </dialog>
 
 
     <!-- ============================================================
@@ -1111,6 +1304,197 @@
           });
         }, { threshold: 0 });
         stageObserver.observe(stage);
+      }
+    }
+
+    /* ── Stripe-inspired Expandable Bento Feature Modal ── */
+    const featureModal       = document.getElementById('feature-modal');
+    const featureModalTitle  = document.getElementById('feature-modal-title');
+    const featureModalLead   = document.getElementById('feature-modal-lead');
+    const featureModalTag    = document.getElementById('feature-modal-eyebrow');
+    const featureModalPrev   = document.getElementById('feature-modal-preview');
+    const featureModalList   = document.getElementById('feature-modal-bullets');
+    const featureModalClose  = document.getElementById('feature-modal-close');
+
+    const FEATURE_DETAILS = {
+      deteksi: {
+        eyebrow: 'Deteksi Real-Time',
+        title: 'Deteksi Pasif & Alert Seketika',
+        lead: 'Memantau notifikasi masuk dari WhatsApp, Telegram, dan SMS secara otomatis tanpa perlu membuka pesan mencurigakan terlebih dahulu.',
+        bullets: [
+          'Menangkap indikasi penipuan kerja dan manipulasi TPPO langsung di detik notifikasi tiba.',
+          'Melewati notifikasi perbankan, kode OTP, dan percakapan sensitif secara otomatis di lapisan filter pertama.',
+          'Memberikan peringatan risiko yang jelas sebelum Anda sempat membalas atau mengklik tautan.',
+          'Berjalan ringan di latar belakang tanpa memerlukan pembuatan akun atau login.'
+        ]
+      },
+      riwayat: {
+        eyebrow: 'Penyimpanan Lokal',
+        title: 'Riwayat Lokal Terenkripsi',
+        lead: 'Semua catatan deteksi disimpan eksklusif di dalam penyimpanan terisolasi (Android Sandbox) milik ponsel Anda sendiri.',
+        bullets: [
+          'Hanya pesan yang terindikasi mencurigakan yang dicatat sebagai riwayat untuk ditinjau ulang.',
+          'Data tidak diunggah ke server eksternal dan tidak dapat diakses aplikasi lain di perangkat Anda.',
+          'Memudahkan Anda menyimpan bukti pola penipuan jika perlu melapor ke pihak berwenang.',
+          'Seluruh riwayat bisa dibersihkan permanen dalam satu ketukan kapan pun Anda mau.'
+        ]
+      },
+      ocr: {
+        eyebrow: 'Pemindaian Mandiri',
+        title: 'Cek Manual & OCR',
+        lead: 'Terima brosur lowongan kerja, tangkapan layar chat, atau pesan terusan? Pindai langsung tanpa mengirim gambar keluar dari perangkat.',
+        bullets: [
+          'Ekstraksi teks OCR berjalan penuh secara lokal di perangkat sehingga gambar asli tidak pernah keluar ponsel.',
+          'Mendukung tempel teks manual dari media sosial, portal lowongan, maupun grup chat.',
+          'Menyoroti frasa berisiko seperti permintaan biaya administrasi mendesak atau janji gaji tidak realistis.',
+          'Langsung menampilkan skor risiko dan alasan indikasi dalam hitungan detik.'
+        ]
+      },
+      bp2mi: {
+        eyebrow: 'Akses Resmi',
+        title: 'Hotline & Verifikasi BP2MI',
+        lead: 'Terhubung langsung dalam satu ketukan ke kanal resmi Badan Pelindungan Pekerja Migran Indonesia (BP2MI) ketika tawaran luar negeri terasa janggal.',
+        bullets: [
+          'Akses cepat ke Hotline resmi BP2MI 0800 1000 langsung dari layar hasil analisis risiko tinggi.',
+          'Membantu verifikasi legalitas Perusahaan Penempatan Pekerja Migran Indonesia (P3MI) sebelum berangkat.',
+          'Mempermudah pelaporan indikasi rekrutmen ilegal dan perdagangan orang (TPPO).',
+          'Menyediakan panduan langkah aman agar pencari kerja tidak mengambil keputusan di bawah tekanan.'
+        ]
+      },
+      privasi: {
+        eyebrow: 'Kendali Pengguna',
+        title: 'Kontrol Privasi Penuh',
+        lead: 'Semua izin berada di kendali Anda. CeKerja tidak pernah memindai apa pun tanpa persetujuan eksplisit yang bisa Anda ubah kapan saja.',
+        bullets: [
+          'Aktifkan atau nonaktifkan izin akses notifikasi dan filter khusus dari satu halaman pengaturan.',
+          'Nama, nomor telepon, dan identitas pribadi dianonimkan di perangkat sebelum teks dianalisis.',
+          'Tidak ada pelacakan lintas aplikasi, iklan tertarget, atau pengumpulan profil pengguna.',
+          'Selaras dengan prinsip perlindungan data pribadi (UU PDP No. 27/2022).'
+        ]
+      }
+    };
+
+    if (featureModal && featureModalTitle && featureModalList) {
+      let supportsDisplayTransition;
+      function canTransitionDisplay() {
+        if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+        if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+          return false;
+        }
+        const probe = document.createElement('div');
+        probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+        document.body.appendChild(probe);
+        getComputedStyle(probe).display;
+        probe.style.display = 'none';
+        supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+        probe.remove();
+        return supportsDisplayTransition;
+      }
+
+      function supportsTopLayerExit() {
+        return window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay();
+      }
+
+      async function closeFeatureModal() {
+        if (!featureModal.open) return;
+        if (!supportsTopLayerExit()) {
+          featureModal.setAttribute('data-closing', '');
+          const anims = featureModal.getAnimations({ subtree: true });
+          if (anims.length > 0) {
+            await Promise.race([
+              Promise.allSettled(anims.map(function (a) { return a.finished; })),
+              new Promise(function (r) { setTimeout(r, 400); })
+            ]);
+          }
+          if (!featureModal.hasAttribute('data-closing')) return;
+          featureModal.removeAttribute('data-closing');
+        }
+        featureModal.close();
+      }
+
+      function openFeatureModal(key, sourceCard) {
+        const data = FEATURE_DETAILS[key];
+        if (!data) return;
+
+        featureModalTag.textContent   = data.eyebrow;
+        featureModalTitle.textContent = data.title;
+        featureModalLead.textContent  = data.lead;
+
+        featureModalPrev.innerHTML = '';
+        if (key === 'privasi') {
+          featureModalPrev.innerHTML =
+            '<div class="mu-toggles mu-toggles--interactive">' +
+              '<label class="mu-toggle-row">' +
+                '<span class="mu-toggle-label">Filter Bank &amp; OTP</span>' +
+                '<input type="checkbox" class="mu-real-switch" checked aria-label="Filter Bank dan OTP" />' +
+              '</label>' +
+              '<label class="mu-toggle-row">' +
+                '<span class="mu-toggle-label">Anonimisasi Lokal</span>' +
+                '<input type="checkbox" class="mu-real-switch" checked aria-label="Anonimisasi Lokal" />' +
+              '</label>' +
+              '<label class="mu-toggle-row">' +
+                '<span class="mu-toggle-label">Pemindaian Notifikasi Pasif</span>' +
+                '<input type="checkbox" class="mu-real-switch" checked aria-label="Pemindaian Notifikasi Pasif" />' +
+              '</label>' +
+            '</div>';
+        } else if (sourceCard) {
+          const stage = sourceCard.querySelector('.sbento-stage');
+          if (stage) {
+            const clone = stage.cloneNode(true);
+            clone.removeAttribute('aria-hidden');
+            clone.classList.add('sbento-stage--expanded');
+            featureModalPrev.appendChild(clone);
+          }
+        }
+
+        featureModalList.innerHTML = '';
+        data.bullets.forEach(function (item) {
+          const li = document.createElement('li');
+          li.innerHTML =
+            '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+              '<path d="M3.25 8.5L6.5 11.75L12.75 4.75"/>' +
+            '</svg>' +
+            '<span></span>';
+          li.querySelector('span').textContent = item;
+          featureModalList.appendChild(li);
+        });
+
+        featureModal.removeAttribute('data-closing');
+        featureModal.showModal();
+      }
+
+      document.querySelectorAll('.sbento-card[data-feature]').forEach(function (card) {
+        const key = card.getAttribute('data-feature');
+        card.addEventListener('click', function (e) {
+          if (e.target.closest('a')) return;
+          openFeatureModal(key, card);
+        });
+      });
+
+      if (featureModalClose) {
+        featureModalClose.addEventListener('click', function () {
+          closeFeatureModal();
+        });
+      }
+
+      featureModal.addEventListener('cancel', function (e) {
+        e.preventDefault();
+        closeFeatureModal();
+      });
+
+      /* Light-dismiss fallback for browsers without closedby (e.g., Safari) */
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        function isOutside(e) {
+          const r = featureModal.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        }
+        let pressedOutside = false;
+        featureModal.addEventListener('pointerdown', function (e) {
+          pressedOutside = isOutside(e);
+        });
+        featureModal.addEventListener('pointerup', function (e) {
+          if (pressedOutside && isOutside(e)) closeFeatureModal();
+        });
       }
     }
   </script>
