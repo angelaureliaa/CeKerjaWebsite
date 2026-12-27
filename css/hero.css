@@ -240,7 +240,7 @@ html, body {
   position: relative;
   z-index: 1;
   inline-size: 100%;
-  max-inline-size: 1200px;
+  max-inline-size: 1220px;
   margin-inline: auto;
   padding-inline: clamp(1.25rem, 4vw, 2rem);
 }
@@ -414,8 +414,8 @@ html, body {
     "video"
     "left"
     "right";
-  gap: 1.25rem;
-  align-items: stretch;
+  gap: 1.5rem;
+  align-items: center;
 }
 
 .hero-stage__video {
@@ -429,8 +429,8 @@ html, body {
   scroll-margin-top: 96px;
 }
 
-.hero-stage__left  { grid-area: left;  min-inline-size: 0; display: flex; }
-.hero-stage__right { grid-area: right; min-inline-size: 0; display: flex; }
+.hero-stage__left  { grid-area: left;  min-inline-size: 0; }
+.hero-stage__right { grid-area: right; min-inline-size: 0; }
 
 /* Frameless 16:9 YouTube Demo Container (Zero macOS chrome) */
 .hero-video-frame {
@@ -442,8 +442,8 @@ html, body {
   border: 1px solid var(--border-mid);
   background: var(--text-head);
   box-shadow:
-    0 24px 48px -14px rgba(15, 69, 96, 0.16),
-    0 8px 20px -6px rgba(15, 69, 96, 0.08);
+    0 28px 56px -16px rgba(15, 69, 96, 0.18),
+    0 10px 24px -8px rgba(15, 69, 96, 0.10);
 }
 
 .hero-video-frame iframe {
@@ -455,20 +455,19 @@ html, body {
   display: block;
 }
 
-/* Sleek Android Mobile UI Cards (Zero macOS dots/chrome) */
+/* Sleek Floating UI Preview Cards (Natural compact proportions) */
 .hero-android-card {
   inline-size: 100%;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;
-  padding: 0.9rem;
+  padding: 1.25rem;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 0.625rem;
+  gap: 0.75rem;
   box-shadow:
-    0 12px 30px -10px rgba(15, 69, 96, 0.11),
-    0 2px 8px -2px rgba(15, 69, 96, 0.06);
+    0 16px 36px -12px rgba(15, 69, 96, 0.12),
+    0 4px 12px -4px rgba(15, 69, 96, 0.06);
   transition: transform 220ms var(--ease),
               border-color 220ms var(--ease),
               box-shadow 220ms var(--ease);
@@ -610,27 +609,31 @@ html, body {
   white-space: nowrap;
 }
 
-/* Right Android Card: Hasil Analisis · Risiko Tinggi */
+/* Right UI Snippet Card: Hasil Analisis · Risiko Tinggi */
 .hero-ui-result__hero {
-  text-align: center;
-  padding-block: 0.15rem 0;
   display: flex;
-  flex-direction: column;
   align-items: center;
+  gap: 0.7rem;
+  text-align: left;
+  padding-block-end: 0.65rem;
+  border-block-end: 1px solid var(--border);
 }
 .hero-ui-result__shield {
-  inline-size: 32px;
-  block-size: 32px;
+  inline-size: 34px;
+  block-size: 34px;
   border-radius: 50%;
   background: var(--danger);
   color: var(--surface);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-block-end: 0.35rem;
+  flex-shrink: 0;
+}
+.hero-ui-result__title-group {
+  min-inline-size: 0;
 }
 .hero-ui-result__level {
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   font-weight: 800;
   color: var(--text-head);
   letter-spacing: -0.02em;
@@ -640,48 +643,27 @@ html, body {
   font-size: 0.6875rem;
   color: var(--text-muted);
   line-height: 1.35;
-  margin-block-start: 0.15rem;
+  margin-block-start: 0.12rem;
 }
 
 .hero-ui-signals {
   background: var(--canvas);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 0.6rem;
+  padding: 0.65rem 0.7rem;
 }
-.hero-ui-signals__head {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  color: var(--brand-dark);
-  margin-block-end: 0.45rem;
-}
-.hero-ui-signals__flag {
-  inline-size: 18px;
-  block-size: 18px;
-  border-radius: 5px;
-  background: var(--danger-bg);
-  color: var(--danger);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
 .hero-ui-signals__list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.45rem;
 }
 .hero-ui-signals__list li {
   display: flex;
   flex-direction: column;
-  gap: 0.08rem;
+  gap: 0.06rem;
   padding-inline-start: 0.5rem;
   border-inline-start: 2px solid var(--danger-border);
 }
@@ -700,24 +682,17 @@ html, body {
 .hero-ui-result__actions {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  margin-block-start: auto;
 }
 .hero-ui-pill-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.4rem 0.6rem;
+  padding: 0.5rem 0.75rem;
   border-radius: 999px;
-  font-size: 0.6875rem;
+  font-size: 0.71875rem;
   font-weight: 600;
   line-height: 1.2;
   text-align: center;
-}
-.hero-ui-pill-btn--outline {
-  background: var(--surface);
-  color: var(--brand);
-  border: 1px solid var(--brand);
 }
 .hero-ui-pill-btn--solid {
   background: var(--brand);
@@ -732,23 +707,26 @@ html, body {
     grid-template-areas:
       "video video"
       "left  right";
-    gap: 1.25rem;
+    gap: 1.5rem;
+    align-items: start;
   }
 }
 
-/* ── Desktop (>= 1024px): Clean 3-Column Unobstructed Showcase (24% | 52% | 24%) ── */
+/* ── Desktop (>= 1024px): Clean 3-Column Unobstructed Showcase (3 / 6 / 3) ── */
 @media (min-width: 1024px) {
   .hero-stage {
     grid-template-columns: minmax(0, 24fr) minmax(0, 52fr) minmax(0, 24fr);
     grid-template-areas: "left video right";
-    gap: 1.25rem;
-    align-items: stretch;
+    gap: 1.5rem;
+    align-items: center;
   }
 
   .hero-android-card:hover {
     transform: translateY(-4px);
     border-color: var(--brand-border);
-    box-shadow: var(--shadow-lg);
+    box-shadow:
+      0 22px 44px -14px rgba(15, 69, 96, 0.16),
+      0 6px 16px -4px rgba(15, 69, 96, 0.08);
   }
 }
 
