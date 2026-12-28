@@ -66,27 +66,36 @@
     .legal-layout {
       padding: var(--sp-12) 0 var(--sp-20);
       display: grid;
-      grid-template-columns: 260px 1fr;
+      grid-template-columns: 260px minmax(0, 1fr);
       gap: var(--sp-10);
       align-items: start;
     }
-    
-    @media (max-width: 900px) {
-      .legal-layout {
-        grid-template-columns: 1fr;
-        gap: var(--sp-8);
-      }
-    }
-    
-    /* ── Sticky Sidebar TOC ── */
+
+    /* ── Sticky Sidebar TOC (Desktop ONLY) ── */
     .legal-toc-card {
       position: sticky;
       top: 90px;
+      min-width: 0;
+      width: 100%;
       background: var(--white);
       border: 1px solid var(--gray-100);
       border-radius: var(--r-lg);
       padding: var(--sp-6);
       box-shadow: var(--shadow-sm);
+    }
+
+    @media (max-width: 900px) {
+      .legal-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--sp-6);
+        padding: var(--sp-8) 0 var(--sp-16);
+      }
+
+      .legal-toc-card {
+        position: static;
+        top: auto;
+        padding: 1.25rem;
+      }
     }
     
     .legal-toc-card h3 {
@@ -104,16 +113,17 @@
       margin: 0;
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
+      gap: 0.35rem;
     }
     
     .legal-toc-list a {
       font-size: 0.84rem;
       color: var(--gray-600);
-      line-height: 1.4;
+      line-height: 1.45;
       display: block;
       padding: 0.3rem 0.5rem;
       border-radius: var(--r-sm);
+      overflow-wrap: break-word;
       transition: all var(--t-fast);
     }
     
@@ -125,18 +135,40 @@
     
     /* ── Main Legal Content Cards ── */
     .legal-content {
+      min-width: 0;
+      width: 100%;
       display: flex;
       flex-direction: column;
-      gap: var(--sp-8);
+      gap: var(--sp-6);
     }
     
     .legal-card {
+      min-width: 0;
+      width: 100%;
       background: var(--white);
       border: 1px solid var(--gray-100);
       border-radius: var(--r-xl);
       padding: var(--sp-8);
       box-shadow: var(--shadow-xs);
+      scroll-margin-top: 84px;
       transition: box-shadow var(--t-fast);
+    }
+
+    @media (max-width: 640px) {
+      .legal-hero {
+        padding: calc(64px + 2.5rem) 0 var(--sp-8);
+      }
+      .legal-hero__title {
+        font-size: clamp(1.75rem, 6vw, 2.25rem);
+      }
+      .legal-card {
+        padding: 1.35rem 1.15rem;
+        border-radius: var(--r-lg);
+      }
+      .legal-card h2 {
+        font-size: 1.125rem;
+        align-items: flex-start;
+      }
     }
     
     .legal-card:hover {
@@ -151,6 +183,7 @@
       display: flex;
       align-items: center;
       gap: 0.75rem;
+      line-height: 1.35;
     }
     
     .legal-card h2 .sec-badge {
@@ -180,10 +213,25 @@
       line-height: 1.75;
       color: var(--gray-600);
       margin-bottom: var(--sp-4);
+      overflow-wrap: break-word;
     }
     
     .legal-card p:last-child {
       margin-bottom: 0;
+    }
+
+    .legal-card code {
+      font-size: 0.85em;
+      background: var(--teal-50);
+      color: var(--teal-900);
+      padding: 0.12rem 0.38rem;
+      border-radius: 5px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .legal-card a {
+      overflow-wrap: anywhere;
     }
     
     .legal-card ul, .legal-card ol {
@@ -202,11 +250,15 @@
       line-height: 1.7;
       color: var(--gray-600);
       margin-bottom: 0.5rem;
+      overflow-wrap: break-word;
     }
     
     /* ── Table Styling ── */
     .legal-table-wrapper {
+      width: 100%;
+      max-width: 100%;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       margin: var(--sp-6) 0;
       border: 1px solid var(--gray-200);
       border-radius: var(--r-md);
@@ -215,6 +267,7 @@
     
     .legal-table {
       width: 100%;
+      min-width: 520px;
       border-collapse: collapse;
       font-size: 0.9rem;
       text-align: left;
@@ -234,6 +287,17 @@
       color: var(--gray-600);
       line-height: 1.65;
       vertical-align: top;
+    }
+
+    @media (max-width: 640px) {
+      .legal-table {
+        font-size: 0.84rem;
+        min-width: 480px;
+      }
+      .legal-table th,
+      .legal-table td {
+        padding: 0.8rem 0.9rem;
+      }
     }
     
     .legal-table tr:last-child td {
